@@ -6315,14 +6315,23 @@ async function openTamerEquipmentView() {
       console.error('Failed to load tamer equipment:', err);
       container.innerHTML = `
         <div style="padding: 30px; text-align: center; color: #ef4444; background: rgba(239,68,68,0.1); border-radius: 8px; border: 1px solid rgba(239,68,68,0.3);">
-          เกิดข้อผิดพลาดในการโหลดข้อมูลอุปกรณ์สวมใส่
+          เกิดข้อผิดพลาดในการโหลดข้อมูลอุปกรณ์สวมใส่ (${esc(err.message)})
         </div>
       `;
       return;
     }
   }
 
-  renderTamerEquipmentView();
+  try {
+    renderTamerEquipmentView();
+  } catch (renderErr) {
+    console.error('Render error in tamer equipment:', renderErr);
+    container.innerHTML = `
+      <div style="padding: 30px; text-align: center; color: #ef4444; background: rgba(239,68,68,0.1); border-radius: 8px; border: 1px solid rgba(239,68,68,0.3);">
+        เกิดข้อผิดพลาดในการแสดงผลอุปกรณ์สวมใส่: ${esc(renderErr.message)}
+      </div>
+    `;
+  }
 }
 
 function setTamerEquipmentCat(catId) {
@@ -6353,12 +6362,14 @@ function renderTamerEquipmentView() {
         const inName = (it.name || '').toLowerCase().includes(searchQ);
         const inDesc = (it.desc || '').toLowerCase().includes(searchQ);
         const inType = (it.type || '').toLowerCase().includes(searchQ);
+        const inDungeon = (it.dungeon || '').toLowerCase().includes(searchQ);
         const inSource = (it.source || '').toLowerCase().includes(searchQ);
         const inNotes = (it.notes || '').toLowerCase().includes(searchQ);
         const inBis = (typeof it.bis_options === 'string' ? it.bis_options : '').toLowerCase().includes(searchQ);
         const inStats = typeof it.stats === 'object' ? JSON.stringify(it.stats).toLowerCase().includes(searchQ) : '';
         const inVars = typeof it.variations === 'object' ? JSON.stringify(it.variations).toLowerCase().includes(searchQ) : '';
-        return inName || inDesc || inType || inSource || inNotes || inBis || inStats || inVars;
+        const inPieces = Array.isArray(it.pieces) ? it.pieces.some(p => (p.name || '').toLowerCase().includes(searchQ) || (p.slot || '').toLowerCase().includes(searchQ)) : false;
+        return inName || inDesc || inType || inDungeon || inSource || inNotes || inBis || inStats || inVars || inPieces;
       });
       if (items.length === 0 && !(cat.name || '').toLowerCase().includes(searchQ)) return null;
     }
@@ -6374,7 +6385,7 @@ function renderTamerEquipmentView() {
     const isAct = activeCat === c.id;
     pillsHtml += `
       <button class="filter-pill ${isAct ? 'active' : ''}" onclick="setTamerEquipmentCat('${esc(c.id)}')">
-        ${esc(c.name.split(' (')[0])}
+        ${esc((c.name || '').split(' (')[0])}
       </button>
     `;
   });
@@ -6418,7 +6429,37 @@ function renderTamerEquipmentView() {
           `;
         }
 
-        // 2. Set Bonus
+        // 2. Pieces Grid (ชิ้นส่วนในเซ็ต พร้อมรูปไอคอนแท้ทุกชิ้น)
+        let piecesHtml = '';
+        if (Array.isArray(it.pieces) && it.pieces.length > 0) {
+          piecesHtml = `
+            <div style="margin-top: 14px; background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); padding: 14px;">
+              <div style="font-size: 0.86rem; font-weight: 800; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+                <span>ชิ้นส่วนในเซ็ต / ชิ้นส่วนที่เกี่ยวข้อง (${it.pieces.length} ชิ้น)</span>
+                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 400;">ไอคอนจริงจากไฟล์เกมเซิร์ฟไทย</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;">
+                ${it.pieces.map(p => `
+                  <div style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 8px 10px;">
+                    <img src="${esc(p.icon || '/images/client_items/' + p.iid + '.png')}" style="width: 34px; height: 34px; object-fit: contain; background: rgba(0,0,0,0.45); border-radius: 6px; padding: 2px; border: 1px solid rgba(255,255,255,0.12);" onerror="this.src='/images/client_items/5050.png';">
+                    <div style="min-width: 0; flex: 1;">
+                      <div style="font-size: 0.84rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${esc(p.name)}">
+                        ${esc(p.name)}
+                      </div>
+                      <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px; flex-wrap: wrap;">
+                        ${p.slot ? `<span style="font-size: 0.72rem; color: #38bdf8; background: rgba(56,189,248,0.15); padding: 1px 6px; border-radius: 4px;">${esc(p.slot)}</span>` : ''}
+                        ${p.grade ? `<span style="font-size: 0.72rem; color: #f59e0b; background: rgba(245,158,11,0.15); padding: 1px 6px; border-radius: 4px;">${esc(p.grade)}</span>` : ''}
+                        ${p.iid ? `<span style="font-size: 0.7rem; color: #64748b;">ID: ${p.iid}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. Set Bonus
         let bonusBox = '';
         if (it.set_bonus) {
           bonusBox = `
@@ -6428,7 +6469,7 @@ function renderTamerEquipmentView() {
           `;
         }
 
-        // 3. BiS Options & Max Values
+        // 4. BiS Options & Max Values
         let bisBox = '';
         if (it.bis_options || it.max_values || it.slots || it.stat_pool) {
           bisBox = `
@@ -6441,7 +6482,7 @@ function renderTamerEquipmentView() {
           `;
         }
 
-        // 4. Variations (List or String)
+        // 5. Variations (List or String)
         let varsBox = '';
         if (it.variations) {
           if (Array.isArray(it.variations)) {
@@ -6468,7 +6509,7 @@ function renderTamerEquipmentView() {
           }
         }
 
-        // 5. Notes
+        // 6. Notes
         let notesBox = '';
         if (it.notes) {
           notesBox = `
@@ -6478,39 +6519,48 @@ function renderTamerEquipmentView() {
           `;
         }
 
+        const itemIcon = it.icon || (it.icon_id ? `/images/client_items/${it.icon_id}.png` : '/images/client_items/5050.png');
+
         return `
           <div class="panel" style="padding: 18px; margin-bottom: 16px; border-left: 3px solid #38bdf8;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <img src="/static/images/ui/ui_equipment.png?v=20261124_03" style="width: 32px; height: 32px; object-fit: contain; border-radius: 6px; background: rgba(0,0,0,0.4); padding: 2px;" onerror="this.src='/images/client_items/5050.png';">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <img src="${esc(itemIcon)}" style="width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: rgba(0,0,0,0.5); padding: 4px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(0,0,0,0.4);" onerror="this.src='/images/client_items/5050.png';">
                 <div>
-                  <h4 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #fff;">${esc(it.name)}</h4>
-                  <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;">
-                    ${it.type ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; margin-right: 6px;">${esc(it.type)}</span>` : ''}
+                  <h4 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #fff;">${esc(it.name)}</h4>
+                  <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    ${it.type ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">${esc(it.type)}</span>` : ''}
+                    ${it.dungeon ? `<span class="badge" style="background: rgba(147, 51, 234, 0.25); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4);">${esc(it.dungeon)}</span>` : ''}
+                    ${it.duration ? `<span class="badge" style="background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35);">${esc(it.duration)}</span>` : ''}
                     ${it.source ? `<span>แหล่งที่มา: <strong style="color: #f1f5f9;">${esc(it.source)}</strong></span>` : ''}
                   </div>
                 </div>
               </div>
             </div>
 
-            ${it.desc ? `<div style="font-size: 0.88rem; color: #cbd5e1; margin-top: 10px; line-height: 1.5;">${esc(it.desc)}</div>` : ''}
+            ${it.desc ? `<div style="font-size: 0.88rem; color: #cbd5e1; margin-top: 10px; line-height: 1.5; white-space: pre-line;">${esc(it.desc)}</div>` : ''}
 
             ${bonusBox}
             ${bisBox}
             ${statsHtml}
+            ${piecesHtml}
             ${varsBox}
             ${notesBox}
           </div>
         `;
       }).join('');
 
+      const catIcon = cat.icon || '/images/client_items/48010.png';
+
       return `
-        <div style="margin-bottom: 30px;">
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px;">
-            <span style="width: 4px; height: 18px; background: #38bdf8; border-radius: 2px;"></span>
-            <h3 style="margin: 0; font-size: 1.18rem; font-weight: 800; color: #fff;">${esc(cat.name)}</h3>
-            <span style="font-size: 0.82rem; color: var(--text-muted);">(${cat.items.length} รายการ)</span>
+        <div style="margin-bottom: 34px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px;">
+            <img src="${esc(catIcon)}" style="width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));" onerror="this.src='/images/client_items/5050.png';">
+            <h3 style="margin: 0; font-size: 1.22rem; font-weight: 800; color: #fff;">${esc(cat.name)}</h3>
+            ${cat.badge ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); font-size: 0.75rem;">${esc(cat.badge)}</span>` : ''}
+            <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: auto;">(${cat.items.length} รายการหลัก)</span>
           </div>
+          ${cat.desc ? `<div style="font-size: 0.86rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.5;">${esc(cat.desc)}</div>` : ''}
           ${itemsHtml}
         </div>
       `;
@@ -6520,15 +6570,15 @@ function renderTamerEquipmentView() {
   container.innerHTML = `
     <div style="margin-bottom: 20px;">
       <!-- Banner -->
-      <div class="panel" style="padding: 20px; background: linear-gradient(135deg, rgba(56,189,248,0.12) 0%, rgba(15,23,42,0.6) 100%); border-color: rgba(56,189,248,0.3); margin-bottom: 16px;">
+      <div class="panel" style="padding: 20px; background: linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(15,23,42,0.85) 100%); border-color: rgba(56,189,248,0.35); margin-bottom: 16px;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <img src="/static/images/ui/ui_equipment.png?v=20261124_03" style="width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(56,189,248,0.4));" onerror="this.src='/images/client_items/5050.png';">
+          <img src="/images/client_items/48010.png" style="width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(56,189,248,0.4));" onerror="this.src='/images/client_items/5050.png';">
           <div>
             <h2 style="margin: 0; font-size: 1.35rem; font-weight: 900; color: #fff;">
               คู่มืออุปกรณ์สวมใส่เทมเมอร์ & คอสตูม (Tamer Equipment & Costumes Guide)
             </h2>
             <div style="font-size: 0.86rem; color: #94a3b8; margin-top: 4px;">
-              รวบรวมไอเทมสวมใส่ของเทมเมอร์ครบถ้วน 100% สเตตัสจริงตามเซิร์ฟเวอร์ไทยล่าสุด ทั้งชุดเซ็ตดันเจี้ยน, เครื่องประดับเอนด์เกม BiS, คีย์ริง, ดิจิไวซ์, XAI, ออร่า, ปีกแม่เหล็ก และแว่นตา
+              รวบรวมไอเทมสวมใส่ของเทมเมอร์ครบถ้วน 100% สเตตัสจริงตามเซิร์ฟเวอร์ไทยล่าสุด ทั้งชุดเซ็ตดันเจี้ยน 4 เทพ & หวงหลงมอน, ห้องแล็บไกเซอร์, ดันเจี้ยนสปิริต, ทะเลทราย, คอสตูมสัตว์เลี้ยง/ชุดนอน, เครื่องประดับเอนด์เกม BiS, คีย์ริง, ดิจิไวซ์, XAI, ออร่า, ปีกแม่เหล็ก และแว่นตา
             </div>
           </div>
         </div>
@@ -6536,7 +6586,7 @@ function renderTamerEquipmentView() {
 
       <!-- Controls: Category Pills & Search -->
       <div style="margin-bottom: 16px;">
-        <div class="filter-pills" style="margin-bottom: 12px; flex-wrap: wrap;">
+        <div class="filter-pills" style="margin-bottom: 12px; flex-wrap: wrap; gap: 6px;">
           ${pillsHtml}
         </div>
         <div style="position: relative; max-width: 450px;">
