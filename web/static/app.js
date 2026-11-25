@@ -6173,7 +6173,7 @@ function renderDigicloneGuide() {
               <div style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px; line-height: 1.4;">
                 <span style="color: #fff; font-weight: 700;">(คือค่าตัวเลขสีขาว</span> ของดิจิมอนในหน้าต่าง Status ในเกม ไม่รวมตัวเลขสีเขียวและเหลือง)
               </div>
-              <input type="number" step="any" id="clone-calc-base-input" value="${DIGICLONE_STATE.calcBase}" min="0" max="999999" onkeydown="if(event.key===\'Enter\')event.preventDefault();" oninput="event.stopPropagation();onCloneCalcBaseChange(this.value)" placeholder="กรอกตัวเลขสีขาว เช่น 295..." style="width: 100%; max-width: 280px; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; font-size: 0.95rem; font-weight: 700;">
+              <input type="text" inputmode="decimal" id="clone-calc-base-input" value="${DIGICLONE_STATE.calcBase}" onwheel="event.preventDefault();" onkeydown="if(event.key==='Enter')event.preventDefault();" oninput="event.stopPropagation();onCloneCalcBaseChange(this.value)" placeholder="กรอกตัวเลขสีขาว เช่น 295 หรือ 25.5..." style="width: 100%; max-width: 280px; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; font-size: 0.95rem; font-weight: 700;">
             </div>
 
             <div>
@@ -6383,9 +6383,11 @@ function renderTamerEquipmentView() {
   `;
   categories.forEach(c => {
     const isAct = activeCat === c.id;
+    let label = (c.name || '').split(' (')[0];
+    if (label.includes(': ')) label = label.split(': ')[1];
     pillsHtml += `
       <button class="filter-pill ${isAct ? 'active' : ''}" onclick="setTamerEquipmentCat('${esc(c.id)}')">
-        ${esc((c.name || '').split(' (')[0])}
+        ${esc(label)}
       </button>
     `;
   });
