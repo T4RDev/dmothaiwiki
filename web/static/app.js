@@ -6434,13 +6434,14 @@ function renderTamerEquipmentView() {
         // 2. Pieces Grid (ชิ้นส่วนในเซ็ต พร้อมรูปไอคอนแท้ทุกชิ้น)
         let piecesHtml = '';
         if (Array.isArray(it.pieces) && it.pieces.length > 0) {
+          const scrollStyle = it.pieces.length > 12 ? 'max-height: 480px; overflow-y: auto; padding-right: 6px;' : '';
           piecesHtml = `
             <div style="margin-top: 14px; background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); padding: 14px;">
               <div style="font-size: 0.86rem; font-weight: 800; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
                 <span>ชิ้นส่วนในเซ็ต / ชิ้นส่วนที่เกี่ยวข้อง (${it.pieces.length} ชิ้น)</span>
                 <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 400;">ไอคอนจริงจากไฟล์เกมเซิร์ฟไทย</span>
               </div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; ${scrollStyle}">
                 ${it.pieces.map(p => `
                   <div style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 8px 10px;">
                     <img src="${esc(p.icon || '/images/client_items/' + p.iid + '.png')}" style="width: 34px; height: 34px; object-fit: contain; background: rgba(0,0,0,0.45); border-radius: 6px; padding: 2px; border: 1px solid rgba(255,255,255,0.12);" onerror="this.src='/images/client_items/5050.png';">
