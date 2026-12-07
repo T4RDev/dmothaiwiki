@@ -562,7 +562,7 @@ categories.append({
     "id": "set_clothing",
     "name": "ชุดเซ็ตดันเจี้ยน & โบนัสเซ็ต (Set Clothing)",
     "desc": "ชุดเซ็ตสวมใส่ 6 ชิ้นที่มีเอฟเฟกต์เซ็ตและระบบอัปเกรดตีบวก +1 ถึง +15 ได้แก่ เซ็ต 4 สัตว์เทพ & ฟานลอนมอน, เซ็ตดิจิมอนไกเซอร์ & ร่างชิน, เซ็ตสปิริต 5 ธาตุ, เซ็ตหอคอยอนันต์, เซ็ตทะเลทราย, และเซ็ต DATS/อารีน่า",
-    "icon": client_icon(48010),
+    "icon": "/images/ui/slots/slot_costume.png",
     "items": set_items,
 })
 
@@ -638,7 +638,7 @@ categories.append({
     "id": "head",
     "name": "ส่วนหัว (Headgear)",
     "desc": "หมวก มงกุฎ หูฟัง และเครื่องประดับศีรษะทั้งหมดในเซิร์ฟเวอร์ไทย รวมถึงหูฟังตีบวกทุกขั้น +0 ถึง +4 และหูฟังดิจิตอลฮาซาร์ด",
-    "icon": client_icon(76551),
+    "icon": "/images/ui/slots/slot_head.png",
     "items": head_items,
 })
 
@@ -718,7 +718,7 @@ categories.append({
     "id": "goggles",
     "name": "แว่นตา (Goggles & Eyewear)",
     "desc": "แว่นตาเทมเมอร์ Lv.1-สมบูรณ์, แว่นไกเซอร์ 5 สาย Lv.1-10 (50 ชิ้น), แว่นนิรภัยแอดเวนเจอร์สายคู่, แว่นตานิรภัย/ดิจิตอลฮาซาร์ด +0~+4 และแว่นแฟชั่น",
-    "icon": client_icon(47550),
+    "icon": "/images/ui/slots/slot_glasses.png",
     "items": goggles_items,
 })
 
@@ -758,7 +758,7 @@ categories.append({
     "id": "top",
     "name": "เสื้อ (Tops)",
     "desc": "เสื้อเกราะ 4 สัตว์เทพ 5 เกรด, เสื้อฮู้ด 4 สัตว์เทพ, เสื้ออนันต์, เสื้ออารีน่า/DATS และเสื้อแฟชั่น",
-    "icon": client_icon(48020),
+    "icon": "/images/ui/slots/slot_top.png",
     "items": top_items,
 })
 
@@ -788,7 +788,7 @@ categories.append({
     "id": "bottom",
     "name": "กางเกง (Bottoms)",
     "desc": "กางเกงสาย DE/HT ครบทั้ง 4 สัตว์เทพ 5 เกรด, กางเกงอนันต์ 4 ระดับ, อารีน่า/DATS และยีนส์แฟชั่น",
-    "icon": client_icon(48025),
+    "icon": "/images/ui/slots/slot_bottom.png",
     "items": bottom_items,
 })
 
@@ -828,7 +828,7 @@ categories.append({
     "id": "gloves",
     "name": "ถุงมือ (Gloves)",
     "desc": "สนับมือไบฟูมอน 5 เกรด, ถุงมือ 4 สัตว์เทพ, ช่อดอกไม้อันเจิดจรัส, ถุงมืออนันต์, ถุงมือดิจิโซล 6 สี และถุงมือแฟชั่น",
-    "icon": client_icon(48030),
+    "icon": "/images/ui/slots/slot_gloves.png",
     "items": gloves_items,
 })
 
@@ -856,7 +856,7 @@ categories.append({
     "id": "shoes",
     "name": "รองเท้า (Shoes)",
     "desc": "รองเท้าสี่สัตว์เทพ 5 เกรด [48031-48035], รองเท้าทะเลทรายส่องแสง 60D, รองเท้าลมกรด, แองเจมอนวิง และรองเท้าแฟชั่นทุกคู่",
-    "icon": client_icon(48035),
+    "icon": "/images/ui/slots/slot_shoes.png",
     "items": shoes_items,
 })
 
@@ -928,7 +928,7 @@ categories.append({
     "id": "rings",
     "name": "แหวน (Rings)",
     "desc": "แหวนทุกซีรีส์ในเซิร์ฟไทยครบทุกเลเวล: แหวนปาฏิหาริย์ Lv.1-พิเศษ, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ Lv.1-5 & เปล่งประกาย, ซีโร่ยูนิต, อารีน่า, แหวนความหวัง, แหวนปริศนา, อนันต์ และควอดคอร์",
-    "icon": client_icon(47020),
+    "icon": "/images/ui/slots/slot_ring.png",
     "items": rings_items,
 })
 
@@ -998,7 +998,7 @@ categories.append({
     "id": "necklaces",
     "name": "สร้อยคอ (Necklaces)",
     "desc": "สร้อยคอทุกซีรีส์พร้อมสเตตัสจริง: ปาฏิหาริย์ Lv.1-พิเศษ/เปล่งประกาย, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ & เปล่งประกาย, ซีโร่ยูนิต, นาโนมอน, ปริศนา, ควอดคอร์ และอนันต์",
-    "icon": client_icon(75534),
+    "icon": "/images/ui/slots/slot_necklace.png",
     "items": necklaces_items,
 })
 
@@ -1068,7 +1068,7 @@ categories.append({
     "id": "earrings",
     "name": "ต่างหู (Earrings)",
     "desc": "ต่างหูทุกซีรีส์ในเซิร์ฟไทย: ปาฏิหาริย์ Lv.1-พิเศษ, ความเมตตาเปล่งประกาย, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ Lv.1-5 & เปล่งประกาย, ซีโร่ยูนิต, นาโนมอน และอนันต์",
-    "icon": client_icon(75544),
+    "icon": "/images/ui/slots/slot_earrings.png",
     "items": earrings_items,
 })
 
@@ -1118,7 +1118,7 @@ categories.append({
     "id": "bracelets",
     "name": "กำไล (Bracelets)",
     "desc": "กำไลทุกสายในเซิร์ฟไทย: กำไลปาฏิหาริย์ Lv.1-พิเศษ, กำไลรอยัลเบส 7 ขั้น, ไวทัล เบรธ ดิจิไวซ์ -v-, กำไลซีโร่ยูนิต และกำไลปริศนา",
-    "icon": client_icon(47216),
+    "icon": "/images/ui/slots/slot_bracelet.png",
     "items": bracelets_items,
 })
 
@@ -1198,7 +1198,7 @@ categories.append({
     "id": "digivices",
     "name": "ดิจิไวซ์ (Digivices)",
     "desc": "ดิจิไวซ์ครบทุกรุ่นและทุกเลเวลในเซิร์ฟไทย: First Digivice, True Digivice 11 ตรา, Darkness/Xros/Fusion Loader Lv.0-10, D-Ark ทุกรุ่น, ต้นแบบ/แอดเวนเจอร์ และดิจิไวซ์ปริศนา",
-    "icon": client_icon(47522),
+    "icon": "/images/ui/slots/slot_digivice.png",
     "items": digivices_items,
 })
 
@@ -1271,7 +1271,7 @@ categories.append({
     "id": "keyrings",
     "name": "คีย์ริง (Key Rings)",
     "desc": "คีย์ริงครบทุกตระกูลและทุกเลเวล: โกสท์ คีย์ริง 11 สาย + ตีบวก 0~15, DIGI-คีย์ริง 11 สาย, สไปรอลคีย์ริงทั่วไป & แยก 11 ตระกูลครบ Lv.1-Max และคีย์ริงปริศนา",
-    "icon": client_icon(47425),
+    "icon": "/images/ui/slots/slot_keyring.png",
     "items": keyrings_items,
 })
 
@@ -1346,7 +1346,7 @@ categories.append({
     "id": "xai_aura_aux",
     "name": "XAI, ดิจิออร่า, คอสตูม & ป้ายชื่อแม่เหล็ก",
     "desc": "ระบบ XAI ทุกรุ่น (32 ชิ้น), ดิจิออร่า & แกนพลังงาน, ชุดคอสตูม/ชุดนอนเป็ด และบัตรชื่อแม่เหล็กดูดของอัตโนมัติ (รวมรุ่นตีบวก +1 ถึง +15)",
-    "icon": client_icon(47688),
+    "icon": "/images/ui/slots/slot_xai.png",
     "items": xai_aura_items,
 })
 

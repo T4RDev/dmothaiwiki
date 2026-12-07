@@ -6432,7 +6432,7 @@ function renderTamerEquipmentView() {
         <span class="eq-cat-pill-count">${totalCats} หมวด</span>
       </button>
       ${categories.map(c => {
-        const iconUrl = c.icon || '/images/client_items/48010.png';
+        const iconUrl = c.icon || '/images/ui/slots/slot_costume.png';
         return `
           <button type="button" class="eq-cat-pill" data-cat-id="${eqText(c.id)}" onclick="setTamerEquipmentCat('${eqText(c.id)}')">
             <img src="${eqText(iconUrl)}" class="eq-cat-pill-icon" alt="" onerror="this.src='/images/client_items/5050.png';">
@@ -6447,7 +6447,7 @@ function renderTamerEquipmentView() {
       <div class="eq-shell">
         <div class="eq-hero">
           <div class="eq-hero-top">
-            <img src="/images/client_items/48010.png" class="eq-hero-icon" alt="Tamer Equipment" onerror="this.src='/images/client_items/5050.png';">
+            <img src="/images/ui/ui_equipment.png" class="eq-hero-icon" alt="Tamer Equipment" onerror="this.src='/images/client_items/5050.png';">
             <div>
               <h2 class="eq-hero-title">คู่มืออุปกรณ์สวมใส่เทมเมอร์ &amp; คอสตูมเซิร์ฟไทย (Tamer Equipment Database)</h2>
               <div class="eq-hero-subtitle">
@@ -6797,7 +6797,7 @@ function updateTamerEquipmentCards() {
       `;
     }).join('');
 
-    const catIcon = cat.icon || '/images/client_items/48010.png';
+    const catIcon = cat.icon || '/images/ui/slots/slot_costume.png';
     return `
       <div class="eq-cat-section">
         <div class="eq-cat-header">

@@ -6052,9 +6052,10 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
 }
 
 .eq-cat-pill-icon {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
+  border-radius: 4px;
   flex-shrink: 0;
 }
 
@@ -6178,9 +6179,10 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
 }
 
 .eq-cat-header-icon {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
+  border-radius: 6px;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
