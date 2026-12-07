@@ -19,7 +19,8 @@
     guide: null,
     levelingGuide: null,
     patches: null,
-    stats: null
+    stats: null,
+    tamerEquipment: null
   };
 
   const originalFetch = window.fetch;
@@ -248,6 +249,23 @@
         if (path === '/api/patches') {
           const p = await loadData('patches', '/data/patches.json');
           return jsonResponse({ items: p, total: p.length });
+        }
+
+        // 16.5 /api/tamer-equipment
+        if (path === '/api/tamer-equipment') {
+          if (CACHE.tamerEquipment) return jsonResponse(CACHE.tamerEquipment);
+          for (const eqPath of ['/static/data/tamer_equipment.json', '/data/tamer_equipment.json']) {
+            try {
+              const r = await originalFetch(eqPath);
+              if (r.ok) {
+                const eqData = await r.json();
+                CACHE.tamerEquipment = eqData;
+                return jsonResponse(eqData);
+              }
+            } catch (e) {}
+          }
+          const eqFallback = await loadData('tamerEquipment', '/data/tamer_equipment.json');
+          return jsonResponse(eqFallback);
         }
 
         // 17. /api/digimon/:slug

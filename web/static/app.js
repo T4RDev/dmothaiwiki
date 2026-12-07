@@ -6289,15 +6289,30 @@ function setCloneCalcStat(stat) {
 const TAMER_EQUIP_STATE = {
   data: null,
   activeCat: 'all',
-  searchQuery: ''
+  searchQuery: '',
+  onlyUpgradable: false,
+  onlySetBonus: false,
+  expandedPieces: new Set(),
+  expandedUpgrades: new Set(),
+  shellRendered: false
 };
 
-async function openTamerEquipmentView() {
+function eqText(v) {
+  return esc(v == null ? '' : String(v));
+}
+
+async function openTamerEquipmentView(forceReload = false) {
   document.title = 'อุปกรณ์สวมใส่เทมเมอร์ - DMO Thai Wiki';
   const container = document.getElementById('tm-equipment-view');
   if (!container) return;
 
+  if (forceReload) {
+    TAMER_EQUIP_STATE.data = null;
+    TAMER_EQUIP_STATE.shellRendered = false;
+  }
+
   if (!TAMER_EQUIP_STATE.data) {
+    TAMER_EQUIP_STATE.shellRendered = false;
     container.innerHTML = `
       <div style="padding: 40px; text-align: center; color: var(--text-muted);">
         <div class="spinner" style="margin: 0 auto 12px auto;"></div>
@@ -6308,14 +6323,14 @@ async function openTamerEquipmentView() {
     try {
       let res = await fetch('/api/tamer-equipment');
       if (!res.ok) res = await fetch('/static/data/tamer_equipment.json');
-      if (!res.ok) res = await fetch('/data/tamer_equipment.json');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       TAMER_EQUIP_STATE.data = await res.json();
     } catch (err) {
       console.error('Failed to load tamer equipment:', err);
       container.innerHTML = `
-        <div style="padding: 30px; text-align: center; color: #ef4444; background: rgba(239,68,68,0.1); border-radius: 8px; border: 1px solid rgba(239,68,68,0.3);">
-          เกิดข้อผิดพลาดในการโหลดข้อมูลอุปกรณ์สวมใส่ (${esc(err.message)})
+        <div style="padding: 28px; text-align: center; color: #fca5a5; background: rgba(239,68,68,0.1); border-radius: 10px; border: 1px solid rgba(239,68,68,0.35);">
+          <div style="font-weight: 700; margin-bottom: 10px;">เกิดข้อผิดพลาดในการโหลดข้อมูลอุปกรณ์สวมใส่ (${eqText(err.message)})</div>
+          <button type="button" class="eq-toggle-btn" onclick="openTamerEquipmentView(true)">ลองโหลดใหม่อีกครั้ง</button>
         </div>
       `;
       return;
@@ -6327,8 +6342,8 @@ async function openTamerEquipmentView() {
   } catch (renderErr) {
     console.error('Render error in tamer equipment:', renderErr);
     container.innerHTML = `
-      <div style="padding: 30px; text-align: center; color: #ef4444; background: rgba(239,68,68,0.1); border-radius: 8px; border: 1px solid rgba(239,68,68,0.3);">
-        เกิดข้อผิดพลาดในการแสดงผลอุปกรณ์สวมใส่: ${esc(renderErr.message)}
+      <div style="padding: 28px; text-align: center; color: #fca5a5; background: rgba(239,68,68,0.1); border-radius: 10px; border: 1px solid rgba(239,68,68,0.35);">
+        เกิดข้อผิดพลาดในการแสดงผลอุปกรณ์สวมใส่: ${eqText(renderErr.message)}
       </div>
     `;
   }
@@ -6336,272 +6351,464 @@ async function openTamerEquipmentView() {
 
 function setTamerEquipmentCat(catId) {
   TAMER_EQUIP_STATE.activeCat = catId;
-  renderTamerEquipmentView();
+  updateTamerEquipmentCards();
 }
 
 function filterTamerEquipment(q) {
   TAMER_EQUIP_STATE.searchQuery = q || '';
-  renderTamerEquipmentView();
+  updateTamerEquipmentCards();
+}
+
+function clearTamerEquipmentSearch() {
+  TAMER_EQUIP_STATE.searchQuery = '';
+  const input = document.getElementById('eq-search-input');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  updateTamerEquipmentCards();
+}
+
+function toggleTamerEquipmentQuickFilter(mode) {
+  if (mode === 'upgrade') {
+    TAMER_EQUIP_STATE.onlyUpgradable = !TAMER_EQUIP_STATE.onlyUpgradable;
+  } else if (mode === 'set') {
+    TAMER_EQUIP_STATE.onlySetBonus = !TAMER_EQUIP_STATE.onlySetBonus;
+  }
+  updateTamerEquipmentCards();
+}
+
+function toggleTamerEquipPieces(cardId) {
+  if (TAMER_EQUIP_STATE.expandedPieces.has(cardId)) {
+    TAMER_EQUIP_STATE.expandedPieces.delete(cardId);
+  } else {
+    TAMER_EQUIP_STATE.expandedPieces.add(cardId);
+  }
+  updateTamerEquipmentCards();
+}
+
+function toggleTamerEquipUpgrade(cardId) {
+  if (TAMER_EQUIP_STATE.expandedUpgrades.has(cardId)) {
+    TAMER_EQUIP_STATE.expandedUpgrades.delete(cardId);
+  } else {
+    TAMER_EQUIP_STATE.expandedUpgrades.add(cardId);
+  }
+  updateTamerEquipmentCards();
+}
+
+function eqFormatCatShortName(name) {
+  let label = (name || '').split(' (')[0];
+  if (label.includes(': ')) label = label.split(': ')[1];
+  return label;
+}
+
+function eqBuildSearchBlob(it) {
+  const parts = [
+    it.name, it.desc, it.type, it.dungeon, it.source, it.notes,
+    it.set_bonus, it.bis_options, it.max_values, it.stat_pool
+  ];
+  if (it.stats) parts.push(typeof it.stats === 'object' ? JSON.stringify(it.stats) : it.stats);
+  if (it.variations) parts.push(typeof it.variations === 'object' ? JSON.stringify(it.variations) : it.variations);
+  return parts.filter(Boolean).join(' ').toLowerCase();
 }
 
 function renderTamerEquipmentView() {
   const container = document.getElementById('tm-equipment-view');
   if (!container || !TAMER_EQUIP_STATE.data) return;
 
+  if (!TAMER_EQUIP_STATE.shellRendered || !document.getElementById('tamer-equipment-cards')) {
+    const data = TAMER_EQUIP_STATE.data;
+    const categories = data.categories || [];
+    const sum = data.summary || {};
+
+    const totalCats = sum.categories || categories.length;
+    const totalSeries = sum.main_series || categories.reduce((acc, c) => acc + (c.items ? c.items.length : 0), 0);
+    const totalPieces = sum.total_pieces_and_levels || categories.reduce((acc, c) => acc + (c.items || []).reduce((s, it) => s + ((it.pieces || []).length), 0), 0);
+    const totalUpgrades = sum.total_upgrade_rows || categories.reduce((acc, c) => acc + (c.items || []).reduce((s, it) => s + ((it.upgrade_table || []).length), 0), 0);
+
+    const pillsHtml = `
+      <button type="button" class="eq-cat-pill" data-cat-id="all" onclick="setTamerEquipmentCat('all')">
+        <span>ทั้งหมด</span>
+        <span class="eq-cat-pill-count">${totalCats} หมวด</span>
+      </button>
+      ${categories.map(c => {
+        const iconUrl = c.icon || '/images/client_items/48010.png';
+        return `
+          <button type="button" class="eq-cat-pill" data-cat-id="${eqText(c.id)}" onclick="setTamerEquipmentCat('${eqText(c.id)}')">
+            <img src="${eqText(iconUrl)}" class="eq-cat-pill-icon" alt="" onerror="this.src='/images/client_items/5050.png';">
+            <span>${eqText(eqFormatCatShortName(c.name))}</span>
+            <span class="eq-cat-pill-count">${(c.items || []).length}</span>
+          </button>
+        `;
+      }).join('')}
+    `;
+
+    container.innerHTML = `
+      <div class="eq-shell">
+        <div class="eq-hero">
+          <div class="eq-hero-top">
+            <img src="/images/client_items/48010.png" class="eq-hero-icon" alt="Tamer Equipment" onerror="this.src='/images/client_items/5050.png';">
+            <div>
+              <h2 class="eq-hero-title">คู่มืออุปกรณ์สวมใส่เทมเมอร์ &amp; คอสตูมเซิร์ฟไทย (Tamer Equipment Database)</h2>
+              <div class="eq-hero-subtitle">
+                แยกหมวดหมู่ตามช่องสวมใส่จริงและเซ็ตดันเจี้ยนครบถ้วนตามไฟล์ไคลเอนต์เซิร์ฟเวอร์ไทยล่าสุด พร้อมค่าสเตตัสทุกชิ้น ทุกระดับ และตารางเสริมแกร่งตีบวก +1 ถึง +15
+              </div>
+              <div class="eq-summary-chips">
+                <span class="eq-summary-chip"><strong>${totalCats}</strong> หมวดหมู่</span>
+                <span class="eq-summary-chip"><strong>${totalSeries}</strong> เซ็ต / ซีรีส์หลัก</span>
+                <span class="eq-summary-chip"><strong>${totalPieces.toLocaleString()}</strong> ชิ้นส่วนและระดับ</span>
+                <span class="eq-summary-chip"><strong>${totalUpgrades.toLocaleString()}</strong> ขั้นตีบวก</span>
+                ${data.updated_at ? `<span class="eq-summary-chip">อัปเดตข้อมูล: <strong>${eqText(data.updated_at)}</strong></span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-toolbar">
+          <div id="eq-cat-pills" class="eq-cat-pills">${pillsHtml}</div>
+          <div class="eq-search-row">
+            <div class="eq-search-box">
+              <svg class="eq-search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="eq-search-input" type="text" class="eq-search-input" value="${eqText(TAMER_EQUIP_STATE.searchQuery)}" oninput="filterTamerEquipment(this.value)" placeholder="ค้นหาชื่อไอเทม, ชิ้นส่วน, รหัส ID, สเตตัส, หรือดันเจี้ยน...">
+              <button id="eq-search-clear" type="button" class="eq-search-clear" onclick="clearTamerEquipmentSearch()" title="ล้างคำค้นหา" style="display: none;" aria-label="ล้างคำค้นหา">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="eq-quick-filters">
+              <button id="eq-filter-upgrade" type="button" class="eq-filter-toggle" onclick="toggleTamerEquipmentQuickFilter('upgrade')">มีตารางตีบวก (+1~+15)</button>
+              <button id="eq-filter-set" type="button" class="eq-filter-toggle" onclick="toggleTamerEquipmentQuickFilter('set')">มีโบนัสเซ็ต</button>
+              <span id="eq-result-meta" class="eq-result-meta"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tamer-equipment-cards"></div>
+      </div>
+    `;
+    TAMER_EQUIP_STATE.shellRendered = true;
+  }
+
+  updateTamerEquipmentCards();
+}
+
+function updateTamerEquipmentCards() {
+  const cardsEl = document.getElementById('tamer-equipment-cards');
+  if (!cardsEl || !TAMER_EQUIP_STATE.data) return;
+
   const data = TAMER_EQUIP_STATE.data;
   const categories = data.categories || [];
   const activeCat = TAMER_EQUIP_STATE.activeCat || 'all';
   const searchQ = (TAMER_EQUIP_STATE.searchQuery || '').toLowerCase().trim();
+  const onlyUpgradable = TAMER_EQUIP_STATE.onlyUpgradable;
+  const onlySetBonus = TAMER_EQUIP_STATE.onlySetBonus;
 
-  // Filter Categories
+  // Sync pill & toggle states without tearing down search input
+  document.querySelectorAll('#eq-cat-pills .eq-cat-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-cat-id') === activeCat);
+  });
+  const clearBtn = document.getElementById('eq-search-clear');
+  if (clearBtn) clearBtn.style.display = searchQ ? 'flex' : 'none';
+  const upgBtn = document.getElementById('eq-filter-upgrade');
+  if (upgBtn) upgBtn.classList.toggle('active', onlyUpgradable);
+  const setBtn = document.getElementById('eq-filter-set');
+  if (setBtn) setBtn.classList.toggle('active', onlySetBonus);
+
   const filteredCats = categories.map(cat => {
     if (activeCat !== 'all' && cat.id !== activeCat) return null;
+    const catNameMatch = searchQ && (cat.name || '').toLowerCase().includes(searchQ);
     let items = cat.items || [];
-    if (searchQ) {
-      items = items.filter(it => {
-        const inName = (it.name || '').toLowerCase().includes(searchQ);
-        const inDesc = (it.desc || '').toLowerCase().includes(searchQ);
-        const inType = (it.type || '').toLowerCase().includes(searchQ);
-        const inDungeon = (it.dungeon || '').toLowerCase().includes(searchQ);
-        const inSource = (it.source || '').toLowerCase().includes(searchQ);
-        const inNotes = (it.notes || '').toLowerCase().includes(searchQ);
-        const inBis = (typeof it.bis_options === 'string' ? it.bis_options : '').toLowerCase().includes(searchQ);
-        const inStats = typeof it.stats === 'object' ? JSON.stringify(it.stats).toLowerCase().includes(searchQ) : '';
-        const inVars = typeof it.variations === 'object' ? JSON.stringify(it.variations).toLowerCase().includes(searchQ) : '';
-        const inPieces = Array.isArray(it.pieces) ? it.pieces.some(p => (p.name || '').toLowerCase().includes(searchQ) || (p.slot || '').toLowerCase().includes(searchQ)) : false;
-        return inName || inDesc || inType || inDungeon || inSource || inNotes || inBis || inStats || inVars || inPieces;
-      });
-      if (items.length === 0 && !(cat.name || '').toLowerCase().includes(searchQ)) return null;
+
+    if (onlyUpgradable) {
+      items = items.filter(it => Array.isArray(it.upgrade_table) && it.upgrade_table.length > 0);
     }
+    if (onlySetBonus) {
+      items = items.filter(it => Boolean(it.set_bonus));
+    }
+    if (searchQ && !catNameMatch) {
+      items = items.filter(it => {
+        if (eqBuildSearchBlob(it).includes(searchQ)) return true;
+        if (Array.isArray(it.pieces) && it.pieces.some(p =>
+          (p.name || '').toLowerCase().includes(searchQ) ||
+          (p.slot || '').toLowerCase().includes(searchQ) ||
+          (p.grade || '').toLowerCase().includes(searchQ) ||
+          (p.stats || '').toLowerCase().includes(searchQ) ||
+          String(p.iid || '').includes(searchQ)
+        )) return true;
+        if (Array.isArray(it.upgrade_table) && it.upgrade_table.some(u =>
+          (u.item || '').toLowerCase().includes(searchQ) ||
+          (u.lv || '').toLowerCase().includes(searchQ) ||
+          (u.stats || '').toLowerCase().includes(searchQ)
+        )) return true;
+        return false;
+      });
+    }
+    if (items.length === 0) return null;
     return { ...cat, items };
   }).filter(Boolean);
 
-  let pillsHtml = `
-    <button class="filter-pill ${activeCat === 'all' ? 'active' : ''}" onclick="setTamerEquipmentCat('all')">
-      ทั้งหมด (${categories.length} หมวด)
-    </button>
-  `;
-  categories.forEach(c => {
-    const isAct = activeCat === c.id;
-    let label = (c.name || '').split(' (')[0];
-    if (label.includes(': ')) label = label.split(': ')[1];
-    pillsHtml += `
-      <button class="filter-pill ${isAct ? 'active' : ''}" onclick="setTamerEquipmentCat('${esc(c.id)}')">
-        ${esc(label)}
-      </button>
-    `;
-  });
+  const matchedSeries = filteredCats.reduce((acc, c) => acc + c.items.length, 0);
+  const matchedPieces = filteredCats.reduce((acc, c) => acc + c.items.reduce((s, it) => s + ((it.pieces || []).length), 0), 0);
+  const metaEl = document.getElementById('eq-result-meta');
+  if (metaEl) {
+    metaEl.textContent = `แสดง ${matchedSeries} ซีรีส์ (${matchedPieces.toLocaleString()} ชิ้น/ระดับ)`;
+  }
 
-  let cardsHtml = '';
   if (filteredCats.length === 0) {
-    cardsHtml = `
-      <div style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
-        ไม่พบข้อมูลอุปกรณ์สวมใส่ที่ตรงกับการค้นหา "${esc(searchQ)}"
+    cardsEl.innerHTML = `
+      <div style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color);">
+        ไม่พบข้อมูลอุปกรณ์สวมใส่ที่ตรงกับเงื่อนไขการค้นหา${searchQ ? ` "${eqText(searchQ)}"` : ''}
       </div>
     `;
-  } else {
-    cardsHtml = filteredCats.map(cat => {
-      const itemsHtml = cat.items.map(it => {
-        // 1. Stats rendering (dict or string)
-        let statsHtml = '';
-        if (it.stats && typeof it.stats === 'object') {
-          const entries = Object.entries(it.stats);
+    return;
+  }
+
+  const PIECES_PREVIEW_LIMIT = 16;
+
+  cardsEl.innerHTML = filteredCats.map(cat => {
+    const itemsHtml = cat.items.map((it, idx) => {
+      const cardId = String(it.id || `${cat.id}_${idx}`);
+
+      // 1. Stats rendering
+      let statsHtml = '';
+      if (it.stats && typeof it.stats === 'object') {
+        const entries = Object.entries(it.stats);
+        if (entries.length > 0) {
           statsHtml = `
-            <div style="margin-top: 12px; background: rgba(0,0,0,0.25); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); padding: 12px;">
-              <div style="font-size: 0.84rem; font-weight: 800; color: #38bdf8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">
-                รายละเอียดสเตตัสและชิ้นส่วน (Piece Stats & Attributes)
+            <div class="eq-stats-panel">
+              <div class="eq-subhead">
+                <span>รายละเอียดสเตตัสและคุณลักษณะหลัก (Attributes &amp; Piece Summary)</span>
               </div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px;">
+              <div class="eq-stats-grid">
                 ${entries.map(([k, v]) => `
-                  <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 6px; padding: 8px 10px; font-size: 0.84rem;">
-                    <div style="font-weight: 700; color: #f1f5f9; display: flex; align-items: baseline; justify-content: space-between;">
-                      <span style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase;">${esc(k)}</span>
-                    </div>
-                    <div style="color: #34d399; font-weight: 700; margin-top: 3px; line-height: 1.4;">${esc(v)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        } else if (it.stats && typeof it.stats === 'string') {
-          statsHtml = `
-            <div style="margin-top: 10px; padding: 8px 12px; background: rgba(52,211,153,0.1); border-left: 3px solid #34d399; border-radius: 4px; font-size: 0.86rem; color: #a7f3d0; font-weight: 700;">
-              ${esc(it.stats)}
-            </div>
-          `;
-        }
-
-        // 2. Pieces Grid (ชิ้นส่วนในเซ็ต พร้อมรูปไอคอนแท้ทุกชิ้น)
-        let piecesHtml = '';
-        if (Array.isArray(it.pieces) && it.pieces.length > 0) {
-          const scrollStyle = it.pieces.length > 12 ? 'max-height: 480px; overflow-y: auto; padding-right: 6px;' : '';
-          piecesHtml = `
-            <div style="margin-top: 14px; background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); padding: 14px;">
-              <div style="font-size: 0.86rem; font-weight: 800; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
-                <span>ชิ้นส่วนในเซ็ต / ชิ้นส่วนที่เกี่ยวข้อง (${it.pieces.length} ชิ้น)</span>
-                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 400;">ไอคอนจริงจากไฟล์เกมเซิร์ฟไทย</span>
-              </div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; ${scrollStyle}">
-                ${it.pieces.map(p => `
-                  <div style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 8px 10px;">
-                    <img src="${esc(p.icon || '/images/client_items/' + p.iid + '.png')}" style="width: 34px; height: 34px; object-fit: contain; background: rgba(0,0,0,0.45); border-radius: 6px; padding: 2px; border: 1px solid rgba(255,255,255,0.12);" onerror="this.src='/images/client_items/5050.png';">
-                    <div style="min-width: 0; flex: 1;">
-                      <div style="font-size: 0.84rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${esc(p.name)}">
-                        ${esc(p.name)}
-                      </div>
-                      <div style="display: flex; align-items: center; gap: 6px; margin-top: 3px; flex-wrap: wrap;">
-                        ${p.slot ? `<span style="font-size: 0.72rem; color: #38bdf8; background: rgba(56,189,248,0.15); padding: 1px 6px; border-radius: 4px;">${esc(p.slot)}</span>` : ''}
-                        ${p.grade ? `<span style="font-size: 0.72rem; color: #f59e0b; background: rgba(245,158,11,0.15); padding: 1px 6px; border-radius: 4px;">${esc(p.grade)}</span>` : ''}
-                        ${p.iid ? `<span style="font-size: 0.7rem; color: #64748b;">ID: ${p.iid}</span>` : ''}
-                      </div>
-                    </div>
+                  <div class="eq-stat-box">
+                    <div class="eq-stat-key">${eqText(k)}</div>
+                    <div class="eq-stat-val">${eqText(v)}</div>
                   </div>
                 `).join('')}
               </div>
             </div>
           `;
         }
+      } else if (it.stats && typeof it.stats === 'string') {
+        statsHtml = `<div class="eq-stat-inline">${eqText(it.stats)}</div>`;
+      }
 
-        // 3. Set Bonus
-        let bonusBox = '';
-        if (it.set_bonus) {
-          bonusBox = `
-            <div style="margin-top: 12px; padding: 10px 14px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); border-radius: 8px; font-size: 0.86rem; color: #bae6fd;">
-              <strong style="color: #38bdf8;">โบนัสเซ็ตเมื่อใส่ครบทุกชิ้น (Set Bonus):</strong> ${esc(it.set_bonus)}
-            </div>
-          `;
-        }
+      // 2. Set Bonus
+      const bonusBox = it.set_bonus ? `
+        <div class="eq-callout eq-callout--bonus">
+          <strong style="color: #38bdf8;">โบนัสเซ็ต (Set Effect):</strong> ${eqText(it.set_bonus)}
+        </div>
+      ` : '';
 
-        // 4. BiS Options & Max Values
-        let bisBox = '';
-        if (it.bis_options || it.max_values || it.slots || it.stat_pool) {
-          bisBox = `
-            <div style="margin-top: 12px; padding: 12px 14px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; font-size: 0.86rem;">
-              ${it.slots ? `<div style="margin-bottom: 6px; color: #cbd5e1;">• จำนวนช่องออปชั่น: <strong style="color: #38bdf8;">${esc(it.slots)}</strong></div>` : ''}
-              ${it.bis_options ? `<div style="margin-bottom: 6px; color: #fde68a;">• <strong>ออปชั่นที่ดีที่สุด (BiS Recommendations):</strong> <span style="color: #4ade80; font-weight: 800;">${esc(it.bis_options)}</span></div>` : ''}
-              ${it.max_values ? `<div style="margin-bottom: 6px; color: #fef08a;">• <strong>ค่าสูงสุด (Max Roll):</strong> <span style="color: #fbbf24; font-weight: 700;">${esc(it.max_values)}</span></div>` : ''}
-              ${it.stat_pool ? `<div style="color: #94a3b8; font-size: 0.8rem;">• พูลออปชั่นทั้งหมดที่สุ่มได้: ${esc(it.stat_pool)}</div>` : ''}
-            </div>
-          `;
-        }
+      // 3. BiS Options & Max Values
+      const bisBox = (it.bis_options || it.max_values || it.slots || it.stat_pool) ? `
+        <div class="eq-callout eq-callout--bis">
+          ${it.slots ? `<div><strong>จำนวนช่องออปชั่น:</strong> <span style="color: #38bdf8; font-weight: 700;">${eqText(it.slots)}</span></div>` : ''}
+          ${it.bis_options ? `<div><strong>ออปชั่นแนะนำ (BiS):</strong> <span style="color: #4ade80; font-weight: 700;">${eqText(it.bis_options)}</span></div>` : ''}
+          ${it.max_values ? `<div><strong>ค่าสูงสุดต่อแถว (Max Roll 100% / 200% DP):</strong> <span style="color: #fbbf24; font-weight: 700;">${eqText(it.max_values)}</span></div>` : ''}
+          ${it.stat_pool ? `<div style="color: #cbd5e1; font-size: 0.8rem; margin-top: 3px;"><strong>พูลออปชั่นที่สุ่มได้:</strong> ${eqText(it.stat_pool)}</div>` : ''}
+        </div>
+      ` : '';
 
-        // 5. Variations (List or String)
-        let varsBox = '';
-        if (it.variations) {
-          if (Array.isArray(it.variations)) {
-            varsBox = `
-              <div style="margin-top: 12px; background: rgba(0,0,0,0.25); border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); padding: 12px;">
-                <div style="font-size: 0.84rem; font-weight: 800; color: #fbbf24; margin-bottom: 8px; text-transform: uppercase;">
-                  รุ่น / ประเภทไอเทม (Variants & Types)
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 6px;">
-                  ${it.variations.map(v => `
-                    <div style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.45; padding: 4px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">
-                      • ${esc(v)}
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            `;
-          } else if (typeof it.variations === 'string') {
-            varsBox = `
-              <div style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">
-                <strong>รุ่นที่มีในเกม:</strong> <span style="color: #cbd5e1;">${esc(it.variations)}</span>
-              </div>
-            `;
+      // 4. Pieces Grid with stats, smart expand, and search highlighting
+      let piecesHtml = '';
+      if (Array.isArray(it.pieces) && it.pieces.length > 0) {
+        const pieceMatchesQuery = p => Boolean(searchQ) && (
+          (p.name || '').toLowerCase().includes(searchQ) ||
+          (p.slot || '').toLowerCase().includes(searchQ) ||
+          (p.grade || '').toLowerCase().includes(searchQ) ||
+          (p.stats || '').toLowerCase().includes(searchQ) ||
+          String(p.iid || '').includes(searchQ)
+        );
+
+        let orderedPieces = it.pieces;
+        if (searchQ) {
+          const matching = it.pieces.filter(pieceMatchesQuery);
+          if (matching.length > 0) {
+            const nonMatching = it.pieces.filter(p => !pieceMatchesQuery(p));
+            orderedPieces = [...matching, ...nonMatching];
           }
         }
 
-        // 6. Notes
-        let notesBox = '';
-        if (it.notes) {
-          notesBox = `
-            <div style="margin-top: 10px; font-size: 0.82rem; color: #94a3b8; line-height: 1.45;">
-              <strong style="color: #cbd5e1;">หมายเหตุ / คำแนะนำ:</strong> ${esc(it.notes)}
+        const isExpanded = TAMER_EQUIP_STATE.expandedPieces.has(cardId) || Boolean(searchQ);
+        const needCollapse = orderedPieces.length > PIECES_PREVIEW_LIMIT;
+        const visiblePieces = (needCollapse && !isExpanded) ? orderedPieces.slice(0, PIECES_PREVIEW_LIMIT) : orderedPieces;
+        const hiddenCount = orderedPieces.length - visiblePieces.length;
+
+        piecesHtml = `
+          <div class="eq-pieces-wrap">
+            <div class="eq-subhead">
+              <span>ชิ้นส่วน / ระดับทั้งหมดในเซิร์ฟไทย (${it.pieces.length} รายการ)</span>
+              <span style="font-size: 0.74rem; color: #94a3b8; font-weight: 400;">ไอคอนและค่าสเตตัสจากฐานข้อมูลไคลเอนต์</span>
+            </div>
+            <div class="eq-pieces-grid">
+              ${visiblePieces.map(p => {
+                const isMatch = pieceMatchesQuery(p);
+                const iconSrc = p.icon || `/images/client_items/${p.iid || 5050}.png`;
+                return `
+                  <div class="eq-piece-card${isMatch ? ' is-match' : ''}">
+                    <img src="${eqText(iconSrc)}" class="eq-piece-icon" loading="lazy" alt="${eqText(p.name)}" onerror="this.src='/images/client_items/5050.png';">
+                    <div class="eq-piece-body">
+                      <div class="eq-piece-name" title="${eqText(p.name)}">${eqText(p.name)}</div>
+                      <div class="eq-piece-badges">
+                        ${p.slot ? `<span class="eq-piece-slot">${eqText(p.slot)}</span>` : ''}
+                        ${p.grade ? `<span class="eq-piece-grade">${eqText(p.grade)}</span>` : ''}
+                        ${p.iid ? `<span class="eq-piece-iid">ID: ${eqText(p.iid)}</span>` : ''}
+                      </div>
+                      ${p.stats ? `<div class="eq-piece-stats">${eqText(p.stats)}</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${needCollapse && !searchQ ? `
+              <button type="button" class="eq-toggle-btn" onclick="toggleTamerEquipPieces('${eqText(cardId)}')">
+                ${isExpanded ? `ย่อรายการชิ้นส่วน (แสดง 16 จาก ${orderedPieces.length})` : `แสดงครบทั้ง ${orderedPieces.length} ชิ้น / ระดับ (+${hiddenCount} รายการ)`}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // 5. Enhancement / Upgrade Table (+1 to +10 / +15)
+      let upgradeHtml = '';
+      if (Array.isArray(it.upgrade_table) && it.upgrade_table.length > 0) {
+        const uRows = it.upgrade_table;
+        const matchInUpgrade = Boolean(searchQ) && uRows.some(u =>
+          (u.item || '').toLowerCase().includes(searchQ) ||
+          (u.lv || '').toLowerCase().includes(searchQ) ||
+          (u.stats || '').toLowerCase().includes(searchQ)
+        );
+        const isUpgExpanded = TAMER_EQUIP_STATE.expandedUpgrades.has(cardId) || matchInUpgrade || uRows.length <= 15;
+        const firstRow = uRows[0];
+        const lastRow = uRows[uRows.length - 1];
+        const hasItemCol = uRows.some(u => Boolean(u.item));
+
+        upgradeHtml = `
+          <div class="eq-upgrade-wrap">
+            <div class="eq-upgrade-head">
+              <div>
+                <div class="eq-upgrade-title">${eqText(it.upgrade_label || 'ตารางเสริมแกร่ง / ตีบวก')} (${uRows.length} ขั้น)</div>
+                <div class="eq-upgrade-preview">
+                  เริ่มต้น ${eqText(firstRow.lv)} (${eqText(firstRow.stats)}) ถึง ${eqText(lastRow.lv)} (${eqText(lastRow.stats)})
+                </div>
+              </div>
+              ${uRows.length > 15 ? `
+                <button type="button" class="eq-toggle-btn" style="margin-top: 0;" onclick="toggleTamerEquipUpgrade('${eqText(cardId)}')">
+                  ${isUpgExpanded ? 'ซ่อนตารางตีบวก' : `เปิดตารางตีบวกครบทั้ง ${uRows.length} ขั้น`}
+                </button>
+              ` : ''}
+            </div>
+            ${isUpgExpanded ? `
+              <div class="eq-upgrade-table-wrap">
+                <table class="eq-upgrade-table">
+                  <thead>
+                    <tr>
+                      ${hasItemCol ? '<th>ชิ้นส่วน</th>' : ''}
+                      <th>ระดับ</th>
+                      <th>สเตตัสสะสม</th>
+                      <th>โอกาสสำเร็จ</th>
+                      <th>ค่าใช้จ่าย (Bits)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${uRows.map(u => `
+                      <tr>
+                        ${hasItemCol ? `<td>${eqText(u.item || '-')}</td>` : ''}
+                        <td class="eq-upgrade-lv">${eqText(u.lv || '-')}</td>
+                        <td class="eq-upgrade-stats">${eqText(u.stats || '-')}</td>
+                        <td>${eqText(u.rate || '-')}</td>
+                        <td>${eqText(u.bits || '-')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // 6. Variations
+      let varsBox = '';
+      if (it.variations) {
+        if (Array.isArray(it.variations) && it.variations.length > 0) {
+          varsBox = `
+            <div class="eq-stats-panel">
+              <div class="eq-subhead" style="color: #fbbf24;">รุ่น / ประเภทไอเทม (Variants)</div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                ${it.variations.map(v => `
+                  <div style="font-size: 0.83rem; color: #cbd5e1; line-height: 1.45; padding: 5px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">
+                    ${eqText(v)}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (typeof it.variations === 'string') {
+          varsBox = `
+            <div style="margin-top: 10px; font-size: 0.84rem; color: #94a3b8;">
+              <strong style="color: #cbd5e1;">รุ่นที่มีในเกม:</strong> ${eqText(it.variations)}
             </div>
           `;
         }
+      }
 
-        const itemIcon = it.icon || (it.icon_id ? `/images/client_items/${it.icon_id}.png` : '/images/client_items/5050.png');
+      // 7. Notes
+      const notesBox = it.notes ? `
+        <div style="margin-top: 10px; font-size: 0.82rem; color: #94a3b8; line-height: 1.45;">
+          <strong style="color: #cbd5e1;">หมายเหตุ / คำแนะนำ:</strong> ${eqText(it.notes)}
+        </div>
+      ` : '';
 
-        return `
-          <div class="panel" style="padding: 18px; margin-bottom: 16px; border-left: 3px solid #38bdf8;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <img src="${esc(itemIcon)}" style="width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: rgba(0,0,0,0.5); padding: 4px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(0,0,0,0.4);" onerror="this.src='/images/client_items/5050.png';">
-                <div>
-                  <h4 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #fff;">${esc(it.name)}</h4>
-                  <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                    ${it.type ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">${esc(it.type)}</span>` : ''}
-                    ${it.dungeon ? `<span class="badge" style="background: rgba(147, 51, 234, 0.25); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4);">${esc(it.dungeon)}</span>` : ''}
-                    ${it.duration ? `<span class="badge" style="background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35);">${esc(it.duration)}</span>` : ''}
-                    ${it.source ? `<span>แหล่งที่มา: <strong style="color: #f1f5f9;">${esc(it.source)}</strong></span>` : ''}
-                  </div>
+      const itemIcon = it.icon || (it.icon_id ? `/images/client_items/${it.icon_id}.png` : '/images/client_items/5050.png');
+
+      return `
+        <div class="panel eq-card">
+          <div class="eq-card-head">
+            <div class="eq-card-title-wrap">
+              <img src="${eqText(itemIcon)}" class="eq-card-icon" alt="${eqText(it.name)}" onerror="this.src='/images/client_items/5050.png';">
+              <div>
+                <h4 class="eq-card-title">${eqText(it.name)}</h4>
+                <div class="eq-card-meta">
+                  ${it.type ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">${eqText(it.type)}</span>` : ''}
+                  ${it.dungeon ? `<span class="badge" style="background: rgba(147, 51, 234, 0.25); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4);">${eqText(it.dungeon)}</span>` : ''}
+                  ${it.duration ? `<span class="badge" style="background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35);">${eqText(it.duration)}</span>` : ''}
+                  ${it.source ? `<span>แหล่งที่มา: <strong style="color: #f1f5f9;">${eqText(it.source)}</strong></span>` : ''}
                 </div>
               </div>
             </div>
-
-            ${it.desc ? `<div style="font-size: 0.88rem; color: #cbd5e1; margin-top: 10px; line-height: 1.5; white-space: pre-line;">${esc(it.desc)}</div>` : ''}
-
-            ${bonusBox}
-            ${bisBox}
-            ${statsHtml}
-            ${piecesHtml}
-            ${varsBox}
-            ${notesBox}
           </div>
-        `;
-      }).join('');
-
-      const catIcon = cat.icon || '/images/client_items/48010.png';
-
-      return `
-        <div style="margin-bottom: 34px;">
-          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px;">
-            <img src="${esc(catIcon)}" style="width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));" onerror="this.src='/images/client_items/5050.png';">
-            <h3 style="margin: 0; font-size: 1.22rem; font-weight: 800; color: #fff;">${esc(cat.name)}</h3>
-            ${cat.badge ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); font-size: 0.75rem;">${esc(cat.badge)}</span>` : ''}
-            <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: auto;">(${cat.items.length} รายการหลัก)</span>
-          </div>
-          ${cat.desc ? `<div style="font-size: 0.86rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.5;">${esc(cat.desc)}</div>` : ''}
-          ${itemsHtml}
+          ${it.desc ? `<div class="eq-card-desc">${eqText(it.desc)}</div>` : ''}
+          ${bonusBox}
+          ${bisBox}
+          ${statsHtml}
+          ${piecesHtml}
+          ${upgradeHtml}
+          ${varsBox}
+          ${notesBox}
         </div>
       `;
     }).join('');
-  }
 
-  container.innerHTML = `
-    <div style="margin-bottom: 20px;">
-      <!-- Banner -->
-      <div class="panel" style="padding: 20px; background: linear-gradient(135deg, rgba(56,189,248,0.15) 0%, rgba(15,23,42,0.85) 100%); border-color: rgba(56,189,248,0.35); margin-bottom: 16px;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <img src="/images/client_items/48010.png" style="width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(56,189,248,0.4));" onerror="this.src='/images/client_items/5050.png';">
-          <div>
-            <h2 style="margin: 0; font-size: 1.35rem; font-weight: 900; color: #fff;">
-              คู่มืออุปกรณ์สวมใส่เทมเมอร์ & คอสตูม (Tamer Equipment & Costumes Guide)
-            </h2>
-            <div style="font-size: 0.86rem; color: #94a3b8; margin-top: 4px;">
-              รวบรวมไอเทมสวมใส่ของเทมเมอร์ครบถ้วน 100% สเตตัสจริงตามเซิร์ฟเวอร์ไทยล่าสุด ทั้งชุดเซ็ตดันเจี้ยน 4 เทพ & หวงหลงมอน, ห้องแล็บไกเซอร์, ดันเจี้ยนสปิริต, ทะเลทราย, คอสตูมสัตว์เลี้ยง/ชุดนอน, เครื่องประดับเอนด์เกม BiS, คีย์ริง, ดิจิไวซ์, XAI, ออร่า, ปีกแม่เหล็ก และแว่นตา
-            </div>
-          </div>
+    const catIcon = cat.icon || '/images/client_items/48010.png';
+    return `
+      <div class="eq-cat-section">
+        <div class="eq-cat-header">
+          <img src="${eqText(catIcon)}" class="eq-cat-header-icon" alt="" onerror="this.src='/images/client_items/5050.png';">
+          <h3 class="eq-cat-header-title">${eqText(cat.name)}</h3>
+          ${cat.badge ? `<span class="badge" style="background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); font-size: 0.75rem;">${eqText(cat.badge)}</span>` : ''}
+          <span class="eq-cat-header-count">${cat.items.length} รายการหลัก</span>
         </div>
+        ${cat.desc ? `<div class="eq-cat-desc">${eqText(cat.desc)}</div>` : ''}
+        ${itemsHtml}
       </div>
-
-      <!-- Controls: Category Pills & Search -->
-      <div style="margin-bottom: 16px;">
-        <div class="filter-pills" style="margin-bottom: 12px; flex-wrap: wrap; gap: 6px;">
-          ${pillsHtml}
-        </div>
-        <div style="position: relative; max-width: 450px;">
-          <input type="text" class="search-input" value="${esc(searchQ)}" oninput="filterTamerEquipment(this.value)" placeholder="ค้นหาชื่อชุด, เครื่องประดับ, สเตตัส, หรือดันเจี้ยน..." style="width: 100%; padding: 9px 12px 9px 36px; border-radius: 8px;">
-          <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;">🔍</span>
-        </div>
-      </div>
-
-      <!-- Cards Container -->
-      <div id="tamer-equipment-cards">
-        ${cardsHtml}
-      </div>
-    </div>
-  `;
+    `;
+  }).join('');
 }
