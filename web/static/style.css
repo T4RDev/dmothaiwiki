@@ -6480,11 +6480,6 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
   border-radius: 4px;
 }
 
-.eq-piece-iid {
-  font-size: 0.69rem;
-  color: #64748b;
-}
-
 .eq-piece-stats {
   margin-top: 5px;
   font-size: 0.77rem;

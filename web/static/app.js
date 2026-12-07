@@ -4771,7 +4771,6 @@ function renderGuide() {
                   <span class="guide-quest-title">#${qIdx + 1}. ${esc(q.title)}</span>
                   ${lvlBadges}
                   <span class="guide-badge-map">${esc(q.map_name)}</span>
-                  <small style="color:var(--text-sub);font-size:0.75rem;">(ID: ${q.id})</small>
                 </div>
 
                 ${preQuestHtml}
@@ -6472,7 +6471,7 @@ function renderTamerEquipmentView() {
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input id="eq-search-input" type="text" class="eq-search-input" value="${eqText(TAMER_EQUIP_STATE.searchQuery)}" oninput="filterTamerEquipment(this.value)" placeholder="ค้นหาชื่อไอเทม, ชิ้นส่วน, รหัส ID, สเตตัส, หรือดันเจี้ยน...">
+              <input id="eq-search-input" type="text" class="eq-search-input" value="${eqText(TAMER_EQUIP_STATE.searchQuery)}" oninput="filterTamerEquipment(this.value)" placeholder="ค้นหาชื่อไอเทม, ชิ้นส่วน, สเตตัส, หรือดันเจี้ยน...">
               <button id="eq-search-clear" type="button" class="eq-search-clear" onclick="clearTamerEquipmentSearch()" title="ล้างคำค้นหา" style="display: none;" aria-label="ล้างคำค้นหา">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -6537,8 +6536,7 @@ function updateTamerEquipmentCards() {
           (p.name || '').toLowerCase().includes(searchQ) ||
           (p.slot || '').toLowerCase().includes(searchQ) ||
           (p.grade || '').toLowerCase().includes(searchQ) ||
-          (p.stats || '').toLowerCase().includes(searchQ) ||
-          String(p.iid || '').includes(searchQ)
+          (p.stats || '').toLowerCase().includes(searchQ)
         )) return true;
         if (Array.isArray(it.upgrade_table) && it.upgrade_table.some(u =>
           (u.item || '').toLowerCase().includes(searchQ) ||
@@ -6623,8 +6621,7 @@ function updateTamerEquipmentCards() {
           (p.name || '').toLowerCase().includes(searchQ) ||
           (p.slot || '').toLowerCase().includes(searchQ) ||
           (p.grade || '').toLowerCase().includes(searchQ) ||
-          (p.stats || '').toLowerCase().includes(searchQ) ||
-          String(p.iid || '').includes(searchQ)
+          (p.stats || '').toLowerCase().includes(searchQ)
         );
 
         let orderedPieces = it.pieces;
@@ -6659,7 +6656,6 @@ function updateTamerEquipmentCards() {
                       <div class="eq-piece-badges">
                         ${p.slot ? `<span class="eq-piece-slot">${eqText(p.slot)}</span>` : ''}
                         ${p.grade ? `<span class="eq-piece-grade">${eqText(p.grade)}</span>` : ''}
-                        ${p.iid ? `<span class="eq-piece-iid">ID: ${eqText(p.iid)}</span>` : ''}
                       </div>
                       ${p.stats ? `<div class="eq-piece-stats">${eqText(p.stats)}</div>` : ''}
                     </div>
