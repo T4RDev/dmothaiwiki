@@ -124,7 +124,7 @@ def format_skill_effects(sid):
         if fmt == "int":
             parts.append(f"{label} +{val:,}")
         elif fmt == "pct100":
-            v = val / 100.0
+            v = val / 100.0 if val >= 100 else float(val)
             parts.append(f"{label} +{v:g}%")
         elif fmt == "pct":
             parts.append(f"{label} +{val:,}%")
@@ -411,7 +411,146 @@ def build_single_upgrade_table(iid):
 categories = []
 
 # =========================================================================
-# CAT 1: ชุดเซ็ตดันเจี้ยน & โบนัสเซ็ต (Set Clothing & Dungeon Sets)
+# CAT 1: ชุดเซ็ท & คอสตูมชิ้นเดียว (Costumes - Slot #8, 100% Client Coverage)
+# =========================================================================
+def _costume_duration_label(name):
+    m = re.search(r"(\d+\s*วัน|\d+\s*ชั่วโมง|ถาวร)", name)
+    if m:
+        return m.group(1)
+    if "Unlimited" in name:
+        return "ถาวร"
+    return "คอสตูมชิ้นเดียว"
+
+all_costume_ids = sorted([
+    x["id"] for x in raw_catalog
+    if x.get("category") == "ชุดคอสทูม"
+    and x["id"] != 30
+    and (x.get("name") or "").strip() not in ("", "-")
+    and "Dummy" not in (x.get("name") or "")
+    and "ดัมมี่" not in (x.get("name") or "")
+])
+
+costume_buckets = {
+    "pajamas": [],
+    "digimon_special": [],
+    "marine_winter": [],
+    "summer_swim": [],
+    "mascot": [],
+    "sports": [],
+    "school_other": [],
+}
+
+for cid in all_costume_ids:
+    nm = get_name(cid)
+    if any(k in nm for k in ("ชุดนอน", "ไดโนเสาร์", "น้องเหมียว")):
+        costume_buckets["pajamas"].append(cid)
+    elif any(k in nm for k in ("ดิจิมอนไกเซอร์", "เทลมอน", "พาตามอน", "บลิ้งบลิ้ง", "เด็กผู้ถูกเลือก", "เทมเมอร์แบบพิเศษ", "ออกผจญภัย")):
+        costume_buckets["digimon_special"].append(cid)
+    elif any(k in nm for k in ("มารีน", "วินเทอร์เคป", "สโนว์บอร์ด", "สเก็ต", "มนุษย์หิมะ")):
+        costume_buckets["marine_winter"].append(cid)
+    elif any(k in nm for k in ("ว่ายน้ำ", "ฤดูร้อน", "ฮาวาย", "Divingsuit", "ประดาน้ำ")):
+        costume_buckets["summer_swim"].append(cid)
+    elif any(k in nm for k in ("ชุดหมี", "แพนด้า", "Teddy", "กระต่าย", "หูแมว")):
+        costume_buckets["mascot"].append(cid)
+    elif any(k in nm for k in ("ฟุตบอล", "ยิงธนู", "เทควันโด", "ฟันดาบ", "ซูโม่", "เทนนิส")):
+        costume_buckets["sports"].append(cid)
+    else:
+        costume_buckets["school_other"].append(cid)
+
+def _build_costume_pieces(iids, default_slot="คอสตูม (ชิ้นเดียว)"):
+    return [make_piece(i, default_slot, _costume_duration_label(get_name(i))) for i in iids]
+
+costume_items = [
+    {
+        "id": "costume_pajamas_duck_dino_cat",
+        "name": f"ชุดนอนเป็ด, ชุดนอนไดโนเสาร์, ชุดนอนแมว & ชุดนอนน้องเหมียว ({len(costume_buckets['pajamas'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (One-Piece Pajamas)",
+        "duration": "1 / 7 / 15 / 30 วัน / ถาวร",
+        "icon": client_icon(154104),
+        "desc": "ซีรีส์ชุดนอนฟาร์มเลเวลและสกิลยอดฮิตที่สุดในเซิร์ฟเวอร์ไทย ครอบคลุมครบทุกเทมเมอร์ ได้แก่ ชุดนอนเป็ด (ปกติ + ครบรอบ 12 ปี 4 เกรด: ธรรมดา / ขี้เหร่ / น่ารัก / สุดยอด), ชุดนอนไดโนเสาร์, ชุดนอนแมว, ชุดนอนน้องเหมียว และชุดนอนฮิคาริ",
+        "source": "แคชช็อป / กิจกรรมครบรอบ / ตั๋วแลกชุดนอน",
+        "bis_options": "ชุดนอนเป็ด / ไดโนเสาร์ / แมว (30D): MS +77%, EXP +1,500%, Skill DMG +10% | ชุดนอนน้องเหมียว: MS +77%, EXP +1,500%, HP +1,500",
+        "stats": {
+            "ชุดนอนเป็ด / ไดโนเสาร์ / แมว": "MS +77%, EXP +1,500%, Skill DMG +10%",
+            "ชุดนอนเป็ดครบรอบ 12 ปี (น่ารัก/สุดยอด)": "MS +77%, AT +400, EXP +500% (ถึง +1,000% ตามแพ็ค)",
+            "ชุดนอนน้องเหมียว": "MS +77%, EXP +1,500%, HP +1,500 (มีสาย HP/DS/AT/SCD)",
+        },
+        "pieces": _build_costume_pieces(costume_buckets["pajamas"]),
+    },
+    {
+        "id": "costume_digimon_kaiser_tailmon_patamon",
+        "name": f"ชุดเครื่องแต่งกายดิจิมอนไกเซอร์, เทลมอน, พาตามอน & แฟชั่นพิเศษ ({len(costume_buckets['digimon_special'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (Special & Digimon Theme)",
+        "duration": "1 / 7 / 15 / 30 วัน / ถาวร",
+        "icon": client_icon(155253),
+        "desc": "รวมชุดเซ็ทชิ้นเดียวสายท็อปและธีมดิจิมอนคู่หูครบทุกแบบ ได้แก่ เครื่องแต่งกายของดิจิมอนไกเซอร์ (MS +88%, EXP +2,000%, HP +2,000!), ชุดเทลมอนของฮิคาริ, ชุดพาตามอนของทาเครุ, ชุดเจ้าหญิงบลิ้งบลิ้ง (มีมี่), ชุดเด็กผู้ถูกเลือก และชุดเทมเมอร์แบบพิเศษ",
+        "source": "แคชช็อป / อีเวนต์ลิมิเต็ด / แพ็คเกจพิเศษ",
+        "bis_options": "เครื่องแต่งกายของดิจิมอนไกเซอร์ [155253]: MS +88%, EXP +2,000%, HP +2,000 | ชุดเทลมอน/พาตามอน/บลิ้งบลิ้ง: MS +77%, EXP +1,000%, AT +300",
+        "pieces": _build_costume_pieces(costume_buckets["digimon_special"]),
+    },
+    {
+        "id": "costume_marine_winter_snow_skate",
+        "name": f"ชุดเนวี มารีน, ไวท์ มารีน, วินเทอร์เคป, สโนว์บอร์ด & สเก็ตลีลา ({len(costume_buckets['marine_winter'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (Marine & Winter Series)",
+        "duration": "1 / 7 / 15 / 30 วัน / ถาวร",
+        "icon": client_icon(181266),
+        "desc": "คอสตูมธีมกะลาสีและฤดูหนาวครบทุกเทมเมอร์: เนวี มารีน (60 ชิ้น), ไวท์ มารีน (60 ชิ้น), วินเทอร์เคป (60 ชิ้น), คอสตูมสโนว์บอร์ด, คอสตูมสเก็ตลีลา และชุดมนุษย์หิมะ ให้ค่า MS +77%~+88% และ EXP +1,500%~+2,500%",
+        "source": "แคชช็อป / กิจกรรมฤดูหนาว / ตู้สุ่มแฟชั่น",
+        "bis_options": "ชุดสโนว์บอร์ด [15 วัน] [129103]: MS +88%, EXP +2,500%, Skill DMG +20%, AT +1,100, HP +2,500 | มารีน/วินเทอร์/สเก็ต: MS +77%, EXP +1,500%, HP +1,500",
+        "pieces": _build_costume_pieces(costume_buckets["marine_winter"]),
+    },
+    {
+        "id": "costume_summer_swimsuit_hawaii_diving",
+        "name": f"ชุดว่ายน้ำ, ชุดแฟชั่นฤดูร้อน, ชุดฮาวาย & ชุดประดาน้ำ ({len(costume_buckets['summer_swim'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (Summer & Swimwear)",
+        "duration": "1 / 7 / 30 วัน / ถาวร",
+        "icon": client_icon(180466),
+        "desc": "รวมชุดเซ็ทฤดูร้อนครบทุกภาค (แอดเวนเจอร์ / เซฟเวอร์ส) และครบทุกเทมเมอร์: ชุดว่ายน้ำรายตัว (ไทจิ, ยามาโตะ, โซระ, มีมี่, ทาเครุ, ฮิคาริ, มาซารุ, โทม่า, โยชิโนะ, อิคุโตะ), ชุดแฟชั่นฤดูร้อน, ชุดฮาวาย และชุดดำน้ำ (Divingsuit / Unlimited-Intimacy)",
+        "source": "แคชช็อป / กิจกรรมซัมเมอร์",
+        "bis_options": "ชุดว่ายน้ำรายเทมเมอร์ [HP/AT/DS]: MS +77%, EXP +1,500%, HP +1,500 | ชุดแฟชั่นฤดูร้อน: MS +77%, EXP +300%, AT +700",
+        "pieces": _build_costume_pieces(costume_buckets["summer_swim"]),
+    },
+    {
+        "id": "costume_mascot_teddy_panda_bunny",
+        "name": f"ชุดมาสคอตตุ๊กตาหมี, แพนด้า, หมีโพลาร์ & ชุดกระต่าย ({len(costume_buckets['mascot'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (Animal Mascot Suits)",
+        "duration": "1 / 7 / 15 / 30 วัน / ถาวร",
+        "icon": client_icon(17006),
+        "desc": "ชุดมาสคอตเต็มตัวสุดน่ารักทุกสีทุกแบบ: ชุดหมีแพนด้า, ชุดหมีเท็ดดี้สีน้ำตาล/ดำ, ชุดหมีขาวโพลาร์, ซีรีส์สุดน่ารัก (AT+150, DE+150, HP+500), ชุดกระต่ายชมจันทร์ / พระจันทร์เต็มดวง และที่คาดผมหูแมว",
+        "source": "แคชช็อป / กิจกรรมเทศกาลชูซอก & อีเวนต์",
+        "pieces": _build_costume_pieces(costume_buckets["mascot"]),
+    },
+    {
+        "id": "costume_sports_football_archery_tkd_fencing",
+        "name": f"ชุดฟุตบอลทุกสี, ยิงธนู, เทควันโด, ฟันดาบ & กรรมการซูโม่ ({len(costume_buckets['sports'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (Sports & Stadium)",
+        "duration": "3 ชม. / 1 / 7 / 15 / 30 / 60 / 90 วัน / ถาวร",
+        "icon": client_icon(17107),
+        "desc": "ชุดกีฬาครบทุกตระกูล: ชุดฟุตบอลทุกสี (เหลือง/ส้ม/เขียว/ฟ้า/น้ำเงิน/แดง/ดำ/ขาวแพรวพราว/ปีศาจแดง/ราชันสีขาว รุ่นน้องใหม่ถึงรุ่นอาชีพ), ชุดแข่งกีฬายิงธนู, ชุดเทควันโด, ชุดฟันดาบ, ชุดเล่นเทนนิส และชุดกรรมการซูโม่",
+        "source": "แคชช็อป / กิจกรรมกีฬา / อารีน่า",
+        "pieces": _build_costume_pieces(costume_buckets["sports"]),
+    },
+    {
+        "id": "costume_school_maid_santa_uniforms",
+        "name": f"ชุดยูนิฟอร์มโรงเรียน, เมด, ซานต้า, ชุดสูท & เครื่องแบบ DATS ({len(costume_buckets['school_other'])} ชิ้น)",
+        "type": "ชุดเซ็ทคอสตูมชิ้นเดียว (School, Festive & Fashion)",
+        "duration": "1 / 7 / 15 / 30 วัน / ถาวร",
+        "icon": client_icon(9583),
+        "desc": "คอสตูมแฟชั่น ยูนิฟอร์ม และเทศกาลที่เหลือทั้งหมดในไฟล์เกมเซิร์ฟไทย: ชุดยูนิฟอร์มโรงเรียน / ต้นแบบเซฟเวอร์ส / เข้ารูปสุดสมาร์ท, ชุดเจ้าหญิง (มีมี่), ชุดเมด (โยชิโนะ), ชุดเบลล์บอย/พนักงานต้อนรับ (โทม่า), ชุดซานต้า/ซานตาคลอส/สโนว์ซานต้า, ชุดสูทสีดำสุดเท่ และเครื่องแบบ DATS/อยู่บ้าน",
+        "source": "แคชช็อป / กิจกรรมคริสต์มาส & อีเวนต์",
+        "pieces": _build_costume_pieces(costume_buckets["school_other"]),
+    },
+]
+categories.append({
+    "id": "costumes",
+    "name": "ชุดเซ็ท & คอสตูมชิ้นเดียว (Costumes)",
+    "desc": f"รวมชุดเซ็ทแบบสวมใส่ชิ้นเดียวครบทั้งตัว (ช่องหน้ากากคอสตูม) ที่มีจริงในเซิร์ฟเวอร์ไทยทั้งหมด {len(all_costume_ids):,} รายการ ตั้งแต่ชุดนอนเป็ด, ไดโนเสาร์, แมว, ดิจิมอนไกเซอร์, มารีน, สโนว์บอร์ด, ว่ายน้ำ, มาสคอตสัตว์, กีฬา ไปจนถึงชุดยูนิฟอร์มและซานต้า",
+    "icon": "/images/ui/slots/slot_costume.png",
+    "items": costume_items,
+})
+
+# =========================================================================
+# CAT 2: เซ็ตดันเจี้ยน 6 ชิ้น & โบนัสเซ็ต (Dungeon Sets & Set Effect)
 # =========================================================================
 set_items = [
     {
@@ -560,9 +699,9 @@ set_items = [
 ]
 categories.append({
     "id": "set_clothing",
-    "name": "ชุดเซ็ตดันเจี้ยน & โบนัสเซ็ต (Set Clothing)",
+    "name": "เซ็ตดันเจี้ยน 6 ชิ้น & โบนัสเซ็ต (Dungeon Set Effect)",
     "desc": "ชุดเซ็ตสวมใส่ 6 ชิ้นที่มีเอฟเฟกต์เซ็ตและระบบอัปเกรดตีบวก +1 ถึง +15 ได้แก่ เซ็ต 4 สัตว์เทพ & ฟานลอนมอน, เซ็ตดิจิมอนไกเซอร์ & ร่างชิน, เซ็ตสปิริต 5 ธาตุ, เซ็ตหอคอยอนันต์, เซ็ตทะเลทราย, และเซ็ต DATS/อารีน่า",
-    "icon": "/images/ui/slots/slot_costume.png",
+    "icon": "/images/ui/ui_equipment.png",
     "items": set_items,
 })
 
@@ -1276,10 +1415,9 @@ categories.append({
 })
 
 # =========================================================================
-# CAT 14: XAI, ดิจิออร่า, คอสตูม & บัตรชื่อแม่เหล็ก (Aux, Costumes & ID Cards)
+# CAT 15: XAI, ดิจิออร่า & บัตรชื่อแม่เหล็ก (XAI, DigiAura & ID Cards)
 # =========================================================================
 xai_ids = sorted([x["id"] for x in raw_catalog if x.get("category") == "XAI system"])
-duck_ids = sorted([x["id"] for x in raw_catalog if "ชุดนอนเป็ด" in (x.get("name") or "") and x.get("category") == "ชุดคอสทูม" and "กล่อง" not in (x.get("name") or "")])[:20]
 
 xai_aura_items = [
     {
@@ -1309,22 +1447,6 @@ xai_aura_items = [
         ],
     },
     {
-        "id": "costume_duck_agumon_tailmon_all",
-        "name": "ชุดคอสตูม & ชุดนอนครบชุด (ชุดนอนเป็ด 20 เทมเมอร์, อากูมอน 5 ชิ้น, เทลมอนฮิคาริ 3 แบบ, กีฬา & แฟชั่นถาวร)",
-        "type": "ชุดคอสทูม (Costume)",
-        "duration": "30 วัน / ถาวร",
-        "icon": client_icon(duck_ids[0]) if duck_ids else client_icon(154112),
-        "desc": "รวมคอสตูมยอดนิยมในเซิร์ฟไทย: ชุดนอนเป็ดสีเหลืองครบเทมเมอร์ (EXP +1500%, MS +77%, Skill DMG +10%), ชุดคอสตูมอากูมอน 5 ชิ้น, ชุดเทลมอนฮิคาริ 3 แบบ (HP/AT/SCD), ชุดซานต้าพิเศษ, ชุดแข่งกีฬา (ยิงธนู/เทควันโด/ฟันดาบ), ชุดนักเรียน/เมด/เจ้าหญิง และชุดแฟชั่นฟุตบอล",
-        "source": "แคชช็อป / กิจกรรม / แลกเหรียญอารีน่า",
-        "pieces": (
-            [make_piece(i, "ชุดนอนเป็ด") for i in duck_ids] +
-            [make_piece(i, "อากูมอน/DATS/กีฬา/ซานต้า/ฟุตบอล") for i in [
-                10095, 10096, 10097, 10098, 10099, 17001, 9583, 17374, 17375, 17376,
-                17105, 17106, 17107, 9567, 17325, 79872, 180224, 180480
-            ] if i in cat]
-        ),
-    },
-    {
         "id": "magnetic_id_cards_all",
         "name": "บัตรชื่อแม่เหล็ก & ป้ายชื่อดูดของ (Magnetic ID Cards: Time Ruler, Heaven Wings, Digimon King +0~15, Blue/Yellow Wings & Fancy)",
         "type": "บัตรชื่อแม่เหล็กดูดของอัตโนมัติ (Auto-Loot + Stats)",
@@ -1344,8 +1466,8 @@ xai_aura_items = [
 ]
 categories.append({
     "id": "xai_aura_aux",
-    "name": "XAI, ดิจิออร่า, คอสตูม & ป้ายชื่อแม่เหล็ก",
-    "desc": "ระบบ XAI ทุกรุ่น (32 ชิ้น), ดิจิออร่า & แกนพลังงาน, ชุดคอสตูม/ชุดนอนเป็ด และบัตรชื่อแม่เหล็กดูดของอัตโนมัติ (รวมรุ่นตีบวก +1 ถึง +15)",
+    "name": "XAI, ดิจิออร่า & ป้ายชื่อแม่เหล็ก",
+    "desc": "ระบบ XAI ทุกรุ่น (32 ชิ้น), ดิจิออร่า & แกนพลังงาน และบัตรชื่อแม่เหล็กดูดของอัตโนมัติ (รวมรุ่นตีบวก +1 ถึง +15)",
     "icon": "/images/ui/slots/slot_xai.png",
     "items": xai_aura_items,
 })
