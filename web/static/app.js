@@ -5672,7 +5672,7 @@ function renderWeeklyDungeonsGuide() {
         <!-- Header -->
         <div class="leveling-tier-header" onclick="toggleWeeklyDungeon('${d.id}')" style="background: ${th.headerBg}; border-bottom-color: ${isExpanded ? th.border : 'transparent'};">
           <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0;">
-            <img src="${d.boss_icon || '/images/ui/ui_dungeon.png'}" class="stat-icon-inline" alt="" style="width: 46px; height: 46px; border-radius: 8px; border: 1px solid ${th.border}; background: #000; object-fit: contain; flex-shrink: 0;" onerror="this.src='/images/ui/ui_dungeon.png';">
+            <img src="${d.boss_icon || '/images/ui/ui_dungeon.png'}?v=2" alt="${esc(d.boss_name || d.name)}" style="width: 48px; height: 48px; border-radius: 8px; border: 1px solid ${th.border}; object-fit: cover; display: block; flex-shrink: 0;" onerror="this.src='/images/ui/ui_dungeon.png';">
             <div style="flex: 1; min-width: 0;">
               <div style="display: flex; align-items: center; gap: 8px;">
                 <span style="font-size: 1.18rem; font-weight: 800; color: #fff;">${esc(d.name)}</span>

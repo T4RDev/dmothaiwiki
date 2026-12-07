@@ -18,6 +18,7 @@
     npcExchanges: null,
     guide: null,
     levelingGuide: null,
+    weeklyDungeonsGuide: null,
     patches: null,
     stats: null,
     tamerEquipment: null
@@ -109,6 +110,12 @@
         if (path === '/api/leveling-guide') {
           const d = await loadData('levelingGuide', '/data/leveling_guide.json');
           return jsonResponse(d || { tiers: [], exp_mechanics: [] });
+        }
+
+        // 4.3 /api/weekly-dungeons-guide
+        if (path === '/api/weekly-dungeons-guide') {
+          const d = await loadData('weeklyDungeonsGuide', '/data/weekly_dungeons_guide.json');
+          return jsonResponse(d || { dungeons: [], total_dungeons: 0 });
         }
 
         // 5. /api/decks
