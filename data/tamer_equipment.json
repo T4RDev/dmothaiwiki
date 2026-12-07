@@ -4,8 +4,8 @@
   "server": "Thai Official Server",
   "summary": {
     "categories": 18,
-    "main_series": 113,
-    "total_pieces_and_levels": 3117,
+    "main_series": 144,
+    "total_pieces_and_levels": 3159,
     "total_upgrade_rows": 335
   },
   "categories": [
@@ -18501,7 +18501,7 @@
     {
       "id": "rings",
       "name": "แหวน (Rings)",
-      "desc": "แหวนทุกซีรีส์ในเซิร์ฟไทยครบทุกเลเวล: แหวนปาฏิหาริย์ Lv.1-พิเศษ, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ Lv.1-5 & เปล่งประกาย, ซีโร่ยูนิต, อารีน่า, แหวนความหวัง, แหวนปริศนา, อนันต์ และควอดคอร์",
+      "desc": "แหวนทุกซีรีส์ในเซิร์ฟไทยแยกครบทุกตระกูล: ปาฏิหาริย์, ฟานลองมอน, 4 สัตว์เทพ (ปกติ & เปล่งประกาย), ความหวัง, อารีน่า, ซีโร่ยูนิต, ฮาซาร์ด, ปริศนา, จัมปิ้ง, 4 เทพเก่า, คอร์, อนันต์, ทะเลทราย, การเติบโต และกิจกรรม 15 วัน",
       "icon": "/images/ui/slots/slot_ring.png",
       "items": [
         {
@@ -18510,7 +18510,7 @@
           "type": "แหวนอัปเกรด (Lv.1 - Special)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47020.png",
-          "desc": "แหวนปาฏิหาริย์ของแมกนามอน แสดงครบทุกเลเวลตั้งแต่ Lv.1 ถึง Lv.10 และระดับพิเศษ (5 ออปชั่น) สเตตัสจาก accoption.bin (100% Digitary Power; 200% คูณสอง!)",
+          "desc": "แหวนแห่งปาฏิหาริย์ของแมกนามอน แสดงครบทุกเลเวลตั้งแต่ Lv.1 ถึง Lv.10 และระดับพิเศษ (5 ออปชั่น) สเตตัสจาก accoption.bin (100% Digitary Power; 200% คูณสอง!)",
           "source": "แลกตั๋วปาฏิหาริย์ที่ NPC แมกนามอน (ศูนย์บัญชาการ DATS)",
           "bis_options": "AT / AT / Basic Att / Basic Att (หรือ AT / AT / HP / CT / Skill)",
           "max_values": "200% Digitary Power (ระดับพิเศษ): AT +600, SK +800, HP +1,600, DS +1,600, DE +50, CT +10%, Att +10%",
@@ -18615,12 +18615,12 @@
         },
         {
           "id": "ring_fanglongmon_all_levels",
-          "name": "แหวนศักดิ์สิทธิ์ของฟานลองมอน (Fanglongmon Ancient/Sacred Ring - Lv.1 ~ Lv.10)",
+          "name": "แหวนศักดิ์สิทธิ์ของฟานลองมอน (Fanglongmon Sacred Ring - Lv.1 ~ Lv.10)",
           "type": "แหวนเอนด์เกม (Lv.1 - Lv.10)",
           "dungeon": "ดันเจี้ยนฟานลอนมอน (Fanglongmon Dungeon)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/75524.png",
-          "desc": "แหวนศักดิ์สิทธิ์ของฟานลอนมอน แสดงครบทุกเลเวล Lv.1 ถึง Lv.10 สามารถอัปเกรดเพิ่มเพดานสเตตัสได้เรื่อยๆ ที่ NPC ดิจิทามะมอน",
+          "desc": "แหวนศักดิ์สิทธิ์ของฟานลองมอน แสดงครบทุกเลเวล Lv.1 ถึง Lv.10 สามารถอัปเกรดเพิ่มเพดานสเตตัสได้เรื่อยๆ ที่ NPC ดิจิทามะมอน",
           "source": "ดรอปจากบอสฟานลอนมอน & คราฟต์อัปเกรดที่ NPC ดิจิทามะมอน",
           "bis_options": "AT / AT / Basic Att / Basic Att (หรือ HP/CT)",
           "max_values": "Lv.10 @ 200% DP: HP +1,920, DS +1,920, AT +720, SK +960, DE +60, CT +12%, Att +12%",
@@ -18708,15 +18708,15 @@
           ]
         },
         {
-          "id": "ring_four_beasts_all_levels",
-          "name": "แหวนของสี่สัตว์เทพ & เปล่งประกาย (Four Holy Beasts Ring Lv.1~5 & Radiant Lv.1~5)",
-          "type": "แหวนเอนด์เกม (Lv.1 - 5 & Radiant)",
+          "id": "ring_four_beasts_std",
+          "name": "แหวนของสี่สัตว์เทพ (Four Holy Beasts Ring Lv.1 ~ Lv.5)",
+          "type": "แหวนเอนด์เกม (Lv.1 - Lv.5)",
           "dungeon": "ดันเจี้ยน 4 สัตว์เทพ ระดับยาก (Hard Mode)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/76086.png",
-          "desc": "แหวนสี่สัตว์เทพแบบปกติ Lv.1 ถึง Lv.5 และแบบเปล่งประกาย Lv.1 ถึง Lv.5 รวม 10 เลเวล หนึ่งในแหวนที่สเตตัสสูงสุดในเกม",
-          "source": "คราฟต์ที่ NPC ดิจิทามะมอน จากวัตถุดิบดัน 4 สัตว์เทพ Hard Mode",
-          "max_values": "Radiant Lv.5 @ 200% DP: HP +2,080, DS +2,080, AT +780, SK +1,040, CT +14%, Att +14%",
+          "icon": "/images/client_items/75619.png",
+          "desc": "แหวนสี่สัตว์เทพรุ่นมาตรฐาน Lv.1 ถึง Lv.5 ก่อนอัปเกรดเป็นขั้นเปล่งประกาย (Radiant)",
+          "source": "คราฟต์ที่ NPC ดิจิทามะมอน จากวัตถุดิบดันเจี้ยน 4 สัตว์เทพ",
+          "bis_options": "AT / AT / Basic Att / Basic Att",
           "pieces": [
             {
               "name": "แหวนของสี่สัตว์เทพ[lv.1]",
@@ -18757,7 +18757,21 @@
               "icon": "/images/client_items/75619.png",
               "grade": "Lv.5",
               "stats": "4 ช่อง (100% DP): HP +880, DS +880, DE +28, Att +6%, AT +330, SK +440, CT +6%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ring_four_beasts_radiant",
+          "name": "แหวนที่เปล่งประกายของสี่สัตว์เทพ (Radiant Four Holy Beasts Ring Lv.1 ~ Lv.5)",
+          "type": "แหวนท็อปเอนด์เกม (Radiant Lv.1 - Lv.5)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ ระดับยาก (Hard Mode)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/76086.png",
+          "desc": "แหวนสี่สัตว์เทพขั้นเปล่งประกาย (Radiant) Lv.1 ถึง Lv.5 หนึ่งในแหวนที่เพดานสเตตัสสูงสุดในสาย 4 สัตว์เทพ",
+          "source": "อัปเกรดจากแหวน 4 สัตว์เทพที่ NPC ดิจิทามะมอน (วัตถุดิบดัน 4 สัตว์เทพ Hard Mode)",
+          "bis_options": "AT / AT / Basic Att / Basic Att (หรือ CT/HP)",
+          "max_values": "Radiant Lv.5 @ 200% DP: HP +2,080, DS +2,080, AT +780, SK +1,040, CT +14%, Att +14%",
+          "pieces": [
             {
               "name": "แหวนที่เปล่งประกายของสี่สัตว์เทพ [Lv.1]",
               "iid": 76082,
@@ -18801,42 +18815,75 @@
           ]
         },
         {
-          "id": "ring_zero_arena_hope_hazard",
-          "name": "แหวนซีโร่ยูนิต, อารีน่าเปล่งประกาย, แหวนแห่งความหวัง & ดิจิตอลฮาซาร์ด",
-          "type": "แหวน 5 ออฟชั่น / อารีน่า (Endgame)",
+          "id": "ring_radiant_hope",
+          "name": "แหวนแห่งความหวังอันเปล่งประกาย (Radiant Ring of Hope)",
+          "type": "แหวนอารีน่า / 5 ออฟชั่น (Endgame)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47540.png",
+          "desc": "แหวนแห่งความหวังอันเปล่งประกาย [47540] รุ่นเอนด์เกม ให้ค่าสเตตัสสายดาเมจและความอึดระดับสูงสุด",
+          "source": "คอลอสเซียม / อารีน่าซีซั่น & NPC คราฟต์ศูนย์บัญชาการ DATS",
+          "pieces": [
+            {
+              "name": "แหวนแห่งความหวังอันเปล่งประกาย",
+              "iid": 47540,
+              "slot": "แหวน",
+              "icon": "/images/client_items/47540.png",
+              "grade": "แห่งความหวังเปล่งประกาย",
+              "stats": "5 ช่อง (100% DP): HP +1500, DS +1500, DE +100, AT +1000, SK +2000, DE% +15%, DS% +10%"
+            }
+          ]
+        },
+        {
+          "id": "ring_radiant_arena",
+          "name": "แหวนอารีน่าที่เปล่งประกาย (Radiant Arena Ring)",
+          "type": "แหวนอารีน่า (Colosseum)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47328.png",
+          "desc": "แหวนอารีน่าที่เปล่งประกาย [47328] รางวัลจากการไต่อันดับในคอลอสเซียม (Arena Colosseum)",
+          "source": "ร้านค้าอารีน่า (Colosseum Voucher) ศูนย์บัญชาการ DATS",
+          "pieces": [
+            {
+              "name": "แหวนอารีน่าที่เปล่งประกาย",
+              "iid": 47328,
+              "slot": "แหวน",
+              "icon": "/images/client_items/47328.png",
+              "grade": "อารีน่าเปล่งประกาย",
+              "stats": "5 ช่อง (100% DP): HP +960, DS +960, DE +30, Att +6%, AT +360, SK +480, CT +6%"
+            }
+          ]
+        },
+        {
+          "id": "ring_zero_unit",
+          "name": "แหวนซีโร่ยูนิต [5 ออฟชั่น] (Zero Unit Ring)",
+          "type": "แหวน 5 ออฟชั่น (Special)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/45055.png",
-          "desc": "แหวนพิเศษ 5 ช่องออฟชั่นและอารีน่า: แหวนซีโร่ยูนิต, แหวนอารีน่าที่เปล่งประกาย, แหวนแห่งความหวังอันเปล่งประกาย และแหวนดิจิตอลฮาซาร์ด",
-          "source": "อารีน่า / ดาต้าซัมมอน / แพ็คเกจพิเศษ",
+          "desc": "แหวนซีโร่ยูนิต [45055] ครบ 5 ช่องออฟชั่นทันทีโดยไม่ต้องตีบวกไต่เลเวล",
+          "source": "ดาต้าซัมมอน / แพ็คเกจพิเศษ",
           "pieces": [
             {
               "name": "แหวนซีโร่ยูนิต [5 ออฟชั่น]",
               "iid": 45055,
-              "slot": "แหวน 5 ช่อง",
+              "slot": "แหวน",
               "icon": "/images/client_items/45055.png",
               "grade": "ซีโร่ยูนิต 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): HP +960, DS +960, DE +30, Att +6%, AT +360, SK +480, CT +6%"
-            },
-            {
-              "name": "แหวนอารีน่าที่เปล่งประกาย",
-              "iid": 47328,
-              "slot": "แหวน 5 ช่อง",
-              "icon": "/images/client_items/47328.png",
-              "grade": "อารีน่าเปล่งประกาย",
-              "stats": "5 ช่อง (100% DP): HP +960, DS +960, DE +30, Att +6%, AT +360, SK +480, CT +6%"
-            },
-            {
-              "name": "แหวนแห่งความหวังอันเปล่งประกาย",
-              "iid": 47540,
-              "slot": "แหวน 5 ช่อง",
-              "icon": "/images/client_items/47540.png",
-              "grade": "ความหวังเปล่งประกาย",
-              "stats": "5 ช่อง (100% DP): HP +1500, DS +1500, DE +100, AT +1000, SK +2000, DE% +15%, DS% +10%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ring_digital_hazard",
+          "name": "แหวนดิจิตอลฮาซาร์ด [5 ออฟชั่น] (Digital Hazard Ring)",
+          "type": "แหวน 5 ออฟชั่น (Special)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/45043.png",
+          "desc": "แหวนดิจิตอลฮาซาร์ด [45043] รุ่นพิเศษ 5 ออฟชั่น",
+          "source": "กิจกรรมพิเศษ / ดาต้าซัมมอน",
+          "pieces": [
             {
               "name": "แหวนดิจิตอลฮาซาร์ด[5 ออฟชั่น]",
               "iid": 45043,
-              "slot": "แหวน 5 ช่อง",
+              "slot": "แหวน",
               "icon": "/images/client_items/45043.png",
               "grade": "ดิจิตอลฮาซาร์ด 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
@@ -18844,35 +18891,14 @@
           ]
         },
         {
-          "id": "ring_mystery_jumping",
-          "name": "แหวนปริศนา [จัมปิ้ง] (Lv.1~Max), แหวนจัมปิ้ง & จิตวิญญาณซูเซ/ฟานลอน",
-          "type": "แหวนกิจกรรมจัมปิ้ง",
+          "id": "ring_mystery_all_levels",
+          "name": "แหวนปริศนา [สำหรับจัมปิ้ง] (Mystery Ring Lv.1 ~ Lv.Max)",
+          "type": "แหวนอัปเกรดจัมปิ้ง (Lv.1 - Lv.Max)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/151459.png",
-          "desc": "แหวนกิจกรรมจัมปิ้งครบทุกขั้น: แหวนปริศนา Lv.1 ถึง Lv.Max, แหวนจัมปิ้ง [70229], แหวนซูเซจัมปิ้ง และพลังงานฟานลอนมอน",
-          "source": "กิจกรรม Jumping Tamer",
+          "desc": "แหวนปริศนาจากระบบจัมปิ้งเทมเมอร์ อัปเกรดต่อเนื่องตั้งแต่ Lv.1 จนถึง Lv.Max (151454-151459)",
+          "source": "กิจกรรม Jumping Tamer / เควสสนับสนุนผู้เล่นใหม่",
           "pieces": [
-            {
-              "name": "แหวนจัมปิ้ง",
-              "iid": 70229,
-              "slot": "จัมปิ้ง",
-              "icon": "/images/client_items/70229.png",
-              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
-            },
-            {
-              "name": "แหวนแห่งจิตวิญญาณ - ซูเซ [จัมปิ้ง]",
-              "iid": 151750,
-              "slot": "ซูเซ จัมปิ้ง",
-              "icon": "/images/client_items/151750.png",
-              "stats": "3 ช่อง (ค่าคงที่): HP +600, Att +4%, CT +4%"
-            },
-            {
-              "name": "พลังงานของฟานลอนมอน - แหวน [จัมปิ้ง]",
-              "iid": 151754,
-              "slot": "ฟานลอนมอน จัมปิ้ง",
-              "icon": "/images/client_items/151754.png",
-              "stats": "4 ช่อง (100% DP): HP +960, DS +960, DE +30, Att +6%, AT +360, SK +480, CT +6%"
-            },
             {
               "name": "แหวนปริศนา Lv.1 [สำหรับจัมปิ้ง]",
               "iid": 151454,
@@ -18924,19 +18950,56 @@
           ]
         },
         {
-          "id": "ring_old_beasts_infinite_core",
-          "name": "แหวน 4 สัตว์เทพยุคเก่า, แหวนอนันต์ 4 ระดับ, ทะเลทราย & ควอดคอร์",
-          "type": "แหวนคลาสสิก / อารีน่า",
+          "id": "ring_jumping_series",
+          "name": "แหวนจัมปิ้ง & แหวนจิตวิญญาณจัมปิ้ง (ซูเซ / ฟานลอนมอน)",
+          "type": "แหวนกิจกรรมจัมปิ้ง (Jumping)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151754.png",
+          "desc": "แหวนแจกในกิจกรรม Jumping Tamer: แหวนจัมปิ้ง [70229], แหวนแห่งจิตวิญญาณ - ซูเซ [151750] และพลังงานของฟานลอนมอน - แหวน [151754]",
+          "source": "กิจกรรม Jumping Tamer",
+          "pieces": [
+            {
+              "name": "แหวนจัมปิ้ง",
+              "iid": 70229,
+              "slot": "แหวน",
+              "icon": "/images/client_items/70229.png",
+              "grade": "จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+            },
+            {
+              "name": "แหวนแห่งจิตวิญญาณ - ซูเซ [จัมปิ้ง]",
+              "iid": 151750,
+              "slot": "แหวน",
+              "icon": "/images/client_items/151750.png",
+              "grade": "ซูเซ จัมปิ้ง",
+              "stats": "3 ช่อง (ค่าคงที่): HP +600, Att +4%, CT +4%"
+            },
+            {
+              "name": "พลังงานของฟานลอนมอน - แหวน [จัมปิ้ง]",
+              "iid": 151754,
+              "slot": "แหวน",
+              "icon": "/images/client_items/151754.png",
+              "grade": "ฟานลอน จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): HP +960, DS +960, DE +30, Att +6%, AT +360, SK +480, CT +6%"
+            }
+          ]
+        },
+        {
+          "id": "ring_old_four_beasts",
+          "name": "แหวน 4 สัตว์เทพยุคเก่า (เชนวู / ซูเซ / ไบฟู / จินลอน - ธรรมดา & ชั้นดี)",
+          "type": "แหวนคลาสสิก (4 สัตว์เทพ)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Normal (Ebonwumon / Zhuqiaomon / Baihumon / Azulongmon)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47088.png",
-          "desc": "แหวนรุ่นมาตรฐานและยุคเริ่มต้น-กลาง: แหวน 4 สัตว์เทพเก่า (47068-47101), แหวนอนันต์ 4 ระดับ, แหวนทะเลทราย และควอดคอร์",
-          "source": "บอสเรด 4 เทพ / ทะเลทราย / หอคอยอนันต์",
+          "desc": "แหวนของสัตว์เทพแต่ละตนยุคคลาสสิก ทั้งแบบธรรมดาและแบบชั้นดี (เชนวูมอน, ซูเซมอน, ไบฟูมอน, จินลอนมอน)",
+          "source": "ดรอปจากบอสและกล่องรางวัล ดันเจี้ยน 4 สัตว์เทพ Normal",
           "pieces": [
             {
               "name": "แหวนของเชนวูมอน",
               "iid": 47068,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47068.png",
+              "grade": "เชนวูมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18944,6 +19007,7 @@
               "iid": 47069,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47069.png",
+              "grade": "เชนวูมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18951,6 +19015,7 @@
               "iid": 47088,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47088.png",
+              "grade": "ซูเซมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18958,6 +19023,7 @@
               "iid": 47089,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47089.png",
+              "grade": "ซูเซมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18965,6 +19031,7 @@
               "iid": 47094,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47094.png",
+              "grade": "ไบฟูมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18972,6 +19039,7 @@
               "iid": 47095,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47095.png",
+              "grade": "ไบฟูมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18979,6 +19047,7 @@
               "iid": 47100,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47100.png",
+              "grade": "จินลอนมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -18986,55 +19055,166 @@
               "iid": 47101,
               "slot": "แหวน 4 เทพเก่า",
               "icon": "/images/client_items/47101.png",
+              "grade": "จินลอนมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ring_cores_series",
+          "name": "แหวนซีรีส์คอร์ (Double-Core / Tri-Core / Quad-Core / Star-Core)",
+          "type": "แหวนคลาสสิก 4 ระดับ (Core Series)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/45015.png",
+          "desc": "แหวนตระกูลคอร์ครบทั้ง 4 ขั้น (ดับเบิ้ลคอร์ -> ไทรคอร์ -> ควอดคอร์ -> สตาร์คอร์) และครบทุกรุ่นย่อย (ธรรมดา / แวววาว / พลังสูง / แวววาวพลังสูง)",
+          "source": "ดรอปบอสแผนที่ / กล่องคอร์ / อีเวนท์",
+          "pieces": [
             {
               "name": "แหวนดับเบิ้ลคอร์",
               "iid": 45004,
-              "slot": "แหวนคอร์/ทะเลทราย",
+              "slot": "แหวนคอร์",
               "icon": "/images/client_items/45004.png",
+              "grade": "ดับเบิ้ลคอร์",
               "stats": "1 ช่อง (100% DP): HP +50, DS +50, DE +3, Att +2%"
+            },
+            {
+              "name": "แหวนดับเบิ้ลคอร์แวววาว",
+              "iid": 45005,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45005.png",
+              "grade": "ดับเบิ้ลคอร์ แวววาว",
+              "stats": "1 ช่อง (100% DP): HP +100, DS +100, DE +3, Att +2%"
+            },
+            {
+              "name": "แหวนดับเบิ้ลคอร์พลังสูง",
+              "iid": 45006,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45006.png",
+              "grade": "ดับเบิ้ลคอร์ พลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +150, DS +150, DE +5, Att +3%, AT +50"
+            },
+            {
+              "name": "แหวนดับเบิ้ลคอร์แวววาวพลังสูง",
+              "iid": 45007,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45007.png",
+              "grade": "ดับเบิ้ลคอร์ แวววาวพลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +200, DS +200, DE +5, Att +3%, AT +80"
             },
             {
               "name": "แหวนไทรคอร์",
               "iid": 45008,
-              "slot": "แหวนคอร์/ทะเลทราย",
+              "slot": "แหวนคอร์",
               "icon": "/images/client_items/45008.png",
+              "grade": "ไทรคอร์",
               "stats": "2 ช่อง (100% DP): HP +200, DS +200, DE +10, Att +3%, AT +100, SK +100"
+            },
+            {
+              "name": "แหวนไทรคอร์แวววาว",
+              "iid": 45009,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45009.png",
+              "grade": "ไทรคอร์ แวววาว",
+              "stats": "2 ช่อง (100% DP): HP +350, DS +350, DE +10, Att +3%, AT +100, SK +100"
+            },
+            {
+              "name": "แหวนไทรคอร์พลังสูง",
+              "iid": 45010,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45010.png",
+              "grade": "ไทรคอร์ พลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +400, DS +400, DE +15, Att +4%, AT +130, SK +150, CT +2%"
+            },
+            {
+              "name": "แหวนไทรคอร์แวววาวพลังสูง",
+              "iid": 45011,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45011.png",
+              "grade": "ไทรคอร์ แวววาวพลังสูง",
+              "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +15, Att +4%, AT +150, SK +200, CT +2%"
             },
             {
               "name": "แหวนควอดคอร์",
               "iid": 45012,
-              "slot": "แหวนคอร์/ทะเลทราย",
+              "slot": "แหวนคอร์",
               "icon": "/images/client_items/45012.png",
+              "grade": "ควอดคอร์",
               "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +20, Att +4%, AT +150, SK +250, CT +2%"
+            },
+            {
+              "name": "แหวนควอดคอร์แวววาว",
+              "iid": 45013,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45013.png",
+              "grade": "ควอดคอร์ แวววาว",
+              "stats": "3 ช่อง (100% DP): HP +600, DS +600, DE +20, Att +4%, AT +200, SK +300, CT +3%"
+            },
+            {
+              "name": "แหวนควอดคอร์พลังสูง",
+              "iid": 45014,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45014.png",
+              "grade": "ควอดคอร์ พลังสูง",
+              "stats": "3 ช่อง (100% DP): HP +700, DS +700, DE +25, Att +5%, AT +250, SK +350, CT +4%"
             },
             {
               "name": "แหวนควอดคอร์แวววาวพลังสูง",
               "iid": 45015,
-              "slot": "แหวนคอร์/ทะเลทราย",
+              "slot": "แหวนคอร์",
               "icon": "/images/client_items/45015.png",
+              "grade": "ควอดคอร์ แวววาวพลังสูง",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
-              "name": "แหวนทะเลทราย",
-              "iid": 45025,
-              "slot": "แหวนคอร์/ทะเลทราย",
-              "icon": "/images/client_items/45025.png",
+              "name": "Star-core Ring",
+              "iid": 45016,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45016.png",
+              "grade": "Star-core",
               "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +20, Att +4%, AT +150, SK +250, CT +2%"
             },
             {
-              "name": "แหวนทรายจากทะเลทรายเก่าๆ",
-              "iid": 45028,
-              "slot": "แหวนคอร์/ทะเลทราย",
-              "icon": "/images/client_items/45028.png",
-              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+              "name": "Shiny Star-core Ring",
+              "iid": 45017,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45017.png",
+              "grade": "Shiny Star-core",
+              "stats": "3 ช่อง (100% DP): HP +600, DS +600, DE +20, Att +4%, AT +200, SK +300, CT +3%"
             },
+            {
+              "name": "High-powered Star-core Ring",
+              "iid": 45018,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45018.png",
+              "grade": "High-powered Star-core",
+              "stats": "3 ช่อง (100% DP): HP +700, DS +700, DE +25, Att +5%, AT +250, SK +350, CT +4%"
+            },
+            {
+              "name": "Shiny High-powered Star-core Ring",
+              "iid": 45019,
+              "slot": "แหวนคอร์",
+              "icon": "/images/client_items/45019.png",
+              "grade": "Shiny High-powered Star-core",
+              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+            }
+          ]
+        },
+        {
+          "id": "ring_infinite_tower",
+          "name": "แหวนแห่งอนันต์ (Infinite Ring - ต่ำสุด ~ สูง)",
+          "type": "แหวนหอคอยอนันต์ (4 ระดับ)",
+          "dungeon": "หอคอยอนันต์ (Infinite Mountain)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/6568.png",
+          "desc": "แหวนจากการไต่ชั้นหอคอยอนันต์และใช้ไอเทม 'การต่อสู้แห่งอนันต์' อัปเกรดจากระดับต่ำสุดจนถึงระดับสูง (6559-6568)",
+          "source": "หอคอยอนันต์ (Infinite Mountain Dungeon)",
+          "pieces": [
             {
               "name": "แหวนแห่งอนันต์ระดับต่ำสุด",
               "iid": 6559,
               "slot": "แหวนอนันต์",
               "icon": "/images/client_items/6559.png",
+              "grade": "ระดับต่ำสุด",
               "stats": "1 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -19042,6 +19222,7 @@
               "iid": 6562,
               "slot": "แหวนอนันต์",
               "icon": "/images/client_items/6562.png",
+              "grade": "ระดับต่ำ",
               "stats": "2 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -19049,6 +19230,7 @@
               "iid": 6565,
               "slot": "แหวนอนันต์",
               "icon": "/images/client_items/6565.png",
+              "grade": "ระดับกลาง",
               "stats": "3 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
             },
             {
@@ -19056,7 +19238,105 @@
               "iid": 6568,
               "slot": "แหวนอนันต์",
               "icon": "/images/client_items/6568.png",
+              "grade": "ระดับสูง",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+            }
+          ]
+        },
+        {
+          "id": "ring_desert",
+          "name": "แหวนทะเลทราย (Desert Ring 4 แบบ)",
+          "type": "แหวนเริ่มต้น / แผนที่ทะเลทราย",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/45025.png",
+          "desc": "แหวนประจำทวีป Server Continent (ทะเลทราย) ครบทั้ง 4 แบบ: แหวนทะเลทราย, แหวนทรายจากทะเลทราย และรุ่นเก่าๆ",
+          "source": "ดรอปจากมอนสเตอร์และบอสโซน Server Continent Desert",
+          "pieces": [
+            {
+              "name": "แหวนทะเลทราย",
+              "iid": 45025,
+              "slot": "แหวนทะเลทราย",
+              "icon": "/images/client_items/45025.png",
+              "grade": "แหวนทะเลทราย",
+              "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +20, Att +4%, AT +150, SK +250, CT +2%"
+            },
+            {
+              "name": "แหวนทรายจากทะเลทราย",
+              "iid": 45026,
+              "slot": "แหวนทะเลทราย",
+              "icon": "/images/client_items/45026.png",
+              "grade": "แหวนทรายจากทะเลทราย",
+              "stats": "3 ช่อง (100% DP): HP +600, DS +600, DE +20, Att +4%, AT +200, SK +300, CT +3%"
+            },
+            {
+              "name": "แหวนทะเลทรายเก่าๆ",
+              "iid": 45027,
+              "slot": "แหวนทะเลทราย",
+              "icon": "/images/client_items/45027.png",
+              "grade": "แหวนทะเลทรายเก่าๆ",
+              "stats": "3 ช่อง (100% DP): HP +700, DS +700, DE +25, Att +5%, AT +250, SK +350, CT +4%"
+            },
+            {
+              "name": "แหวนทรายจากทะเลทรายเก่าๆ",
+              "iid": 45028,
+              "slot": "แหวนทะเลทราย",
+              "icon": "/images/client_items/45028.png",
+              "grade": "แหวนทรายเก่าๆ",
+              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+            }
+          ]
+        },
+        {
+          "id": "ring_growth",
+          "name": "เครื่องประดับแห่งการเติบโต - แหวน (Growth Ring)",
+          "type": "แหวนสนับสนุนเทมเมอร์ใหม่",
+          "duration": "ถาวร / กิจกรรม",
+          "icon": "/images/client_items/70013.png",
+          "desc": "เครื่องประดับแห่งการเติบโต (แหวน) [70013] สำหรับช่วยเก็บเลเวลผู้เล่นเริ่มต้น",
+          "source": "กล่องรางวัลเลเวล / เควสการเติบโตเทมเมอร์ใหม่",
+          "pieces": [
+            {
+              "name": "เครื่องประดับแห่งการเติบโต(แหวน)",
+              "iid": 70013,
+              "slot": "แหวน",
+              "icon": "/images/client_items/70013.png",
+              "grade": "แห่งการเติบโต",
+              "stats": "3 ช่อง (ค่าคงที่): AT +230, SK +330, Att +4%"
+            }
+          ]
+        },
+        {
+          "id": "ring_event_15d",
+          "name": "แหวนกิจกรรม 15 วัน (คริสมาสต์ / แห่งราชัน / แห่งยมโลก)",
+          "type": "แหวนเช่า / กิจกรรม (15 วัน)",
+          "duration": "15 วัน (Temporary)",
+          "icon": "/images/client_items/141120.png",
+          "desc": "แหวนกิจกรรมแบบมีระยะเวลาใช้งาน 15 วัน ได้แก่ แหวนคริสมาสต์ [129176], แหวนแห่งราชัน [129768] และแหวนแห่งยมโลก [141120]",
+          "source": "กิจกรรมตามเทศกาล / กิจกรรมยมโลก (Underworld)",
+          "pieces": [
+            {
+              "name": "แหวนคริสมาสต์ [15 วัน]",
+              "iid": 129176,
+              "slot": "แหวน 15 วัน",
+              "icon": "/images/client_items/129176.png",
+              "grade": "คริสมาสต์ [15 วัน]",
+              "stats": "3 ช่อง (100% DP): HP +800, DS +800, DE +25, Att +5%, AT +300, SK +400, CT +5%"
+            },
+            {
+              "name": "แหวนแห่งราชัน[15วัน]",
+              "iid": 129768,
+              "slot": "แหวน 15 วัน",
+              "icon": "/images/client_items/129768.png",
+              "grade": "แห่งราชัน [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): AT +450, Att +7%, SK +500"
+            },
+            {
+              "name": "แหวนแห่งยมโลก [15 วัน][กิจกรรม]",
+              "iid": 141120,
+              "slot": "แหวน 15 วัน",
+              "icon": "/images/client_items/141120.png",
+              "grade": "แห่งยมโลก [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): AT +450, Att +7%, SK +500"
             }
           ]
         }
@@ -19065,18 +19345,18 @@
     {
       "id": "necklaces",
       "name": "สร้อยคอ (Necklaces)",
-      "desc": "สร้อยคอทุกซีรีส์พร้อมสเตตัสจริง: ปาฏิหาริย์ Lv.1-พิเศษ/เปล่งประกาย, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ & เปล่งประกาย, ซีโร่ยูนิต, นาโนมอน, ปริศนา, ควอดคอร์ และอนันต์",
+      "desc": "สร้อยคอทุกซีรีส์ในเซิร์ฟไทยแยกตามตระกูลชัดเจน: ปาฏิหาริย์, ปาฏิหาริย์เปล่งประกาย, ฟานลองมอน, 4 สัตว์เทพ (ปกติ & เปล่งประกาย), ซีโร่ยูนิต, ฮาซาร์ด, นาโนมอน, ปริศนา, จัมปิ้ง, 4 เทพเก่า, คอร์, อนันต์, การเติบโต และกิจกรรม 15 วัน",
       "icon": "/images/ui/slots/slot_necklace.png",
       "items": [
         {
           "id": "neck_miracle_all_levels",
-          "name": "สร้อยแห่งปาฏิหาริย์ & สร้อยคอปาฏิหาริย์ที่เปล่งประกาย (Miracle Necklace Lv.1~10, Special & Radiant)",
-          "type": "สร้อยคออัปเกรด (Lv.1 - Special - Radiant)",
+          "name": "สร้อยแห่งปาฏิหาริย์ (Miracle Necklace - Lv.1 ~ Lv.10 & ระดับพิเศษ)",
+          "type": "สร้อยคออัปเกรด (Lv.1 - Special)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/47452.png",
-          "desc": "สร้อยคอแห่งปาฏิหาริย์ครบทุกขั้น Lv.1 ถึง Lv.10 + ระดับพิเศษ (47032-47044) และสร้อยคอปาฏิหาริย์ที่เปล่งประกาย [47452] เพิ่มได้ถึง HP%, DE%, AS 30%, CD 60%+",
-          "source": "NPC แมกนามอน DATS / กิจกรรม Dark Web",
-          "bis_options": "AS (ความเร็วโจมตี) / CD (ความแรงคริ) / AT / Att (หรือ HP / Basic Att)",
+          "icon": "/images/client_items/47042.png",
+          "desc": "สร้อยคอแห่งปาฏิหาริย์ครบทุกขั้น Lv.1 ถึง Lv.10 และระดับพิเศษ (47032-47044) จากแมกนามอน เพิ่มได้ถึง AS 30%, CD, AT, HP%",
+          "source": "แลกตั๋วปาฏิหาริย์ที่ NPC แมกนามอน (ศูนย์บัญชาการ DATS)",
+          "bis_options": "AS (ความเร็วโจมตี) / CD (ความแรงคริ) / AT / Basic Att",
           "pieces": [
             {
               "name": "สร้อยแห่งปาฏิหาริย์[เลเวล 1]",
@@ -19171,9 +19451,21 @@
               "iid": 47044,
               "slot": "สร้อยคอ",
               "icon": "/images/client_items/47044.png",
-              "grade": "พิเศษ 5 ออฟ",
+              "grade": "พิเศษ 5 ออฟชั่น",
               "stats": "5 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_radiant_miracle",
+          "name": "สร้อยคอปาฏิหาริย์ที่เปล่งประกาย (Radiant Miracle Necklace)",
+          "type": "สร้อยคอท็อปเอนด์เกม (5 ออฟชั่น)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47452.png",
+          "desc": "สร้อยคอปาฏิหาริย์ที่เปล่งประกาย [47452] ขั้นสุดยอดของตระกูลปาฏิหาริย์ มีออปชั่นสายเอนด์เกม HP%, DE%, AS 30%, CD สูงกว่า 60%+",
+          "source": "คราฟต์อัปเกรดขั้นสูงสุด / กิจกรรมพิเศษ",
+          "bis_options": "AS / CD / CD / HP% / Skill DMG% (หรือ Basic Att)",
+          "pieces": [
             {
               "name": "สร้อยคอปาฏิหาริย์ที่เปล่งประกาย",
               "iid": 47452,
@@ -19191,8 +19483,9 @@
           "dungeon": "ดันเจี้ยนฟานลอนมอน",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/75534.png",
-          "desc": "สร้อยคอศักดิ์สิทธิ์ของฟานลอนมอนครบทุกขั้น Lv.1 ถึง Lv.10 ให้ AS +30% และ CD +48% ที่ 200% DP",
+          "desc": "สร้อยคอศักดิ์สิทธิ์ของฟานลองมอนครบทุกขั้น Lv.1 ถึง Lv.10 ให้ AS +30% และ CD +48% ที่ 200% DP",
           "source": "ดรอปบอสฟานลอนมอน & ดิจิทามะมอน",
+          "bis_options": "AS / CD / AT / Basic Att",
           "pieces": [
             {
               "name": "สร้อยศักดิ์สิทธิ์ของฟานลองมอน [lv.1]",
@@ -19277,13 +19570,13 @@
           ]
         },
         {
-          "id": "neck_four_beasts_all_levels",
-          "name": "สร้อยคอของสี่สัตว์เทพ & เปล่งประกาย (Four Holy Beasts Lv.1~5 & Radiant Lv.1~5)",
-          "type": "สร้อยคอเอนด์เกม (Lv.1 - 5 & Radiant)",
+          "id": "neck_four_beasts_std",
+          "name": "สร้อยคอของสี่สัตว์เทพ (Four Holy Beasts Necklace Lv.1 ~ Lv.5)",
+          "type": "สร้อยคอเอนด์เกม (Lv.1 - Lv.5)",
           "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Hard Mode",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/76091.png",
-          "desc": "สร้อยคอ 4 สัตว์เทพ Lv.1-5 (75653-75657) และแบบเปล่งประกาย Lv.1-5 (76087-76091) รวม 10 เลเวล ให้ AS +30% และ CD สูงสุด +52% ที่ 200% DP",
+          "icon": "/images/client_items/75657.png",
+          "desc": "สร้อยคอสี่สัตว์เทพรุ่นมาตรฐาน Lv.1 ถึง Lv.5 (75653-75657)",
           "source": "ดิจิทามะมอน DATS (วัตถุดิบดัน 4 สัตว์เทพ Hard Mode)",
           "pieces": [
             {
@@ -19325,7 +19618,20 @@
               "icon": "/images/client_items/75657.png",
               "grade": "Lv.5",
               "stats": "4 ช่อง (100% DP): HP +880, DS +880, DE +55, Att +6%, AS +15.5%, CD +22%, CT +6%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_four_beasts_radiant",
+          "name": "สร้อยที่เปล่งประกายของสี่สัตว์เทพ (Radiant Four Holy Beasts Lv.1 ~ Lv.5)",
+          "type": "สร้อยคอท็อปเอนด์เกม (Radiant Lv.1 - Lv.5)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Hard Mode",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/76091.png",
+          "desc": "สร้อยคอสี่สัตว์เทพขั้นเปล่งประกาย (Radiant) Lv.1 ถึง Lv.5 (76087-76091) ให้ AS +30% และ CD สูงสุด +52% ที่ 200% DP",
+          "source": "อัปเกรดจากสร้อย 4 สัตว์เทพที่ NPC ดิจิทามะมอน DATS",
+          "bis_options": "AS / CD / AT / Basic Att (หรือ HP)",
+          "pieces": [
             {
               "name": "สร้อยที่เปล่งประกายของสี่สัตว์เทพ [Lv.1]",
               "iid": 76087,
@@ -19369,38 +19675,52 @@
           ]
         },
         {
-          "id": "neck_zero_hazard",
-          "name": "สร้อยซีโร่ยูนิต & สร้อยดิจิตอลฮาซาร์ด",
-          "type": "สร้อยคอ 5 ออฟชั่น",
+          "id": "neck_zero_unit",
+          "name": "สร้อยคอซีโร่ยูนิต [5 ออฟชั่น] (Zero Unit Necklace)",
+          "type": "สร้อยคอ 5 ออฟชั่น (Special)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/45053.png",
-          "desc": "สร้อยคอซีโร่ยูนิต (45053) และสร้อยดิจิตอลฮาซาร์ด (45044)",
+          "desc": "สร้อยคอซีโร่ยูนิต [45053] รุ่นพิเศษ 5 ออฟชั่นพร้อมใช้",
           "source": "ดาต้าซัมมอน / แพ็คเกจพิเศษ",
           "pieces": [
             {
               "name": "สร้อยคอซีโร่ยูนิต [5 ออฟชั่น]",
               "iid": 45053,
-              "slot": "ซีโร่ยูนิต",
+              "slot": "สร้อยคอ",
               "icon": "/images/client_items/45053.png",
+              "grade": "ซีโร่ยูนิต 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): HP +960, DS +960, DE +60, Att +6%, AS +15%, CD +24%, CT +6%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_digital_hazard",
+          "name": "สร้อยคอดิจิตอลฮาซาร์ด [5 ออฟชั่น] (Digital Hazard Necklace)",
+          "type": "สร้อยคอ 5 ออฟชั่น (Special)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/45044.png",
+          "desc": "สร้อยคอดิจิตอลฮาซาร์ด [45044] รุ่นพิเศษ 5 ออฟชั่น",
+          "source": "กิจกรรมพิเศษ / ดาต้าซัมมอน",
+          "pieces": [
             {
               "name": "สร้อยคอดิจิตอลฮาซาร์ด[5 ออฟชั่น]",
               "iid": 45044,
-              "slot": "ดิจิตอลฮาซาร์ด",
+              "slot": "สร้อยคอ",
               "icon": "/images/client_items/45044.png",
+              "grade": "ดิจิตอลฮาซาร์ด 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             }
           ]
         },
         {
-          "id": "neck_nanomon_mystery_jumping",
-          "name": "สร้อยนาโนมอน, สร้อยปริศนา [จัมปิ้ง] (Lv.1~Max) & ไบฟู/ฟานลอน จัมปิ้ง",
-          "type": "สร้อยคอเขาวงกต / จัมปิ้ง",
+          "id": "neck_nanomon",
+          "name": "สร้อยคอของนาโนมอน & นาโนมอนเปล่งประกาย (Nanomon Necklace)",
+          "type": "สร้อยคอเขาวงกตนาโนมอน",
+          "dungeon": "เขาวงกตนาโนมอน (Datamon Maze / Nanomon)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/151465.png",
-          "desc": "สร้อยคอนาโนมอน & นาโนมอนเปล่งประกาย (47065-47066), สร้อยปริศนา Lv.1-Max (151460-151465), สร้อยจัมปิ้ง และสร้อยไบฟู/ฟานลอนมอน จัมปิ้ง",
-          "source": "เขาวงกตนาโนมอน / กิจกรรม Jumping Tamer",
+          "icon": "/images/client_items/47066.png",
+          "desc": "สร้อยคอของนาโนมอน (3 ออฟชั่น) และสร้อยคอที่เปล่งประกายของนาโนมอน (4 ออฟชั่น) จากดันเจี้ยนเขาวงกตนาโนมอน",
+          "source": "เขาวงกตนาโนมอน (Nanomon Dungeon)",
           "pieces": [
             {
               "name": "สร้อยคอของนาโนมอน",
@@ -19417,31 +19737,18 @@
               "icon": "/images/client_items/47066.png",
               "grade": "นาโนมอนเปล่ง 4 ช่อง",
               "stats": "4 ช่อง (ค่าคงที่): HP +600, DS +600, DE +40, Att +4%, AS +8%, CD +10%, CT +3%"
-            },
-            {
-              "name": "สร้อยจัมปิ้ง",
-              "iid": 70230,
-              "slot": "สร้อยคอ",
-              "icon": "/images/client_items/70230.png",
-              "grade": "จัมปิ้ง",
-              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
-            },
-            {
-              "name": "สร้อยแห่งจิตวิญญาณ - ไบฟู [จัมปิ้ง]",
-              "iid": 151751,
-              "slot": "สร้อยคอ",
-              "icon": "/images/client_items/151751.png",
-              "grade": "ไบฟู จัมปิ้ง",
-              "stats": "3 ช่อง (ค่าคงที่): DS +600, DE +38, AS +7.5%"
-            },
-            {
-              "name": "พลังงานของฟานลอนมอน - สร้อย [จัมปิ้ง]",
-              "iid": 151755,
-              "slot": "สร้อยคอ",
-              "icon": "/images/client_items/151755.png",
-              "grade": "ฟานลอน จัมปิ้ง",
-              "stats": "4 ช่อง (100% DP): HP +960, DS +960, DE +60, Att +6%, AS +15%, CD +24%, CT +6%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_mystery_all_levels",
+          "name": "สร้อยปริศนา [สำหรับจัมปิ้ง] (Mystery Necklace Lv.1 ~ Lv.Max)",
+          "type": "สร้อยคออัปเกรดจัมปิ้ง (Lv.1 - Lv.Max)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151465.png",
+          "desc": "สร้อยปริศนาจากกิจกรรมจัมปิ้งเทมเมอร์ อัปเกรดตั้งแต่ Lv.1 จนถึง Lv.Max (151460-151465)",
+          "source": "กิจกรรม Jumping Tamer / เควสผู้เล่นใหม่",
+          "pieces": [
             {
               "name": "สร้อยปริศนา Lv.1 [สำหรับจัมปิ้ง]",
               "iid": 151460,
@@ -19493,19 +19800,56 @@
           ]
         },
         {
-          "id": "neck_old_beasts_infinite_core",
-          "name": "สร้อย 4 สัตว์เทพยุคเก่า, สร้อยอนันต์ 4 ระดับ & ควอดคอร์",
-          "type": "สร้อยคอคลาสสิก / อารีน่า",
+          "id": "neck_jumping_series",
+          "name": "สร้อยจัมปิ้ง & สร้อยจิตวิญญาณจัมปิ้ง (ไบฟู / ฟานลอนมอน)",
+          "type": "สร้อยคอกิจกรรมจัมปิ้ง (Jumping)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151755.png",
+          "desc": "สร้อยจัมปิ้ง [70230], สร้อยแห่งจิตวิญญาณ - ไบฟู [151751] และพลังงานของฟานลอนมอน - สร้อย [151755]",
+          "source": "กิจกรรม Jumping Tamer",
+          "pieces": [
+            {
+              "name": "สร้อยจัมปิ้ง",
+              "iid": 70230,
+              "slot": "สร้อยคอ",
+              "icon": "/images/client_items/70230.png",
+              "grade": "จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
+            },
+            {
+              "name": "สร้อยแห่งจิตวิญญาณ - ไบฟู [จัมปิ้ง]",
+              "iid": 151751,
+              "slot": "สร้อยคอ",
+              "icon": "/images/client_items/151751.png",
+              "grade": "ไบฟู จัมปิ้ง",
+              "stats": "3 ช่อง (ค่าคงที่): DS +600, DE +38, AS +7.5%"
+            },
+            {
+              "name": "พลังงานของฟานลอนมอน - สร้อย [จัมปิ้ง]",
+              "iid": 151755,
+              "slot": "สร้อยคอ",
+              "icon": "/images/client_items/151755.png",
+              "grade": "ฟานลอน จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): HP +960, DS +960, DE +60, Att +6%, AS +15%, CD +24%, CT +6%"
+            }
+          ]
+        },
+        {
+          "id": "neck_old_four_beasts",
+          "name": "สร้อย 4 สัตว์เทพยุคเก่า (เชนวู / ซูเซ / ไบฟู / จินลอน - ธรรมดา & ชั้นดี)",
+          "type": "สร้อยคอคลาสสิก (4 สัตว์เทพ)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Normal",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47090.png",
-          "desc": "สร้อยคอ 4 สัตว์เทพยุคเก่า (47070-47103), สร้อยควอดคอร์ และสร้อยอนันต์ 4 ระดับ",
-          "source": "บอสเรด 4 เทพ / หอคอยอนันต์",
+          "desc": "สร้อยคอ 4 สัตว์เทพยุคคลาสสิก ทั้งแบบธรรมดาและชั้นดี (เชนวูมอน, ซูเซมอน, ไบฟูมอน, จินลอนมอน)",
+          "source": "บอสและกล่องรางวัล ดันเจี้ยน 4 สัตว์เทพ Normal",
           "pieces": [
             {
               "name": "สร้อยของเชนวูมอน",
               "iid": 47070,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47070.png",
+              "grade": "เชนวูมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19513,6 +19857,7 @@
               "iid": 47071,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47071.png",
+              "grade": "เชนวูมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19520,6 +19865,7 @@
               "iid": 47090,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47090.png",
+              "grade": "ซูเซมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19527,6 +19873,7 @@
               "iid": 47091,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47091.png",
+              "grade": "ซูเซมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19534,6 +19881,7 @@
               "iid": 47096,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47096.png",
+              "grade": "ไบฟูมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19541,6 +19889,7 @@
               "iid": 47097,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47097.png",
+              "grade": "ไบฟูมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19548,6 +19897,7 @@
               "iid": 47102,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47102.png",
+              "grade": "จินลอนมอน",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
@@ -19555,63 +19905,213 @@
               "iid": 47103,
               "slot": "สร้อย 4 เทพเก่า",
               "icon": "/images/client_items/47103.png",
+              "grade": "จินลอนมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_cores_series",
+          "name": "สร้อยซีรีส์คอร์ (Double-Core / Tri-Core / Quad-Core)",
+          "type": "สร้อยคอคลาสสิก (Core Series)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47064.png",
+          "desc": "สร้อยตระกูลคอร์ครบทั้ง 3 ขั้นในเซิร์ฟไทย (ดับเบิ้ลคอร์ / ไทรคอร์ / ควอดคอร์) x 4 รุ่นย่อย (ธรรมดา / แวววาว / พลังสูง / แวววาวพลังสูง)",
+          "source": "ดรอปบอสแผนที่ / กล่องคอร์ / อีเวนท์",
+          "pieces": [
             {
               "name": "สร้อยดับเบิ้ลคอร์",
               "iid": 47053,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยคอร์",
               "icon": "/images/client_items/47053.png",
+              "grade": "ดับเบิ้ลคอร์",
               "stats": "1 ช่อง (100% DP): HP +50, DS +50, DE +3, Att +2%"
+            },
+            {
+              "name": "สร้อยดับเบิ้ลคอร์แวววาว",
+              "iid": 47054,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47054.png",
+              "grade": "ดับเบิ้ลคอร์ แวววาว",
+              "stats": "1 ช่อง (100% DP): HP +100, DS +100, DE +3, Att +2%"
+            },
+            {
+              "name": "สร้อยดับเบิ้ลคอร์พลังสูง",
+              "iid": 47055,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47055.png",
+              "grade": "ดับเบิ้ลคอร์ พลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +150, DS +150, DE +5, Att +3%, AT +10"
+            },
+            {
+              "name": "สร้อยดับเบิ้ลคอร์แวววาวพลังสูง",
+              "iid": 47056,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47056.png",
+              "grade": "ดับเบิ้ลคอร์ แวววาวพลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +200, DS +200, DE +5, Att +3%, AT +20"
             },
             {
               "name": "สร้อยไทรคอร์",
               "iid": 47057,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยคอร์",
               "icon": "/images/client_items/47057.png",
+              "grade": "ไทรคอร์",
               "stats": "2 ช่อง (100% DP): HP +200, DS +200, DE +20, Att +3%, AS +2%, CD +2%"
+            },
+            {
+              "name": "สร้อยไทรคอร์แวววาว",
+              "iid": 47058,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47058.png",
+              "grade": "ไทรคอร์ แวววาว",
+              "stats": "2 ช่อง (100% DP): HP +350, DS +350, DE +20, Att +3%, AS +3%, CD +3%"
+            },
+            {
+              "name": "สร้อยไทรคอร์พลังสูง",
+              "iid": 47059,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47059.png",
+              "grade": "ไทรคอร์ พลังสูง",
+              "stats": "2 ช่อง (100% DP): HP +400, DS +400, DE +25, Att +4%, AS +4%, CD +4%, CT +2%"
+            },
+            {
+              "name": "สร้อยไทรคอร์แวววาวพลังสูง",
+              "iid": 47060,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47060.png",
+              "grade": "ไทรคอร์ แวววาวพลังสูง",
+              "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +30, Att +4%, AS +5%, CD +5%, CT +2%"
             },
             {
               "name": "สร้อยควอดคอร์",
               "iid": 47061,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยคอร์",
               "icon": "/images/client_items/47061.png",
+              "grade": "ควอดคอร์",
               "stats": "3 ช่อง (100% DP): HP +500, DS +500, DE +35, Att +4%, AS +6%, CD +5%, CT +2%"
+            },
+            {
+              "name": "สร้อยควอดคอร์แวววาว",
+              "iid": 47062,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47062.png",
+              "grade": "ควอดคอร์ แวววาว",
+              "stats": "3 ช่อง (100% DP): HP +600, DS +600, DE +40, Att +4%, AS +8%, CD +10%, CT +3%"
+            },
+            {
+              "name": "สร้อยควอดคอร์พลังสูง",
+              "iid": 47063,
+              "slot": "สร้อยคอร์",
+              "icon": "/images/client_items/47063.png",
+              "grade": "ควอดคอร์ พลังสูง",
+              "stats": "3 ช่อง (100% DP): HP +700, DS +700, DE +45, Att +5%, AS +10%, CD +15%, CT +4%"
             },
             {
               "name": "สร้อยควอดคอร์แวววาวพลังสูง",
               "iid": 47064,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยคอร์",
               "icon": "/images/client_items/47064.png",
+              "grade": "ควอดคอร์ แวววาวพลังสูง",
               "stats": "4 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "neck_infinite_tower",
+          "name": "สร้อยแห่งอนันต์ (Infinite Necklace - ต่ำสุด ~ สูง)",
+          "type": "สร้อยคอหอคอยอนันต์ (4 ระดับ)",
+          "dungeon": "หอคอยอนันต์ (Infinite Mountain)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/6569.png",
+          "desc": "สร้อยคอจากหอคอยอนันต์ อัปเกรดตั้งแต่ระดับต่ำสุดจนถึงระดับสูง (6560-6569)",
+          "source": "หอคอยอนันต์ (Infinite Mountain Dungeon)",
+          "pieces": [
             {
               "name": "สร้อยแห่งอนันต์ระดับต่ำสุด",
               "iid": 6560,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยอนันต์",
               "icon": "/images/client_items/6560.png",
+              "grade": "ระดับต่ำสุด",
               "stats": "1 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
               "name": "สร้อยแห่งอนันต์ระดับต่ำ",
               "iid": 6563,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยอนันต์",
               "icon": "/images/client_items/6563.png",
+              "grade": "ระดับต่ำ",
               "stats": "2 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
               "name": "สร้อยแห่งอนันต์ระดับกลาง",
               "iid": 6566,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยอนันต์",
               "icon": "/images/client_items/6566.png",
+              "grade": "ระดับกลาง",
               "stats": "3 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
             },
             {
               "name": "สร้อยแห่งอนันต์ระดับสูง",
               "iid": 6569,
-              "slot": "สร้อยคอร์/อนันต์",
+              "slot": "สร้อยอนันต์",
               "icon": "/images/client_items/6569.png",
+              "grade": "ระดับสูง",
               "stats": "4 ช่อง (ค่าคงที่): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
+            }
+          ]
+        },
+        {
+          "id": "neck_growth",
+          "name": "เครื่องประดับแห่งการเติบโต - สร้อย (Growth Necklace)",
+          "type": "สร้อยคอสนับสนุนเทมเมอร์ใหม่",
+          "duration": "ถาวร / กิจกรรม",
+          "icon": "/images/client_items/70014.png",
+          "desc": "เครื่องประดับแห่งการเติบโต (สร้อย) [70014] สำหรับช่วยเก็บเลเวลผู้เล่นเริ่มต้น",
+          "source": "กล่องรางวัลเลเวล / เควสการเติบโตเทมเมอร์ใหม่",
+          "pieces": [
+            {
+              "name": "เครื่องประดับแห่งการเติบโต(สร้อย)",
+              "iid": 70014,
+              "slot": "สร้อยคอ",
+              "icon": "/images/client_items/70014.png",
+              "grade": "แห่งการเติบโต",
+              "stats": "3 ช่อง (ค่าคงที่): DE +43, CT +4%, AS +9%"
+            }
+          ]
+        },
+        {
+          "id": "neck_event_15d",
+          "name": "สร้อยคอกิจกรรม 15 วัน (คริสมาสต์ / แห่งราชัน / แห่งยมโลก)",
+          "type": "สร้อยคอเช่า / กิจกรรม (15 วัน)",
+          "duration": "15 วัน (Temporary)",
+          "icon": "/images/client_items/141121.png",
+          "desc": "สร้อยคอกิจกรรมแบบจำกัดเวลา 15 วัน: สร้อยคอคริสมาสต์ [129177], สร้อยแห่งราชัน [129769] และสร้อยคอแห่งยมโลก [141121]",
+          "source": "กิจกรรมตามเทศกาล / กิจกรรมยมโลก (Underworld)",
+          "pieces": [
+            {
+              "name": "สร้อยคอคริสมาสต์ [15 วัน]",
+              "iid": 129177,
+              "slot": "สร้อยคอ 15 วัน",
+              "icon": "/images/client_items/129177.png",
+              "grade": "คริสมาสต์ [15 วัน]",
+              "stats": "3 ช่อง (100% DP): HP +800, DS +800, DE +50, Att +5%, AS +15%, CD +20%, CT +5%"
+            },
+            {
+              "name": "สร้อยแห่งราชัน[15วัน]",
+              "iid": 129769,
+              "slot": "สร้อยคอ 15 วัน",
+              "icon": "/images/client_items/129769.png",
+              "grade": "แห่งราชัน [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): Att +7%, CD +30%, AT +450, AS +20%"
+            },
+            {
+              "name": "สร้อยคอแห่งยมโลก [15 วัน][กิจกรรม]",
+              "iid": 141121,
+              "slot": "สร้อยคอ 15 วัน",
+              "icon": "/images/client_items/141121.png",
+              "grade": "แห่งยมโลก [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): Att +7%, CD +30%, AT +450, AS +20%"
             }
           ]
         }
@@ -19620,18 +20120,18 @@
     {
       "id": "earrings",
       "name": "ต่างหู (Earrings)",
-      "desc": "ต่างหูทุกซีรีส์ในเซิร์ฟไทย: ปาฏิหาริย์ Lv.1-พิเศษ, ความเมตตาเปล่งประกาย, ฟานลองมอน Lv.1-10, 4 สัตว์เทพ Lv.1-5 & เปล่งประกาย, ซีโร่ยูนิต, นาโนมอน และอนันต์",
+      "desc": "ต่างหูทุกซีรีส์ในเซิร์ฟไทยแยกครบทุกตระกูล: ปาฏิหาริย์, ความเมตตาเปล่งประกาย, ฟานลองมอน, 4 สัตว์เทพ (ปกติ & เปล่งประกาย), ซีโร่ยูนิต, ฮาซาร์ด, นาโนมอน, ปริศนา, จัมปิ้ง, 4 เทพเก่า, ควอดคอร์, อนันต์, การเติบโต และกิจกรรม 15 วัน",
       "icon": "/images/ui/slots/slot_earrings.png",
       "items": [
         {
           "id": "ear_miracle_all_levels",
-          "name": "ต่างหูแห่งปาฏิหาริย์ & ต่างหูแห่งความเมตตาที่เปล่งประกาย (Miracle Lv.1~10/Special & Kindness)",
-          "type": "ต่างหูอัปเกรด (Lv.1 - Special - Brilliant)",
+          "name": "ต่างหูแห่งปาฏิหาริย์ (Miracle Earring - Lv.1 ~ Lv.10 & ระดับพิเศษ)",
+          "type": "ต่างหูอัปเกรด (Lv.1 - Special)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/47451.png",
-          "desc": "ต่างหูแห่งปาฏิหาริย์ครบ Lv.1 ถึง Lv.10 + ระดับพิเศษ (46984-46994) และต่างหูแห่งความเมตตาที่เปล่งประกาย [47451] (Kaiser Base - เพิ่ม HP%, DE%, Skill DMG%, CD, HT)",
-          "source": "NPC แมกนามอน DATS / ดันเจี้ยน Kaiser Base",
-          "bis_options": "CD / CD / HT / HT / Skill DMG% (หรือ HP% / Attribute)",
+          "icon": "/images/client_items/46994.png",
+          "desc": "ต่างหูแห่งปาฏิหาริย์ครบทุกขั้น Lv.1 ถึง Lv.10 และระดับพิเศษ (46984-46994) จากแมกนามอน DATS",
+          "source": "แลกตั๋วปาฏิหาริย์ที่ NPC แมกนามอน (ศูนย์บัญชาการ DATS)",
+          "bis_options": "CD / CD / HT / HT (หรือ Skill DMG / Att)",
           "pieces": [
             {
               "name": "ต่างหูแห่งปาฏิหาริย์[เลเวล [1]",
@@ -19720,7 +20220,20 @@
               "icon": "/images/client_items/46994.png",
               "grade": "พิเศษ",
               "stats": "5 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_radiant_kindness",
+          "name": "ต่างหูแห่งความเมตตาที่เปล่งประกาย (Radiant Earring of Kindness)",
+          "type": "ต่างหูท็อปเอนด์เกม (5 ออฟชั่น)",
+          "dungeon": "Kaiser Base / เควสระดับสูงสุด",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47451.png",
+          "desc": "ต่างหูแห่งความเมตตาที่เปล่งประกาย [47451] (Kaiser Base) ระดับท็อป 5 ออฟชั่น เพิ่มได้ทั้ง HP%, DE%, Skill DMG%, CD และ HT",
+          "source": "ดันเจี้ยน Kaiser Base / คราฟต์ขั้นสูงสุด",
+          "bis_options": "CD / CD / Skill DMG% / HP% / HT",
+          "pieces": [
             {
               "name": "ต่างหูแห่งความเมตตาที่เปล่งประกาย",
               "iid": 47451,
@@ -19738,8 +20251,9 @@
           "dungeon": "ดันเจี้ยนฟานลอนมอน",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/75544.png",
-          "desc": "ต่างหูศักดิ์สิทธิ์ของฟานลอนมอนครบทุกเลเวล Lv.1 ถึง Lv.10 (สเตตัสสูงสุดในกลุ่ม 4 สัตว์: CD +48%, HT +1,200 ที่ 200% DP)",
+          "desc": "ต่างหูศักดิ์สิทธิ์ของฟานลองมอนครบทุกเลเวล Lv.1 ถึง Lv.10 (CD +48%, HT +1,200 ที่ 200% DP)",
           "source": "บอสฟานลอนมอน & NPC ดิจิทามะมอน",
+          "bis_options": "CD / CD / HT / HT (หรือ Basic Att)",
           "pieces": [
             {
               "name": "ต่างหูศักดิ์สิทธิ์ของฟานลองมอน [lv.1]",
@@ -19824,14 +20338,14 @@
           ]
         },
         {
-          "id": "ear_four_beasts_all_levels",
-          "name": "ต่างหูของสี่สัตว์เทพ & เปล่งประกาย (Four Holy Beasts Lv.1~5 & Radiant Lv.1~5)",
-          "type": "ต่างหูเอนด์เกม (Lv.1 - 5 & Radiant)",
+          "id": "ear_four_beasts_std",
+          "name": "ต่างหูของสี่สัตว์เทพ (Four Holy Beasts Earring Lv.1 ~ Lv.5)",
+          "type": "ต่างหูเอนด์เกม (Lv.1 - Lv.5)",
           "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Hard Mode",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/76096.png",
-          "desc": "ต่างหู 4 สัตว์เทพ Lv.1-5 (75684-75688) และแบบเปล่งประกาย Lv.1-5 (76092-76096) รวม 10 เลเวล ให้ CD สูงสุด +52%, HT +1,300 ที่ 200% DP",
-          "source": "ดิจิทามะมอน DATS (วัตถุดิบ Trace of Black Steel / Descending Thunder God Hard)",
+          "icon": "/images/client_items/75688.png",
+          "desc": "ต่างหูของสี่สัตว์เทพรุ่นมาตรฐาน Lv.1 ถึง Lv.5 (75684-75688)",
+          "source": "ดิจิทามะมอน DATS (วัตถุดิบดัน 4 สัตว์เทพ Hard Mode)",
           "pieces": [
             {
               "name": "ต่างหูของสี่สัตว์เทพ [ระดับ 1]",
@@ -19872,7 +20386,20 @@
               "icon": "/images/client_items/75688.png",
               "grade": "Lv.5",
               "stats": "4 ช่อง (100% DP): DE +110, HP +880, DS +880, SK +330, CT +8%, Att +8%, CD +22%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_four_beasts_radiant",
+          "name": "ต่างหูที่เปล่งประกายของสี่สัตว์เทพ (Radiant Four Holy Beasts Lv.1 ~ Lv.5)",
+          "type": "ต่างหูท็อปเอนด์เกม (Radiant Lv.1 - Lv.5)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Hard Mode",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/76096.png",
+          "desc": "ต่างหูสี่สัตว์เทพขั้นเปล่งประกาย (Radiant) Lv.1 ถึง Lv.5 (76092-76096) ให้ CD สูงสุด +52%, HT +1,300 ที่ 200% DP",
+          "source": "อัปเกรดจากต่างหู 4 สัตว์เทพที่ NPC ดิจิทามะมอน DATS",
+          "bis_options": "CD / CD / HT / HT (หรือ Basic Att)",
+          "pieces": [
             {
               "name": "ต่างหูที่เปล่งประกายของสี่สัตว์เทพ [Lv.1]",
               "iid": 76092,
@@ -19916,38 +20443,52 @@
           ]
         },
         {
-          "id": "ear_zero_hazard",
-          "name": "ต่างหูซีโร่ยูนิต & ต่างหูดิจิตอลฮาซาร์ด",
-          "type": "ต่างหู 5 ออฟชั่น",
+          "id": "ear_zero_unit",
+          "name": "ต่างหูซีโร่ยูนิต [5 ออฟชั่น] (Zero Unit Earring)",
+          "type": "ต่างหู 5 ออฟชั่น (Special)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/45051.png",
-          "desc": "ต่างหูซีโร่ยูนิต (45051) และต่างหูดิจิตอลฮาซาร์ด (45048)",
+          "desc": "ต่างหูซีโร่ยูนิต [45051] รุ่นพิเศษ 5 ออฟชั่น",
           "source": "ดาต้าซัมมอน / แพ็คเกจพิเศษ",
           "pieces": [
             {
               "name": "ต่างหูซีโร่ยูนิต [5 ออฟชั่น]",
               "iid": 45051,
-              "slot": "ซีโร่ยูนิต",
+              "slot": "ต่างหู",
               "icon": "/images/client_items/45051.png",
+              "grade": "ซีโร่ยูนิต 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): DE +120, HP +960, DS +960, SK +360, CT +9%, Att +9%, CD +24%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_digital_hazard",
+          "name": "ต่างหูดิจิตอลฮาซาร์ด [5 ออฟชั่น] (Digital Hazard Earring)",
+          "type": "ต่างหู 5 ออฟชั่น (Special)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/45048.png",
+          "desc": "ต่างหูดิจิตอลฮาซาร์ด [45048] รุ่นพิเศษ 5 ออฟชั่น",
+          "source": "กิจกรรมพิเศษ / ดาต้าซัมมอน",
+          "pieces": [
             {
               "name": "ต่างหูดิจิตอลฮาซาร์ด [5 ออฟชั่น]",
               "iid": 45048,
-              "slot": "ดิจิตอลฮาซาร์ด",
+              "slot": "ต่างหู",
               "icon": "/images/client_items/45048.png",
+              "grade": "ดิจิตอลฮาซาร์ด 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             }
           ]
         },
         {
-          "id": "ear_nanomon_mystery_jumping",
-          "name": "ต่างหูนาโนมอน, ต่างหูปริศนา [จัมปิ้ง] (Lv.1~Max) & จินลอน/ฟานลอน จัมปิ้ง",
-          "type": "ต่างหูเขาวงกต / จัมปิ้ง",
+          "id": "ear_nanomon",
+          "name": "ต่างหูของนาโนมอน & นาโนมอนเปล่งประกาย (Nanomon Earring)",
+          "type": "ต่างหูเขาวงกตนาโนมอน",
+          "dungeon": "เขาวงกตนาโนมอน (Datamon Maze / Nanomon)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/151471.png",
-          "desc": "ต่างหูนาโนมอน & นาโนมอนเปล่งประกาย (47245-47246), ต่างหูปริศนา Lv.1-Max (151466-151471), ต่างหูจัมปิ้ง และจินลอน/ฟานลอน จัมปิ้ง",
-          "source": "เขาวงกตนาโนมอน / กิจกรรม Jumping Tamer",
+          "icon": "/images/client_items/47246.png",
+          "desc": "ต่างหูของนาโนมอน (3 ออฟชั่น) และต่างหูที่เปล่งประกายของนาโนมอน (4 ออฟชั่น) จากดันเจี้ยนเขาวงกตนาโนมอน",
+          "source": "เขาวงกตนาโนมอน (Nanomon Dungeon)",
           "pieces": [
             {
               "name": "ต่างหูของนาโนมอน",
@@ -19964,31 +20505,18 @@
               "icon": "/images/client_items/47246.png",
               "grade": "นาโนมอนเปล่ง 4 ช่อง",
               "stats": "4 ช่อง (ค่าคงที่): DE +90, HP +600, DS +600, SK +200, CT +5%, Att +5%, CD +10%"
-            },
-            {
-              "name": "ต่างหูจัมปิ้ง",
-              "iid": 70231,
-              "slot": "ต่างหู",
-              "icon": "/images/client_items/70231.png",
-              "grade": "จัมปิ้ง",
-              "stats": "4 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
-            },
-            {
-              "name": "ต่างหูแห่งจิตวิญญาณ - จินลอน [จัมปิ้ง]",
-              "iid": 151752,
-              "slot": "ต่างหู",
-              "icon": "/images/client_items/151752.png",
-              "grade": "จินลอน จัมปิ้ง",
-              "stats": "3 ช่อง (ค่าคงที่): CD +15%, EV +5%, HT +375"
-            },
-            {
-              "name": "พลังงานของฟานลอนมอน - ต่างหู [จัมปิ้ง]",
-              "iid": 151756,
-              "slot": "ต่างหู",
-              "icon": "/images/client_items/151756.png",
-              "grade": "ฟานลอน จัมปิ้ง",
-              "stats": "4 ช่อง (100% DP): DE +120, SK +360, CT +8%, CD +24%, BL +7%, EV +7%, HT +600"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_mystery_all_levels",
+          "name": "ต่างหูปริศนา [สำหรับจัมปิ้ง] (Mystery Earring Lv.1 ~ Lv.Max)",
+          "type": "ต่างหูอัปเกรดจัมปิ้ง (Lv.1 - Lv.Max)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151471.png",
+          "desc": "ต่างหูปริศนาจากกิจกรรมจัมปิ้งเทมเมอร์ อัปเกรดตั้งแต่ Lv.1 ถึง Lv.Max (151466-151471)",
+          "source": "กิจกรรม Jumping Tamer / เควสผู้เล่นใหม่",
+          "pieces": [
             {
               "name": "ต่างหูปริศนา Lv.1 [สำหรับจัมปิ้ง]",
               "iid": 151466,
@@ -20040,19 +20568,56 @@
           ]
         },
         {
-          "id": "ear_old_beasts_infinite_core",
-          "name": "ต่างหู 4 สัตว์เทพยุคเก่า, ต่างหูอนันต์ 4 ระดับ & ควอดคอร์",
-          "type": "ต่างหูคลาสสิก / อารีน่า",
+          "id": "ear_jumping_series",
+          "name": "ต่างหูจัมปิ้ง & ต่างหูจิตวิญญาณจัมปิ้ง (จินลอน / ฟานลอนมอน)",
+          "type": "ต่างหูกิจกรรมจัมปิ้ง (Jumping)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151756.png",
+          "desc": "ต่างหูจัมปิ้ง [70231], ต่างหูแห่งจิตวิญญาณ - จินลอน [151752] และพลังงานของฟานลอนมอน - ต่างหู [151756]",
+          "source": "กิจกรรม Jumping Tamer",
+          "pieces": [
+            {
+              "name": "ต่างหูจัมปิ้ง",
+              "iid": 70231,
+              "slot": "ต่างหู",
+              "icon": "/images/client_items/70231.png",
+              "grade": "จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
+            },
+            {
+              "name": "ต่างหูแห่งจิตวิญญาณ - จินลอน [จัมปิ้ง]",
+              "iid": 151752,
+              "slot": "ต่างหู",
+              "icon": "/images/client_items/151752.png",
+              "grade": "จินลอน จัมปิ้ง",
+              "stats": "3 ช่อง (ค่าคงที่): CD +15%, EV +5%, HT +375"
+            },
+            {
+              "name": "พลังงานของฟานลอนมอน - ต่างหู [จัมปิ้ง]",
+              "iid": 151756,
+              "slot": "ต่างหู",
+              "icon": "/images/client_items/151756.png",
+              "grade": "ฟานลอน จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): DE +120, SK +360, CT +8%, CD +24%, BL +7%, EV +7%, HT +600"
+            }
+          ]
+        },
+        {
+          "id": "ear_old_four_beasts",
+          "name": "ต่างหู 4 สัตว์เทพยุคเก่า (ซูเซ / ไบฟู / จินลอน - ธรรมดา & ชั้นดี)",
+          "type": "ต่างหูคลาสสิก (4 สัตว์เทพ)",
+          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ Normal",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47092.png",
-          "desc": "ต่างหู 4 สัตว์เทพยุคเก่า (47092-47105), ต่างหูควอดคอร์ และต่างหูอนันต์ 4 ระดับ",
-          "source": "บอสเรด 4 เทพ / หอคอยอนันต์",
+          "desc": "ต่างหู 4 สัตว์เทพยุคคลาสสิก ทั้งแบบธรรมดาและชั้นดี (ซูเซมอน, ไบฟูมอน, จินลอนมอน)",
+          "source": "บอสและกล่องรางวัล ดันเจี้ยน 4 สัตว์เทพ Normal",
           "pieces": [
             {
               "name": "ต่างหูของซูเซมอน",
               "iid": 47092,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47092.png",
+              "grade": "ซูเซมอน",
               "stats": "3 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
@@ -20060,6 +20625,7 @@
               "iid": 47093,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47093.png",
+              "grade": "ซูเซมอน ชั้นดี",
               "stats": "3 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
@@ -20067,6 +20633,7 @@
               "iid": 47098,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47098.png",
+              "grade": "ไบฟูมอน",
               "stats": "3 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
@@ -20074,6 +20641,7 @@
               "iid": 47099,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47099.png",
+              "grade": "ไบฟูมอน ชั้นดี",
               "stats": "3 ช่อง (ค่าคงที่): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
@@ -20081,6 +20649,7 @@
               "iid": 47104,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47104.png",
+              "grade": "จินลอนมอน",
               "stats": "4 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
@@ -20088,63 +20657,149 @@
               "iid": 47105,
               "slot": "ต่างหู 4 เทพเก่า",
               "icon": "/images/client_items/47105.png",
+              "grade": "จินลอนมอน ชั้นดี",
               "stats": "4 ช่อง (ค่าคงที่): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_quad_core",
+          "name": "ต่างหูควอดคอร์ (Quad-Core Earring 4 รุ่น — ในเกมแปลไทยขึ้นว่า สร้อยควอดคอร์)",
+          "type": "ต่างหูคลาสสิก (Quad-Core Series)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/47086.png",
+          "desc": "ต่างหูตระกูล Quad-Core ครบ 4 รุ่นย่อย (47083-47086: ธรรมดา / แวววาว / พลังสูง / แวววาวพลังสูง) หมายเหตุ: ไฟล์ภาษาไทยของเกมใส่ชื่อผิดเป็น 'สร้อยควอดคอร์' แต่สวมใส่ในช่องต่างหูจริง",
+          "source": "ดรอปบอสแผนที่ / กล่องคอร์ / อีเวนท์",
+          "pieces": [
             {
               "name": "สร้อยควอดคอร์",
               "iid": 47083,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูควอดคอร์",
               "icon": "/images/client_items/47083.png",
+              "grade": "ควอดคอร์",
               "stats": "3 ช่อง (100% DP): DE +85, HP +500, DS +500, SK +150, CT +4%, Att +4%, CD +5%"
             },
             {
               "name": "สร้อยควอดคอร์แวววาว",
               "iid": 47084,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูควอดคอร์",
               "icon": "/images/client_items/47084.png",
+              "grade": "ควอดคอร์ แวววาว",
               "stats": "3 ช่อง (100% DP): DE +90, HP +600, DS +600, SK +200, CT +5%, Att +5%, CD +10%"
             },
             {
               "name": "สร้อยควอดคอร์พลังสูง",
               "iid": 47085,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูควอดคอร์",
               "icon": "/images/client_items/47085.png",
+              "grade": "ควอดคอร์ พลังสูง",
               "stats": "3 ช่อง (100% DP): DE +95, HP +700, DS +700, SK +250, CT +6%, Att +6%, CD +15%"
             },
             {
               "name": "สร้อยควอดคอร์แวววาวพลังสูง",
               "iid": 47086,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูควอดคอร์",
               "icon": "/images/client_items/47086.png",
+              "grade": "ควอดคอร์ แวววาวพลังสูง",
               "stats": "4 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ear_infinite_tower",
+          "name": "ต่างหูแห่งอนันต์ (Infinite Earring - ต่ำสุด ~ สูง)",
+          "type": "ต่างหูหอคอยอนันต์ (4 ระดับ)",
+          "dungeon": "หอคอยอนันต์ (Infinite Mountain)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/6570.png",
+          "desc": "ต่างหูจากหอคอยอนันต์ อัปเกรดตั้งแต่ระดับต่ำสุดจนถึงระดับสูง (6561-6570)",
+          "source": "หอคอยอนันต์ (Infinite Mountain Dungeon)",
+          "pieces": [
             {
               "name": "ต่างหูแห่งอนันต์ระดับต่ำสุด",
               "iid": 6561,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูอนันต์",
               "icon": "/images/client_items/6561.png",
+              "grade": "ระดับต่ำสุด",
               "stats": "1 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
               "name": "ต่างหูแห่งอนันต์ระดับต่ำ",
               "iid": 6564,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูอนันต์",
               "icon": "/images/client_items/6564.png",
+              "grade": "ระดับต่ำ",
               "stats": "2 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
               "name": "ต่างหูแห่งอนันต์ระดับกลาง",
               "iid": 6567,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูอนันต์",
               "icon": "/images/client_items/6567.png",
+              "grade": "ระดับกลาง",
               "stats": "3 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
             },
             {
               "name": "ต่างหูแห่งอนันต์ระดับสูง",
               "iid": 6570,
-              "slot": "ต่างหูคอร์/อนันต์",
+              "slot": "ต่างหูอนันต์",
               "icon": "/images/client_items/6570.png",
+              "grade": "ระดับสูง",
               "stats": "4 ช่อง (ค่าคงที่): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
+            }
+          ]
+        },
+        {
+          "id": "ear_growth",
+          "name": "เครื่องประดับแห่งการเติบโต - ต่างหู (Growth Earring)",
+          "type": "ต่างหูสนับสนุนเทมเมอร์ใหม่",
+          "duration": "ถาวร / กิจกรรม",
+          "icon": "/images/client_items/70015.png",
+          "desc": "เครื่องประดับแห่งการเติบโต (ต่างหู) [70015] สำหรับช่วยเก็บเลเวลผู้เล่นเริ่มต้น",
+          "source": "กล่องรางวัลเลเวล / เควสการเติบโตเทมเมอร์ใหม่",
+          "pieces": [
+            {
+              "name": "เครื่องประดับแห่งการเติบโต(ต่างหู)",
+              "iid": 70015,
+              "slot": "ต่างหู",
+              "icon": "/images/client_items/70015.png",
+              "grade": "แห่งการเติบโต",
+              "stats": "3 ช่อง (ค่าคงที่): CD +13%, BL +5%, HT +330"
+            }
+          ]
+        },
+        {
+          "id": "ear_event_15d",
+          "name": "ต่างหูกิจกรรม 15 วัน (คริสมาสต์ / แห่งราชัน / แห่งยมโลก)",
+          "type": "ต่างหูเช่า / กิจกรรม (15 วัน)",
+          "duration": "15 วัน (Temporary)",
+          "icon": "/images/client_items/141122.png",
+          "desc": "ต่างหูกิจกรรมแบบจำกัดเวลา 15 วัน: ต่างหูคริสมาสต์ [129178], ต่างหูแห่งราชัน [129770] และต่างหูแห่งยมโลก [141122]",
+          "source": "กิจกรรมตามเทศกาล / กิจกรรมยมโลก (Underworld)",
+          "pieces": [
+            {
+              "name": "ต่างหูคริสมาสต์ [15 วัน]",
+              "iid": 129178,
+              "slot": "ต่างหู 15 วัน",
+              "icon": "/images/client_items/129178.png",
+              "grade": "คริสมาสต์ [15 วัน]",
+              "stats": "3 ช่อง (100% DP): DE +100, HP +800, DS +800, SK +300, CT +7%, Att +7%, CD +20%"
+            },
+            {
+              "name": "ต่างหูแห่งราชัน[15วัน]",
+              "iid": 129770,
+              "slot": "ต่างหู 15 วัน",
+              "icon": "/images/client_items/129770.png",
+              "grade": "แห่งราชัน [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): Att +7%, CD +30%, SK +500, HT +700"
+            },
+            {
+              "name": "ต่างหูแห่งยมโลก [15 วัน][กิจกรรม]",
+              "iid": 141122,
+              "slot": "ต่างหู 15 วัน",
+              "icon": "/images/client_items/141122.png",
+              "grade": "แห่งยมโลก [15 วัน]",
+              "stats": "4 ช่อง (ค่าคงที่): Att +7%, CD +30%, SK +500, HT +700"
             }
           ]
         }
@@ -20153,7 +20808,7 @@
     {
       "id": "bracelets",
       "name": "กำไล (Bracelets)",
-      "desc": "กำไลทุกสายในเซิร์ฟไทย: กำไลปาฏิหาริย์ Lv.1-พิเศษ, กำไลรอยัลเบส 7 ขั้น, ไวทัล เบรธ ดิจิไวซ์ -v-, กำไลซีโร่ยูนิต และกำไลปริศนา",
+      "desc": "กำไลทุกสายในเซิร์ฟไทยแยกตามซีรีส์ชัดเจน: ปาฏิหาริย์ Lv.1-พิเศษ, รอยัลเบส 7 ขั้น (2 รุ่น), ไวทัล เบรธ -v-, ซีโร่ยูนิต, ปริศนา, จัมปิ้ง และกำไลยมโลก 15 วัน",
       "icon": "/images/ui/slots/slot_bracelet.png",
       "items": [
         {
@@ -20258,12 +20913,12 @@
         },
         {
           "id": "brace_royal_base_all_tiers",
-          "name": "กำไลรอยัลเบสทั้ง 7 ขั้น (Royal Base Bracelets: สนิมเก่าๆ -> Royal:X-Knight)",
-          "type": "กำไลเอนด์เกม (7 ขั้นการคราฟต์)",
+          "name": "กำไลรอยัลเบส 7 ขั้น (Royal Base Bracelets: สนิมเก่าๆ -> Royal:X-Knight)",
+          "type": "กำไลเอนด์เกม (7 ขั้น x 2 รุ่น)",
           "dungeon": "รอยัลเบส (Royal Base / Dexmon)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47216.png",
-          "desc": "สายอัปเกรดกำไลแห่ง Royal Base ครบทั้ง 7 ขั้น: สนิมเก่าๆ -> มีสนิม -> อัศวิน -> อัศวินเปล่งประกาย -> รอยัล:ไนท์ -> รอยัล:ไนท์เปล่งประกาย -> รอยัล:X-ไนท์ (5 ออปชั่น! @200% DP: AT+960, CD+48%, HT+1200, HP+1920)",
+          "desc": "สายอัปเกรดกำไลแห่ง Royal Base ครบทั้ง 7 ขั้น (สนิมเก่าๆ -> มีสนิม -> อัศวิน -> อัศวินเปล่งประกาย -> รอยัล:ไนท์ -> รอยัล:ไนท์เปล่งประกาย -> รอยัล:X-ไนท์ 5 ออปชั่น) รวมทั้งรุ่น ID 47210-47216 และรุ่น 47232-47238",
           "source": "ทำเควส & คราฟต์ที่ NPC ดิจิทามะมอน (วัตถุดิบจากรอยัลเบส/Dexmon)",
           "bis_options": "CD / CD / AT / HT / HT (หรือ CT)",
           "pieces": [
@@ -20322,6 +20977,62 @@
               "icon": "/images/client_items/47216.png",
               "grade": "ขั้นที่ 7",
               "stats": "5 ช่อง (100% DP): AT +480, SK +360, DE +120, HP +960, DS +960, CT +8%, CD +24%"
+            },
+            {
+              "name": "กำไลที่เป็นสนิมเก่าๆ",
+              "iid": 47232,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47232.png",
+              "grade": "ขั้นที่ 1",
+              "stats": "1 ช่อง (100% DP): SK +75, DE +25, HP +200, DS +200, CT +2%, CD +5%, EV +2%"
+            },
+            {
+              "name": "กำไลที่เป็นสนิม",
+              "iid": 47233,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47233.png",
+              "grade": "ขั้นที่ 2",
+              "stats": "1 ช่อง (100% DP): SK +150, DE +50, HP +400, DS +400, CT +3%, CD +10%, EV +3%"
+            },
+            {
+              "name": "กำไลของอัศวิน",
+              "iid": 47234,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47234.png",
+              "grade": "ขั้นที่ 3",
+              "stats": "1 ช่อง (100% DP): SK +300, DE +100, HP +800, DS +800, CT +7%, CD +20%, EV +6%"
+            },
+            {
+              "name": "กำไลของอัศวินที่เปล่งประกาย",
+              "iid": 47235,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47235.png",
+              "grade": "ขั้นที่ 4",
+              "stats": "2 ช่อง (100% DP): SK +300, DE +100, HP +800, DS +800, CT +7%, CD +20%, EV +6%"
+            },
+            {
+              "name": "กำไลของ รอยัล:ไนท์",
+              "iid": 47236,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47236.png",
+              "grade": "ขั้นที่ 5",
+              "stats": "3 ช่อง (100% DP): SK +300, DE +100, HP +800, DS +800, CT +7%, CD +20%, EV +6%"
+            },
+            {
+              "name": "กำไลของ รอยัล:ไนท์ที่เปล่งประกาย",
+              "iid": 47237,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47237.png",
+              "grade": "ขั้นที่ 6",
+              "stats": "4 ช่อง (100% DP): SK +300, DE +100, HP +800, DS +800, CT +7%, CD +20%, EV +6%"
+            },
+            {
+              "name": "กำไลของ รอยัล:X-ไนท์",
+              "iid": 47238,
+              "slot": "กำไลรอยัลเบส (รุ่น 2)",
+              "icon": "/images/client_items/47238.png",
+              "grade": "ขั้นที่ 7",
+              "stats": "5 ช่อง (100% DP): AT +480, SK +360, DE +120, HP +960, DS +960, CT +8%, CD +24%"
             }
           ]
         },
@@ -20346,38 +21057,33 @@
           ]
         },
         {
-          "id": "brace_zero_mystery_jumping",
-          "name": "กำไลซีโร่ยูนิต, กำไลปริศนา (Lv.1~Max) & กำไลจัมปิ้ง",
-          "type": "กำไลพิเศษ / จัมปิ้ง",
+          "id": "brace_zero_unit",
+          "name": "กำไลซีโร่ยูนิต [5 ออฟชั่น] (Zero Unit Bracelet)",
+          "type": "กำไล 5 ออฟชั่น (Special)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/45057.png",
-          "desc": "กำไลซีโร่ยูนิต [45057], กำไลปริศนา Lv.1-Max (151448-151453) และกำไลจิตวิญญาณเชนวู/ฟานลอนมอน จัมปิ้ง",
-          "source": "ดาต้าซัมมอน / กิจกรรม Jumping Tamer",
+          "desc": "กำไลซีโร่ยูนิต [45057] รุ่นพิเศษ 5 ออฟชั่นครบช่องทันที",
+          "source": "ดาต้าซัมมอน / แพ็คเกจพิเศษ",
           "pieces": [
             {
               "name": "กำไลซีโร่ยูนิต [5 ออฟชั่น]",
               "iid": 45057,
               "slot": "กำไล",
               "icon": "/images/client_items/45057.png",
-              "grade": "ซีโร่ยูนิต",
+              "grade": "ซีโร่ยูนิต 5 ช่อง",
               "stats": "5 ช่อง (ค่าคงที่): AT +720, SK +540, DE +180, HP +1440, DS +1440, CT +12%, CD +36%"
-            },
-            {
-              "name": "กำไลแห่งจิตวิญญาณ - เชนวู [จัมปิ้ง]",
-              "iid": 151749,
-              "slot": "กำไล",
-              "icon": "/images/client_items/151749.png",
-              "grade": "เชนวู จัมปิ้ง",
-              "stats": "3 ช่อง (ค่าคงที่): AT +450, SK +338, EV +7%"
-            },
-            {
-              "name": "พลังงานของฟานลอนมอน - กำไล [จัมปิ้ง]",
-              "iid": 151753,
-              "slot": "กำไล",
-              "icon": "/images/client_items/151753.png",
-              "grade": "ฟานลอน จัมปิ้ง",
-              "stats": "4 ช่อง (100% DP): AT +720, SK +540, HP +1440, DS +1440, CT +12%, CD +36%, EV +10%"
-            },
+            }
+          ]
+        },
+        {
+          "id": "brace_mystery_all_levels",
+          "name": "กำไลปริศนา [สำหรับจัมปิ้ง] (Mystery Bracelet Lv.1 ~ Lv.Max)",
+          "type": "กำไลอัปเกรดจัมปิ้ง (Lv.1 - Lv.Max)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151453.png",
+          "desc": "กำไลปริศนาจากกิจกรรมจัมปิ้งเทมเมอร์ อัปเกรดตั้งแต่ Lv.1 ถึง Lv.Max (151448-151453)",
+          "source": "กิจกรรม Jumping Tamer / เควสผู้เล่นใหม่",
+          "pieces": [
             {
               "name": "กำไลปริศนา Lv.1 [สำหรับจัมปิ้ง]",
               "iid": 151448,
@@ -20425,6 +21131,52 @@
               "icon": "/images/client_items/151453.png",
               "grade": "Lv.Max",
               "stats": "4 ช่อง (ค่าคงที่): HP +1000, CD +25%, AT +500, Att +10%"
+            }
+          ]
+        },
+        {
+          "id": "brace_jumping_series",
+          "name": "กำไลจิตวิญญาณจัมปิ้ง (เชนวู / ฟานลอนมอน)",
+          "type": "กำไลกิจกรรมจัมปิ้ง (Jumping)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/151753.png",
+          "desc": "กำไลแจกกิจกรรม Jumping Tamer: กำไลแห่งจิตวิญญาณ - เชนวู [151749] และพลังงานของฟานลอนมอน - กำไล [151753]",
+          "source": "กิจกรรม Jumping Tamer",
+          "pieces": [
+            {
+              "name": "กำไลแห่งจิตวิญญาณ - เชนวู [จัมปิ้ง]",
+              "iid": 151749,
+              "slot": "กำไล",
+              "icon": "/images/client_items/151749.png",
+              "grade": "เชนวู จัมปิ้ง",
+              "stats": "3 ช่อง (ค่าคงที่): AT +450, SK +338, EV +7%"
+            },
+            {
+              "name": "พลังงานของฟานลอนมอน - กำไล [จัมปิ้ง]",
+              "iid": 151753,
+              "slot": "กำไล",
+              "icon": "/images/client_items/151753.png",
+              "grade": "ฟานลอน จัมปิ้ง",
+              "stats": "4 ช่อง (100% DP): AT +720, SK +540, HP +1440, DS +1440, CT +12%, CD +36%, EV +10%"
+            }
+          ]
+        },
+        {
+          "id": "brace_event_15d",
+          "name": "กำไลแห่งยมโลก [15 วัน][กิจกรรม] (Underworld Bracelet)",
+          "type": "กำไลเช่า / กิจกรรม (15 วัน)",
+          "duration": "15 วัน (Temporary)",
+          "icon": "/images/client_items/141123.png",
+          "desc": "กำไลแห่งยมโลก [141123] กำไลพลังดิจิตอลแห่งยมโลกใช้งานได้ 15 วันจากกิจกรรม",
+          "source": "กิจกรรมยมโลก (Underworld Event)",
+          "pieces": [
+            {
+              "name": "กำไลแห่งยมโลก [15 วัน][กิจกรรม]",
+              "iid": 141123,
+              "slot": "กำไล 15 วัน",
+              "icon": "/images/client_items/141123.png",
+              "grade": "แห่งยมโลก [15 วัน]",
+              "stats": "4 ช่อง (100% DP): SK +300, DE +100, HP +800, DS +800, CT +7%, CD +20%, EV +6%"
             }
           ]
         }
