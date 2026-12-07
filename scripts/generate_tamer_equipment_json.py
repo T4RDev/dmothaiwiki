@@ -936,44 +936,80 @@ adv_dual_items = sorted(
 # Summarize each dual stat family cleanly and expose representatives + all levels for core ones
 kaiser_goggles_ids = list(range(47541, 47551)) + list(range(47560, 47570)) + list(range(47579, 47589)) + list(range(47598, 47608)) + list(range(47617, 47627))
 
+def _adv_dual_grade_label(nm):
+    m_pair = re.search(r"\[(HT|EV|CT|HP|AT)/(HT|EV|CT|HP|AT)\]", nm)
+    pair = m_pair.group(0) if m_pair else ""
+    if "สมบูรณ์" in nm:
+        return f"{pair} สมบูรณ์".strip()
+    m_lv = re.search(r"Lv\s*(\d+)", nm)
+    if m_lv:
+        return f"{pair} Lv.{m_lv.group(1)}".strip()
+    return f"{pair} Lv.0".strip()
+
 goggles_items = [
     {
         "id": "goggles_tamer_all_levels",
-        "name": "แว่นตาของเทมเมอร์ (Tamer's Goggles - ครบทุกเลเวล Lv.1 ~ 15 & ที่สมบูรณ์)",
+        "name": "แว่นตาของเทมเมอร์ (Tamer's Goggles - Lv.1 ~ 15 & ที่สมบูรณ์)",
         "type": "แว่นตาอัปเกรด (Lv.1 - Complete)",
+        "dungeon": "Shinjuku / Digital Area (เควสประจำวัน)",
         "duration": "ถาวร (Permanent)",
         "icon": client_icon(76664),
-        "desc": "แว่นตาหลักของเทมเมอร์ในเซิร์ฟไทย แสดงครบทั้ง 16 เลเวล (Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์ [76664]) พร้อมสเตตัสจริงทุกขั้นจากไฟล์ไคลเอนต์",
-        "source": "เควสหลัก & อัปเกรดด้วย Data of Goggle ที่ NPC ดิจิทามะมอน/นากาจิมะ",
-        "pieces": [make_piece(i, "แว่นตา", f"Lv.{idx}" if idx <= 15 else "ขั้นสมบูรณ์") for idx, i in enumerate(range(76649, 76665), 1)],
+        "desc": "แว่นตาหลักของเทมเมอร์ในเซิร์ฟไทย แสดงครบทั้ง 16 เลเวล (Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์ [76664]) สเตตัส: Tamer AT +100~500, EXP +20%~100%, Tamer HP +200~1,000",
+        "source": "NPC พาวน์เชสมอน B (DATS Center) / วัตถุดิบจากเควสประจำวัน Shinjuku & Digital Area",
+        "pieces": [make_piece(i, "แว่นตาเทมเมอร์", f"Lv.{idx}" if idx <= 15 else "ขั้นสมบูรณ์") for idx, i in enumerate(range(76649, 76665), 1)],
     },
     {
         "id": "goggles_kaiser_all_levels",
-        "name": "แว่นตาของดิจิมอนไกเซอร์ (Kaiser's Goggles - ครบ 5 สาย x 10 เลเวล = 50 ชิ้น)",
+        "name": "แว่นตาของดิจิมอนไกเซอร์ (Kaiser's Goggles - 5 สาย x 10 เลเวล = 50 ชิ้น)",
         "type": "แว่นตาเอนด์เกม (HT / EV / CT / HP / AT)",
         "dungeon": "ห้องแล็บดิจิมอนไกเซอร์ (Kaiser's Lab)",
         "duration": "ถาวร (Permanent)",
         "icon": client_icon(47550),
         "desc": "แว่นตาของดิจิมอนไกเซอร์ครบทั้ง 5 สายสเตตัส (HT, EV, CT, HP, AT) แต่ละสายแสดงครบ Lv.1 ถึง Lv.10 รวมทั้งหมด 50 ชิ้น บวกทั้ง Skill Damage % และสเตตัสเฉพาะสาย!",
-        "source": "ดรอปวัตถุดิบและอัปเกรดจากดันเจี้ยนห้องแล็บดิจิมอนไกเซอร์",
+        "source": "ดรอปวัตถุดิบจากดันเจี้ยนห้องแล็บดิจิมอนไกเซอร์ + คราฟต์ที่ NPC พาตามอน (Item Craft)",
         "bis_options": "สาย [HT] Lv.10 (Skill DMG +20%, HT +3,000) และ สาย [AT] Lv.10 (Skill DMG +20%, AT +4,000)",
         "pieces": [make_piece(i, "แว่นไกเซอร์", re.search(r"\[(HT|EV|CT|HP|AT)\]", get_name(i)).group(1) if re.search(r"\[(HT|EV|CT|HP|AT)\]", get_name(i)) else "") for i in kaiser_goggles_ids],
     },
     {
-        "id": "goggles_adventure_std_dual",
-        "name": "แว่นนิรภัยแอดเวนเจอร์ (Adventure Goggles รุ่นปกติ & รุ่น 2 สเตตัสคู่ [HT/AT, CT/HP ฯลฯ])",
-        "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Complete)",
-        "dungeon": "ดันเจี้ยน 4 สัตว์เทพ / ฟานลอนมอน / Adventure",
+        "id": "goggles_adventure_std",
+        "name": "แว่นนิรภัยแอดเวนเจอร์ รุ่นปกติ (Adventure Goggles - Lv.1 ~ 15 & ที่สมบูรณ์)",
+        "type": "แว่นตาอัปเกรดรุ่นปกติ (16 เลเวล)",
         "duration": "ถาวร (Permanent)",
-        "icon": client_icon(15117),
-        "desc": f"ครบทั้งรุ่นปกติ 16 ขั้น (10539-10554) และรุ่นสเตตัสคู่ที่ถอดจากไฟล์เกมเซิร์ฟไทยทั้งหมด {len(adv_dual_items)} รายการ (รวมสาย [HT/AT], [HT/CT], [HT/HP], [CT/AT], [HP/AT], [AT/AT] ตั้งแต่ Lv.1 ถึง ขั้นสมบูรณ์!)",
-        "source": "ระบบคราฟต์และอัปเกรด Adventure Goggles (แสดงตัวอย่างรุ่น Lv.1 / Lv.10 / ขั้นสมบูรณ์ ของทุกสายหลัก)",
-        "bis_options": "ขั้นสมบูรณ์ [HT/AT]: Skill DMG +10%, HT +750, AT +1,000 | [AT/AT] หรือ [CT/AT] สำหรับสายทำดาเมจสูงสุด",
-        "pieces": (
-            [make_piece(i, "แอดเวนเจอร์ปกติ", f"Lv.{idx}" if idx <= 15 else "สมบูรณ์") for idx, i in enumerate(adv_std_ids, 1)] +
-            [make_piece(x["id"], "แอดเวนเจอร์ 2 สาย", "สายคู่") for x in adv_dual_items if any(k in get_name(x["id"]) for k in ["Lv 1 ", "Lv 5 ", "Lv 10 ", "Lv 15 ", "สมบูรณ์"])]
-        ),
+        "icon": client_icon(10554),
+        "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่นดั้งเดิมแบบเดี่ยว (10539-10554) แยกคนละซีรีส์กับรุ่น 2 สเตตัสคู่ แสดงครบทุกขั้น Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์",
+        "source": "ระบบอัปเกรดแว่นตาแอดเวนเจอร์รุ่นคลาสสิก / กิจกรรม",
+        "pieces": [make_piece(i, "แอดเวนเจอร์ปกติ", f"Lv.{idx}" if idx <= 15 else "สมบูรณ์") for idx, i in enumerate(adv_std_ids, 1)],
     },
+]
+
+ADV_DUAL_GROUPS = [
+    ("HT", "goggles_adv_dual_ht", "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [HT/*] (HT/AT, HT/HT, HT/CT, HT/HP, HT/EV)", 15117,
+     "ขั้นสมบูรณ์ [HT/AT]: Skill DMG +10%, HT +750, AT +1,000 | ขั้นสมบูรณ์ [HT/HT]: Skill DMG +10%, HT +1,000 + HT +500"),
+    ("AT", "goggles_adv_dual_at", "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [AT/*] (AT/AT, AT/HT, AT/CT, AT/HP, AT/EV)", 15457,
+     "ขั้นสมบูรณ์ [AT/AT]: Skill DMG +10%, AT +1,500 + AT +1,000 | [AT/HT] หรือ [AT/CT] สำหรับสายดาเมจเอนด์เกม"),
+    ("CT", "goggles_adv_dual_ct", "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [CT/*] (CT/AT, CT/HT, CT/CT, CT/HP, CT/EV)", 15355,
+     "ขั้นสมบูรณ์ [CT/AT]: Skill DMG +10%, CT +15%, AT +1,000"),
+    ("HP", "goggles_adv_dual_hp", "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [HP/*] (HP/AT, HP/HT, HP/CT, HP/HP, HP/EV)", 15440,
+     "ขั้นสมบูรณ์ [HP/AT]: Skill DMG +10%, HP +2,000, AT +1,000 | [HP/HP]: HP +2,000 + HP +1,500"),
+    ("EV", "goggles_adv_dual_ev", "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [EV/*] (EV/AT, EV/HT, EV/CT, EV/HP, EV/EV)", 15270,
+     "ขั้นสมบูรณ์ [EV/AT] / [EV/HT]: เพิ่ม EV แถวหลักพร้อมสเตตัสรอง AT/HT และ Skill DMG +10%"),
+]
+for primary_stat, gid, gtitle, gicon, gbis in ADV_DUAL_GROUPS:
+    matched_adv = [x for x in adv_dual_items if re.search(rf"\[{primary_stat}/", get_name(x["id"]))]
+    goggles_items.append({
+        "id": gid,
+        "name": f"{gtitle} ({len(matched_adv)} ชิ้น)",
+        "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+        "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+        "duration": "ถาวร (Permanent)",
+        "icon": client_icon(gicon if gicon in cat else matched_adv[0]["id"]),
+        "desc": f"แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [{primary_stat}/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม {len(matched_adv)} ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+        "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+        "bis_options": gbis,
+        "pieces": [make_piece(x["id"], f"แอดเวนเจอร์ [{primary_stat}]", _adv_dual_grade_label(get_name(x["id"]))) for x in matched_adv],
+    })
+
+goggles_items.extend([
     {
         "id": "goggles_safety_digital_hazard",
         "name": "แว่นตานิรภัยเก่า / ปลุกพลัง / ดิจิตอล / ดิจิตอลฮาซาร์ด (+0 ~ +4)",
@@ -994,11 +1030,11 @@ goggles_items = [
         "source": "กิจกรรม / แคชช็อป",
         "pieces": [make_piece(i, "แฟชั่น") for i in [18352, 11001, 11002, 11015]],
     },
-]
+])
 categories.append({
     "id": "goggles",
     "name": "แว่นตา (Goggles & Eyewear)",
-    "desc": "แว่นตาเทมเมอร์ Lv.1-สมบูรณ์, แว่นไกเซอร์ 5 สาย Lv.1-10 (50 ชิ้น), แว่นนิรภัยแอดเวนเจอร์สายคู่, แว่นตานิรภัย/ดิจิตอลฮาซาร์ด +0~+4 และแว่นแฟชั่น",
+    "desc": "แยกซีรีส์ครบทุกเลเวล: แว่นตาเทมเมอร์ (Shinjuku/DATS), แว่นไกเซอร์ 5 สาย (Kaiser's Lab), แว่นนิรภัยแอดเวนเจอร์รุ่นปกติ (16 เลเวล), แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส 5 สายหลักจาก Royal Base Hard (425 ชิ้นครบทุกเลเวล), แว่นตานิรภัย +0~+4 และแว่นแฟชั่น",
     "icon": "/images/ui/slots/slot_glasses.png",
     "items": goggles_items,
 })

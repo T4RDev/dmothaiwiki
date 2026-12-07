@@ -4,8 +4,8 @@
   "server": "Thai Official Server",
   "summary": {
     "categories": 18,
-    "main_series": 108,
-    "total_pieces_and_levels": 2817,
+    "main_series": 113,
+    "total_pieces_and_levels": 3117,
     "total_upgrade_rows": 335
   },
   "categories": [
@@ -12957,22 +12957,23 @@
     {
       "id": "goggles",
       "name": "แว่นตา (Goggles & Eyewear)",
-      "desc": "แว่นตาเทมเมอร์ Lv.1-สมบูรณ์, แว่นไกเซอร์ 5 สาย Lv.1-10 (50 ชิ้น), แว่นนิรภัยแอดเวนเจอร์สายคู่, แว่นตานิรภัย/ดิจิตอลฮาซาร์ด +0~+4 และแว่นแฟชั่น",
+      "desc": "แยกซีรีส์ครบทุกเลเวล: แว่นตาเทมเมอร์ (Shinjuku/DATS), แว่นไกเซอร์ 5 สาย (Kaiser's Lab), แว่นนิรภัยแอดเวนเจอร์รุ่นปกติ (16 เลเวล), แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส 5 สายหลักจาก Royal Base Hard (425 ชิ้นครบทุกเลเวล), แว่นตานิรภัย +0~+4 และแว่นแฟชั่น",
       "icon": "/images/ui/slots/slot_glasses.png",
       "items": [
         {
           "id": "goggles_tamer_all_levels",
-          "name": "แว่นตาของเทมเมอร์ (Tamer's Goggles - ครบทุกเลเวล Lv.1 ~ 15 & ที่สมบูรณ์)",
+          "name": "แว่นตาของเทมเมอร์ (Tamer's Goggles - Lv.1 ~ 15 & ที่สมบูรณ์)",
           "type": "แว่นตาอัปเกรด (Lv.1 - Complete)",
+          "dungeon": "Shinjuku / Digital Area (เควสประจำวัน)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/76664.png",
-          "desc": "แว่นตาหลักของเทมเมอร์ในเซิร์ฟไทย แสดงครบทั้ง 16 เลเวล (Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์ [76664]) พร้อมสเตตัสจริงทุกขั้นจากไฟล์ไคลเอนต์",
-          "source": "เควสหลัก & อัปเกรดด้วย Data of Goggle ที่ NPC ดิจิทามะมอน/นากาจิมะ",
+          "desc": "แว่นตาหลักของเทมเมอร์ในเซิร์ฟไทย แสดงครบทั้ง 16 เลเวล (Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์ [76664]) สเตตัส: Tamer AT +100~500, EXP +20%~100%, Tamer HP +200~1,000",
+          "source": "NPC พาวน์เชสมอน B (DATS Center) / วัตถุดิบจากเควสประจำวัน Shinjuku & Digital Area",
           "pieces": [
             {
               "name": "แว่นตาของเทมเมอร์ Lv 1",
               "iid": 76649,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76649.png",
               "grade": "Lv.1",
               "stats": "แว่นตาเริ่มต้น Lv.1 (อัปเกรดขึ้นไปถึงขั้นสมบูรณ์)"
@@ -12980,7 +12981,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 2",
               "iid": 76650,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76650.png",
               "grade": "Lv.2",
               "stats": "AT +50, EXP +5%"
@@ -12988,7 +12989,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 3",
               "iid": 76651,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76651.png",
               "grade": "Lv.3",
               "stats": "AT +100, EXP +10%"
@@ -12996,7 +12997,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 4",
               "iid": 76652,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76652.png",
               "grade": "Lv.4",
               "stats": "AT +125, EXP +15%"
@@ -13004,7 +13005,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 5",
               "iid": 76653,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76653.png",
               "grade": "Lv.5",
               "stats": "AT +150, EXP +20%"
@@ -13012,7 +13013,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 6",
               "iid": 76654,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76654.png",
               "grade": "Lv.6",
               "stats": "AT +175, EXP +25%"
@@ -13020,7 +13021,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 7",
               "iid": 76655,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76655.png",
               "grade": "Lv.7",
               "stats": "AT +200, EXP +30%"
@@ -13028,7 +13029,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 8",
               "iid": 76656,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76656.png",
               "grade": "Lv.8",
               "stats": "AT +225, EXP +35%"
@@ -13036,7 +13037,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 9",
               "iid": 76657,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76657.png",
               "grade": "Lv.9",
               "stats": "AT +250, EXP +40%"
@@ -13044,7 +13045,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 10",
               "iid": 76658,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76658.png",
               "grade": "Lv.10",
               "stats": "AT +275, EXP +50%"
@@ -13052,7 +13053,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 11",
               "iid": 76659,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76659.png",
               "grade": "Lv.11",
               "stats": "AT +300, EXP +70%, HP +100"
@@ -13060,7 +13061,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 12",
               "iid": 76660,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76660.png",
               "grade": "Lv.12",
               "stats": "AT +340, EXP +74%, HP +180"
@@ -13068,7 +13069,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 13",
               "iid": 76661,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76661.png",
               "grade": "Lv.13",
               "stats": "AT +360, EXP +76%, HP +250"
@@ -13076,7 +13077,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 14",
               "iid": 76662,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76662.png",
               "grade": "Lv.14",
               "stats": "AT +380, EXP +78%, HP +450"
@@ -13084,7 +13085,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ Lv 15",
               "iid": 76663,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76663.png",
               "grade": "Lv.15",
               "stats": "AT +400, EXP +80%, HP +700"
@@ -13092,7 +13093,7 @@
             {
               "name": "แว่นตาของเทมเมอร์ที่สมบูรณ์",
               "iid": 76664,
-              "slot": "แว่นตา",
+              "slot": "แว่นตาเทมเมอร์",
               "icon": "/images/client_items/76664.png",
               "grade": "ขั้นสมบูรณ์",
               "stats": "AT +500, EXP +100%, HP +1,000"
@@ -13101,13 +13102,13 @@
         },
         {
           "id": "goggles_kaiser_all_levels",
-          "name": "แว่นตาของดิจิมอนไกเซอร์ (Kaiser's Goggles - ครบ 5 สาย x 10 เลเวล = 50 ชิ้น)",
+          "name": "แว่นตาของดิจิมอนไกเซอร์ (Kaiser's Goggles - 5 สาย x 10 เลเวล = 50 ชิ้น)",
           "type": "แว่นตาเอนด์เกม (HT / EV / CT / HP / AT)",
           "dungeon": "ห้องแล็บดิจิมอนไกเซอร์ (Kaiser's Lab)",
           "duration": "ถาวร (Permanent)",
           "icon": "/images/client_items/47550.png",
           "desc": "แว่นตาของดิจิมอนไกเซอร์ครบทั้ง 5 สายสเตตัส (HT, EV, CT, HP, AT) แต่ละสายแสดงครบ Lv.1 ถึง Lv.10 รวมทั้งหมด 50 ชิ้น บวกทั้ง Skill Damage % และสเตตัสเฉพาะสาย!",
-          "source": "ดรอปวัตถุดิบและอัปเกรดจากดันเจี้ยนห้องแล็บดิจิมอนไกเซอร์",
+          "source": "ดรอปวัตถุดิบจากดันเจี้ยนห้องแล็บดิจิมอนไกเซอร์ + คราฟต์ที่ NPC พาตามอน (Item Craft)",
           "bis_options": "สาย [HT] Lv.10 (Skill DMG +20%, HT +3,000) และ สาย [AT] Lv.10 (Skill DMG +20%, AT +4,000)",
           "pieces": [
             {
@@ -13513,15 +13514,13 @@
           ]
         },
         {
-          "id": "goggles_adventure_std_dual",
-          "name": "แว่นนิรภัยแอดเวนเจอร์ (Adventure Goggles รุ่นปกติ & รุ่น 2 สเตตัสคู่ [HT/AT, CT/HP ฯลฯ])",
-          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Complete)",
-          "dungeon": "ดันเจี้ยน 4 สัตว์เทพ / ฟานลอนมอน / Adventure",
+          "id": "goggles_adventure_std",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ รุ่นปกติ (Adventure Goggles - Lv.1 ~ 15 & ที่สมบูรณ์)",
+          "type": "แว่นตาอัปเกรดรุ่นปกติ (16 เลเวล)",
           "duration": "ถาวร (Permanent)",
-          "icon": "/images/client_items/15117.png",
-          "desc": "ครบทั้งรุ่นปกติ 16 ขั้น (10539-10554) และรุ่นสเตตัสคู่ที่ถอดจากไฟล์เกมเซิร์ฟไทยทั้งหมด 425 รายการ (รวมสาย [HT/AT], [HT/CT], [HT/HP], [CT/AT], [HP/AT], [AT/AT] ตั้งแต่ Lv.1 ถึง ขั้นสมบูรณ์!)",
-          "source": "ระบบคราฟต์และอัปเกรด Adventure Goggles (แสดงตัวอย่างรุ่น Lv.1 / Lv.10 / ขั้นสมบูรณ์ ของทุกสายหลัก)",
-          "bis_options": "ขั้นสมบูรณ์ [HT/AT]: Skill DMG +10%, HT +750, AT +1,000 | [AT/AT] หรือ [CT/AT] สำหรับสายทำดาเมจสูงสุด",
+          "icon": "/images/client_items/10554.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่นดั้งเดิมแบบเดี่ยว (10539-10554) แยกคนละซีรีส์กับรุ่น 2 สเตตัสคู่ แสดงครบทุกขั้น Lv.1 ถึง Lv.15 และ ขั้นสมบูรณ์",
+          "source": "ระบบอัปเกรดแว่นตาแอดเวนเจอร์รุ่นคลาสสิก / กิจกรรม",
           "pieces": [
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1",
@@ -13650,1006 +13649,3471 @@
               "icon": "/images/client_items/10554.png",
               "grade": "สมบูรณ์",
               "stats": "SkillDMG +7%, HT +650, AT +800"
+            }
+          ]
+        },
+        {
+          "id": "goggles_adv_dual_ht",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [HT/*] (HT/AT, HT/HT, HT/CT, HT/HP, HT/EV) (85 ชิ้น)",
+          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+          "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/15117.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [HT/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม 85 ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+          "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+          "bis_options": "ขั้นสมบูรณ์ [HT/AT]: Skill DMG +10%, HT +750, AT +1,000 | ขั้นสมบูรณ์ [HT/HT]: Skill DMG +10%, HT +1,000 + HT +500",
+          "pieces": [
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HT/AT]",
+              "iid": 15101,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15101.png",
+              "grade": "[HT/AT] Lv.0",
+              "stats": "HT +25, AT +275"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HT/AT]",
               "iid": 15102,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15102.png",
-              "grade": "สายคู่",
+              "grade": "[HT/AT] Lv.1",
               "stats": "SkillDMG +1%, HT +50, AT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HT/AT]",
+              "iid": 15103,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15103.png",
+              "grade": "[HT/AT] Lv.2",
+              "stats": "SkillDMG +2%, HT +75, AT +325"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HT/AT]",
+              "iid": 15104,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15104.png",
+              "grade": "[HT/AT] Lv.3",
+              "stats": "SkillDMG +3%, HT +100, AT +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HT/AT]",
+              "iid": 15105,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15105.png",
+              "grade": "[HT/AT] Lv.4",
+              "stats": "SkillDMG +3%, HT +125, AT +375"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HT/AT]",
               "iid": 15106,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15106.png",
-              "grade": "สายคู่",
+              "grade": "[HT/AT] Lv.5",
               "stats": "SkillDMG +3%, HT +150, AT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HT/AT]",
+              "iid": 15107,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15107.png",
+              "grade": "[HT/AT] Lv.6",
+              "stats": "SkillDMG +4%, HT +200, AT +425"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HT/AT]",
+              "iid": 15108,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15108.png",
+              "grade": "[HT/AT] Lv.7",
+              "stats": "SkillDMG +4%, HT +250, AT +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HT/AT]",
+              "iid": 15109,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15109.png",
+              "grade": "[HT/AT] Lv.8",
+              "stats": "SkillDMG +4%, HT +300, AT +475"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HT/AT]",
+              "iid": 15110,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15110.png",
+              "grade": "[HT/AT] Lv.9",
+              "stats": "SkillDMG +5%, HT +350, AT +500"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HT/AT]",
               "iid": 15111,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15111.png",
-              "grade": "สายคู่",
+              "grade": "[HT/AT] Lv.10",
               "stats": "SkillDMG +5%, HT +350, HT +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HT/AT]",
+              "iid": 15112,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15112.png",
+              "grade": "[HT/AT] Lv.11",
+              "stats": "SkillDMG +5%, HT +450, AT +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HT/AT]",
+              "iid": 15113,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15113.png",
+              "grade": "[HT/AT] Lv.12",
+              "stats": "SkillDMG +6%, HT +500, AT +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HT/AT]",
+              "iid": 15114,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15114.png",
+              "grade": "[HT/AT] Lv.13",
+              "stats": "SkillDMG +6%, HT +550, AT +650"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HT/AT]",
+              "iid": 15115,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15115.png",
+              "grade": "[HT/AT] Lv.14",
+              "stats": "SkillDMG +6%, HT +600, AT +725"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HT/AT]",
               "iid": 15116,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15116.png",
-              "grade": "สายคู่",
+              "grade": "[HT/AT] Lv.15",
               "stats": "SkillDMG +7%, HT +650, AT +800"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HT/AT]",
               "iid": 15117,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15117.png",
-              "grade": "สายคู่",
+              "grade": "[HT/AT] สมบูรณ์",
               "stats": "SkillDMG +10%, HT +750, AT +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HT/HT]",
+              "iid": 15118,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15118.png",
+              "grade": "[HT/HT] Lv.0",
+              "stats": "HT +25, HT +10"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HT/HT]",
               "iid": 15119,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15119.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HT] Lv.1",
               "stats": "SkillDMG +1%, HT +50, HT +25"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HT/HT]",
+              "iid": 15120,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15120.png",
+              "grade": "[HT/HT] Lv.2",
+              "stats": "SkillDMG +2%, HT +75, HT +50"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HT/HT]",
+              "iid": 15121,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15121.png",
+              "grade": "[HT/HT] Lv.3",
+              "stats": "SkillDMG +3%, HT +100, HT +100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HT/HT]",
+              "iid": 15122,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15122.png",
+              "grade": "[HT/HT] Lv.4",
+              "stats": "SkillDMG +3%, HT +125, HT +125"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HT/HT]",
               "iid": 15123,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15123.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HT] Lv.5",
               "stats": "SkillDMG +3%, HT +150, HT +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HT/HT]",
+              "iid": 15124,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15124.png",
+              "grade": "[HT/HT] Lv.6",
+              "stats": "SkillDMG +4%, HT +200, HT +175"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HT/HT]",
+              "iid": 15125,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15125.png",
+              "grade": "[HT/HT] Lv.7",
+              "stats": "SkillDMG +4%, HT +250, HT +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HT/HT]",
+              "iid": 15126,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15126.png",
+              "grade": "[HT/HT] Lv.8",
+              "stats": "SkillDMG +4%, HT +300, HT +225"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HT/HT]",
+              "iid": 15127,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15127.png",
+              "grade": "[HT/HT] Lv.9",
+              "stats": "SkillDMG +5%, HT +350, HT +250"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HT/HT]",
               "iid": 15128,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15128.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HT] Lv.10",
               "stats": "SkillDMG +5%, HT +400, HT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HT/HT]",
+              "iid": 15129,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15129.png",
+              "grade": "[HT/HT] Lv.11",
+              "stats": "SkillDMG +5%, HT +450, HT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HT/HT]",
+              "iid": 15130,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15130.png",
+              "grade": "[HT/HT] Lv.12",
+              "stats": "SkillDMG +6%, HT +500, HT +340"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HT/HT]",
+              "iid": 15131,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15131.png",
+              "grade": "[HT/HT] Lv.13",
+              "stats": "SkillDMG +6%, HT +550, HT +360"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HT/HT]",
+              "iid": 15132,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15132.png",
+              "grade": "[HT/HT] Lv.14",
+              "stats": "SkillDMG +6%, HT +600, HT +380"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HT/HT]",
               "iid": 15133,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15133.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HT] Lv.15",
               "stats": "SkillDMG +7%, HT +650, HT +400"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HT/HT]",
               "iid": 15134,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15134.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HT] สมบูรณ์",
               "stats": "SkillDMG +10%, HT +750, HT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HT/EV]",
+              "iid": 15135,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15135.png",
+              "grade": "[HT/EV] Lv.0",
+              "stats": "HT +25, EV +25%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HT/EV]",
               "iid": 15136,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15136.png",
-              "grade": "สายคู่",
+              "grade": "[HT/EV] Lv.1",
               "stats": "SkillDMG +1%, HT +50, EV +50%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HT/EV]",
+              "iid": 15137,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15137.png",
+              "grade": "[HT/EV] Lv.2",
+              "stats": "SkillDMG +2%, HT +75, EV +75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HT/EV]",
+              "iid": 15138,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15138.png",
+              "grade": "[HT/EV] Lv.3",
+              "stats": "SkillDMG +3%, HT +100, EV +1%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HT/EV]",
+              "iid": 15139,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15139.png",
+              "grade": "[HT/EV] Lv.4",
+              "stats": "SkillDMG +3%, HT +125, EV +1.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HT/EV]",
               "iid": 15140,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15140.png",
-              "grade": "สายคู่",
+              "grade": "[HT/EV] Lv.5",
               "stats": "SkillDMG +3%, HT +150, EV +2%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HT/EV]",
+              "iid": 15141,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15141.png",
+              "grade": "[HT/EV] Lv.6",
+              "stats": "SkillDMG +4%, HT +200, EV +2.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HT/EV]",
+              "iid": 15142,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15142.png",
+              "grade": "[HT/EV] Lv.7",
+              "stats": "SkillDMG +4%, HT +250, EV +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HT/EV]",
+              "iid": 15143,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15143.png",
+              "grade": "[HT/EV] Lv.8",
+              "stats": "SkillDMG +4%, HT +300, EV +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HT/EV]",
+              "iid": 15144,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15144.png",
+              "grade": "[HT/EV] Lv.9",
+              "stats": "SkillDMG +5%, HT +350, EV +4%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HT/EV]",
               "iid": 15145,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15145.png",
-              "grade": "สายคู่",
+              "grade": "[HT/EV] Lv.10",
               "stats": "SkillDMG +5%, HT +400, EV +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HT/EV]",
+              "iid": 15146,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15146.png",
+              "grade": "[HT/EV] Lv.11",
+              "stats": "SkillDMG +5%, HT +450, EV +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HT/EV]",
+              "iid": 15147,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15147.png",
+              "grade": "[HT/EV] Lv.12",
+              "stats": "SkillDMG +6%, HT +500, EV +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HT/EV]",
+              "iid": 15148,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15148.png",
+              "grade": "[HT/EV] Lv.13",
+              "stats": "SkillDMG +6%, HT +550, EV +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HT/EV]",
+              "iid": 15149,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15149.png",
+              "grade": "[HT/EV] Lv.14",
+              "stats": "SkillDMG +6%, HT +600, EV +6.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HT/EV]",
               "iid": 15150,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15150.png",
-              "grade": "สายคู่",
+              "grade": "[HT/EV] Lv.15",
               "stats": "SkillDMG +7%, HT +650, EV +7%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HT/EV]",
               "iid": 15151,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15151.png",
-              "grade": "สายคู่",
+              "grade": "[HT/EV] สมบูรณ์",
               "stats": "SkillDMG +10%, HT +750, EV +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HT/CT]",
+              "iid": 15152,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15152.png",
+              "grade": "[HT/CT] Lv.0",
+              "stats": "HT +25, CT +2.75%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HT/CT]",
               "iid": 15153,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15153.png",
-              "grade": "สายคู่",
+              "grade": "[HT/CT] Lv.1",
               "stats": "SkillDMG +1%, HT +50, CT +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HT/CT]",
+              "iid": 15154,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15154.png",
+              "grade": "[HT/CT] Lv.2",
+              "stats": "SkillDMG +2%, HT +75, CT +3.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HT/CT]",
+              "iid": 15155,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15155.png",
+              "grade": "[HT/CT] Lv.3",
+              "stats": "SkillDMG +3%, HT +100, CT +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HT/CT]",
+              "iid": 15156,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15156.png",
+              "grade": "[HT/CT] Lv.4",
+              "stats": "SkillDMG +3%, HT +125, CT +3.75%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HT/CT]",
               "iid": 15157,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15157.png",
-              "grade": "สายคู่",
+              "grade": "[HT/CT] Lv.5",
               "stats": "SkillDMG +3%, HT +150, CT +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HT/CT]",
+              "iid": 15158,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15158.png",
+              "grade": "[HT/CT] Lv.6",
+              "stats": "SkillDMG +4%, HT +200, CT +4.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HT/CT]",
+              "iid": 15159,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15159.png",
+              "grade": "[HT/CT] Lv.7",
+              "stats": "SkillDMG +4%, HT +250, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HT/CT]",
+              "iid": 15160,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15160.png",
+              "grade": "[HT/CT] Lv.8",
+              "stats": "SkillDMG +4%, HT +300, CT +4.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HT/CT]",
+              "iid": 15161,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15161.png",
+              "grade": "[HT/CT] Lv.9",
+              "stats": "SkillDMG +5%, HT +350, CT +5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HT/CT]",
               "iid": 15162,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15162.png",
-              "grade": "สายคู่",
+              "grade": "[HT/CT] Lv.10",
               "stats": "SkillDMG +5%, HT +400, CT +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HT/CT]",
+              "iid": 15163,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15163.png",
+              "grade": "[HT/CT] Lv.11",
+              "stats": "SkillDMG +5%, HT +450, CT +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HT/CT]",
+              "iid": 15164,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15164.png",
+              "grade": "[HT/CT] Lv.12",
+              "stats": "SkillDMG +6%, HT +500, CT +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HT/CT]",
+              "iid": 15165,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15165.png",
+              "grade": "[HT/CT] Lv.13",
+              "stats": "SkillDMG +6%, HT +550, CT +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HT/CT]",
+              "iid": 15166,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15166.png",
+              "grade": "[HT/CT] Lv.14",
+              "stats": "SkillDMG +6%, HT +600, CT +7.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HT/CT]",
               "iid": 15167,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15167.png",
-              "grade": "สายคู่",
+              "grade": "[HT/CT] Lv.15",
               "stats": "SkillDMG +7%, HT +650, CT +8%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HT/CT]",
               "iid": 15168,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15168.png",
-              "grade": "สายคู่",
+              "grade": "[HT/CT] สมบูรณ์",
               "stats": "SkillDMG +10%, HT +750, CT +10%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HT/HP]",
+              "iid": 15169,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15169.png",
+              "grade": "[HT/HP] Lv.0",
+              "stats": "HT +25, HP +150"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HT/HP]",
               "iid": 15170,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15170.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HP] Lv.1",
               "stats": "SkillDMG +1%, HT +50, HP +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HT/HP]",
+              "iid": 15171,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15171.png",
+              "grade": "[HT/HP] Lv.2",
+              "stats": "SkillDMG +2%, HT +75, HP +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HT/HP]",
+              "iid": 15172,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15172.png",
+              "grade": "[HT/HP] Lv.3",
+              "stats": "SkillDMG +3%, HT +100, HP +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HT/HP]",
+              "iid": 15173,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15173.png",
+              "grade": "[HT/HP] Lv.4",
+              "stats": "SkillDMG +3%, HT +125, HP +350"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HT/HP]",
               "iid": 15174,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15174.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HP] Lv.5",
               "stats": "SkillDMG +3%, HT +150, HP +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HT/HP]",
+              "iid": 15175,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15175.png",
+              "grade": "[HT/HP] Lv.6",
+              "stats": "SkillDMG +4%, HT +200, HP +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HT/HP]",
+              "iid": 15176,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15176.png",
+              "grade": "[HT/HP] Lv.7",
+              "stats": "SkillDMG +4%, HT +250, HP +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HT/HP]",
+              "iid": 15177,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15177.png",
+              "grade": "[HT/HP] Lv.8",
+              "stats": "SkillDMG +4%, HT +300, HP +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HT/HP]",
+              "iid": 15178,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15178.png",
+              "grade": "[HT/HP] Lv.9",
+              "stats": "SkillDMG +5%, HT +350, HP +700"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HT/HP]",
               "iid": 15179,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15179.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HP] Lv.10",
               "stats": "SkillDMG +5%, HT +400, HP +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HT/HP]",
+              "iid": 15180,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15180.png",
+              "grade": "[HT/HP] Lv.11",
+              "stats": "SkillDMG +5%, HT +450, HP +900"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HT/HP]",
+              "iid": 15181,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15181.png",
+              "grade": "[HT/HP] Lv.12",
+              "stats": "SkillDMG +6%, HT +500, HP +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HT/HP]",
+              "iid": 15182,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15182.png",
+              "grade": "[HT/HP] Lv.13",
+              "stats": "SkillDMG +6%, HT +550, HP +1,100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HT/HP]",
+              "iid": 15183,
+              "slot": "แอดเวนเจอร์ [HT]",
+              "icon": "/images/client_items/15183.png",
+              "grade": "[HT/HP] Lv.14",
+              "stats": "SkillDMG +6%, HT +600, HP +1,200"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HT/HP]",
               "iid": 15184,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15184.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HP] Lv.15",
               "stats": "SkillDMG +7%, HT +650, HP +1,300"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HT/HP]",
               "iid": 15185,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [HT]",
               "icon": "/images/client_items/15185.png",
-              "grade": "สายคู่",
+              "grade": "[HT/HP] สมบูรณ์",
               "stats": "SkillDMG +10%, HT +750, HP +1,500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/HT]",
-              "iid": 15187,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15187.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, EV +1%, HT +25"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/HT]",
-              "iid": 15191,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15191.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, EV +3%, HT +150"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/HT]",
-              "iid": 15196,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15196.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, EV +5.5%, HT +275"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/HT]",
-              "iid": 15201,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15201.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, EV +8.5%, HT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/HT]",
-              "iid": 15202,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15202.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, EV +10%, HT +500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/EV]",
-              "iid": 15204,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15204.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, EV +1%, EV +50%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/EV]",
-              "iid": 15208,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15208.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, EV +3%, EV +2%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/EV]",
-              "iid": 15213,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15213.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, EV +5.5%, EV +4.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/EV]",
-              "iid": 15218,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15218.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, EV +8.5%, EV +7%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/EV]",
-              "iid": 15219,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15219.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, EV +10%, EV +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/CT]",
-              "iid": 15221,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15221.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, EV +1%, CT +3%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/CT]",
-              "iid": 15225,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15225.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, EV +3%, CT +4%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/CT]",
-              "iid": 15230,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15230.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, EV +5.5%, CT +5.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/CT]",
-              "iid": 15235,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15235.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, EV +8.5%, CT +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/CT]",
-              "iid": 15236,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15236.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, EV +10%, CT +10%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/HP]",
-              "iid": 15238,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15238.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, EV +1%, HP +200"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/HP]",
-              "iid": 15242,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15242.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, EV +3%, HP +450"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/HP]",
-              "iid": 15247,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15247.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, EV +5.5%, HP +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/HP]",
-              "iid": 15252,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15252.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, EV +8.5%, HP +1,300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/HP]",
-              "iid": 15253,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15253.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, EV +10%, HP +1,500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/AT]",
-              "iid": 15255,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15255.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, EV +1%, AT +300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/AT]",
-              "iid": 15259,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15259.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, EV +3%, AT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/AT]",
-              "iid": 15264,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15264.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, EV +5.5%, AT +525"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/AT]",
-              "iid": 15269,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15269.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, EV +8.5%, AT +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/AT]",
-              "iid": 15270,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15270.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, EV +10%, AT +1,000"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/HT]",
-              "iid": 15272,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15272.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, CT +5%, HT +25"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/HT]",
-              "iid": 15276,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15276.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, CT +7%, HT +150"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/HT]",
-              "iid": 15281,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15281.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, CT +9.5%, HT +275"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/HT]",
-              "iid": 15286,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15286.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, CT +12%, HT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/HT]",
-              "iid": 15287,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15287.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, CT +15%, HT +500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/EV]",
-              "iid": 15289,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15289.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, CT +5%, EV +50%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/EV]",
-              "iid": 15293,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15293.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, CT +7%, EV +2%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/EV]",
-              "iid": 15298,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15298.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, CT +9.5%, EV +4.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/EV]",
-              "iid": 15303,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15303.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, CT +12%, EV +7%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/EV]",
-              "iid": 15304,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15304.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, CT +15%, EV +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/CT]",
-              "iid": 15306,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15306.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, CT +5%, CT +3%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/CT]",
-              "iid": 15310,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15310.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, CT +7%, CT +4%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/CT]",
-              "iid": 15315,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15315.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, CT +9.5%, CT +5.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/CT]",
-              "iid": 15320,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15320.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, CT +12%, CT +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/CT]",
-              "iid": 15321,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15321.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, CT +15%, CT +10%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/HP]",
-              "iid": 15323,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15323.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, CT +5%, HP +200"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/HP]",
-              "iid": 15327,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15327.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, CT +7%, HP +450"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/HP]",
-              "iid": 15332,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15332.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, CT +9.5%, HP +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/HP]",
-              "iid": 15337,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15337.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, CT +12%, HP +1,300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/HP]",
-              "iid": 15338,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15338.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, CT +15%, HP +1,500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/AT]",
-              "iid": 15340,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15340.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, CT +5%, AT +300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/AT]",
-              "iid": 15344,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15344.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, CT +7%, AT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/AT]",
-              "iid": 15349,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15349.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, CT +9.5%, AT +525"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/AT]",
-              "iid": 15354,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15354.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, CT +12%, AT +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/AT]",
-              "iid": 15355,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15355.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, CT +15%, AT +1,000"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/HT]",
-              "iid": 15357,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15357.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, HP +300, HT +25"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/HT]",
-              "iid": 15361,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15361.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, HP +700, HT +150"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/HT]",
-              "iid": 15366,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15366.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, HP +1,200, HT +275"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/HT]",
-              "iid": 15371,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15371.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, HP +1,700, HT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/HT]",
-              "iid": 15372,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15372.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, HP +2,000, HT +500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/EV]",
-              "iid": 15374,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15374.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, HP +300, EV +50%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/EV]",
-              "iid": 15378,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15378.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, HP +700, EV +2%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/EV]",
-              "iid": 15383,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15383.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, HP +1,200, EV +4.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/EV]",
-              "iid": 15388,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15388.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, HP +1,700, EV +7%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/EV]",
-              "iid": 15389,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15389.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, HP +2,000, EV +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/CT]",
-              "iid": 15391,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15391.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, HP +300, CT +3%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/CT]",
-              "iid": 15395,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15395.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, HP +700, CT +4%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/CT]",
-              "iid": 15400,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15400.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, HP +1,200, CT +5.5%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/CT]",
-              "iid": 15405,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15405.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, HP +1,700, CT +8%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/CT]",
-              "iid": 15406,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15406.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, HP +2,000, CT +10%"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/HP]",
-              "iid": 15408,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15408.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, HP +300, HP +200"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/HP]",
-              "iid": 15412,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15412.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, HP +700, HP +450"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/HP]",
-              "iid": 15417,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15417.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, HP +1,200, HP +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/HP]",
-              "iid": 15422,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15422.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, HP +1,700, HP +1,300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/HP]",
-              "iid": 15423,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15423.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, HP +2,000, HP +1,500"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/AT]",
-              "iid": 15425,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15425.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +1%, HP +300, AT +300"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/AT]",
-              "iid": 15429,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15429.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +3%, HP +700, AT +400"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/AT]",
-              "iid": 15434,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15434.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +5%, HP +1,200, AT +525"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/AT]",
-              "iid": 15439,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15439.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +7%, HP +1,700, AT +800"
-            },
-            {
-              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/AT]",
-              "iid": 15440,
-              "slot": "แอดเวนเจอร์ 2 สาย",
-              "icon": "/images/client_items/15440.png",
-              "grade": "สายคู่",
-              "stats": "SkillDMG +10%, HP +2,000, AT +1,000"
+            }
+          ]
+        },
+        {
+          "id": "goggles_adv_dual_at",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [AT/*] (AT/AT, AT/HT, AT/CT, AT/HP, AT/EV) (85 ชิ้น)",
+          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+          "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/15457.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [AT/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม 85 ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+          "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+          "bis_options": "ขั้นสมบูรณ์ [AT/AT]: Skill DMG +10%, AT +1,500 + AT +1,000 | [AT/HT] หรือ [AT/CT] สำหรับสายดาเมจเอนด์เกม",
+          "pieces": [
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [AT/HT]",
+              "iid": 15441,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15441.png",
+              "grade": "[AT/HT] Lv.0",
+              "stats": "AT +300, HT +10"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [AT/HT]",
               "iid": 15442,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15442.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HT] Lv.1",
               "stats": "SkillDMG +1%, AT +360, HT +25"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [AT/HT]",
+              "iid": 15443,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15443.png",
+              "grade": "[AT/HT] Lv.2",
+              "stats": "SkillDMG +2%, AT +390, HT +50"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [AT/HT]",
+              "iid": 15444,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15444.png",
+              "grade": "[AT/HT] Lv.3",
+              "stats": "SkillDMG +3%, AT +420, HT +100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [AT/HT]",
+              "iid": 15445,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15445.png",
+              "grade": "[AT/HT] Lv.4",
+              "stats": "SkillDMG +3%, AT +450, HT +125"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [AT/HT]",
               "iid": 15446,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15446.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HT] Lv.5",
               "stats": "SkillDMG +3%, AT +480, HT +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [AT/HT]",
+              "iid": 15447,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15447.png",
+              "grade": "[AT/HT] Lv.6",
+              "stats": "SkillDMG +4%, AT +510, HT +175"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [AT/HT]",
+              "iid": 15448,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15448.png",
+              "grade": "[AT/HT] Lv.7",
+              "stats": "SkillDMG +4%, AT +540, HT +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [AT/HT]",
+              "iid": 15449,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15449.png",
+              "grade": "[AT/HT] Lv.8",
+              "stats": "SkillDMG +4%, AT +570, HT +225"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [AT/HT]",
+              "iid": 15450,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15450.png",
+              "grade": "[AT/HT] Lv.9",
+              "stats": "SkillDMG +5%, AT +600, HT +250"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [AT/HT]",
               "iid": 15451,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15451.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HT] Lv.10",
               "stats": "SkillDMG +5%, AT +630, HT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [AT/HT]",
+              "iid": 15452,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15452.png",
+              "grade": "[AT/HT] Lv.11",
+              "stats": "SkillDMG +5%, AT +660, HT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [AT/HT]",
+              "iid": 15453,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15453.png",
+              "grade": "[AT/HT] Lv.12",
+              "stats": "SkillDMG +6%, AT +720, HT +340"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [AT/HT]",
+              "iid": 15454,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15454.png",
+              "grade": "[AT/HT] Lv.13",
+              "stats": "SkillDMG +6%, AT +780, HT +360"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [AT/HT]",
+              "iid": 15455,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15455.png",
+              "grade": "[AT/HT] Lv.14",
+              "stats": "SkillDMG +6%, AT +870, HT +380"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [AT/HT]",
               "iid": 15456,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15456.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HT] Lv.15",
               "stats": "SkillDMG +7%, AT +960, HT +400"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [AT/HT]",
               "iid": 15457,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15457.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HT] สมบูรณ์",
               "stats": "SkillDMG +10%, AT +1,200, HT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [AT/EV]",
+              "iid": 15458,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15458.png",
+              "grade": "[AT/EV] Lv.0",
+              "stats": "AT +300, EV +25%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [AT/EV]",
               "iid": 15459,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15459.png",
-              "grade": "สายคู่",
+              "grade": "[AT/EV] Lv.1",
               "stats": "SkillDMG +1%, AT +360, EV +50%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [AT/EV]",
+              "iid": 15460,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15460.png",
+              "grade": "[AT/EV] Lv.2",
+              "stats": "SkillDMG +2%, AT +390, EV +75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [AT/EV]",
+              "iid": 15461,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15461.png",
+              "grade": "[AT/EV] Lv.3",
+              "stats": "SkillDMG +3%, AT +420, EV +1%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [AT/EV]",
+              "iid": 15462,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15462.png",
+              "grade": "[AT/EV] Lv.4",
+              "stats": "SkillDMG +3%, AT +450, EV +1.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [AT/EV]",
               "iid": 15463,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15463.png",
-              "grade": "สายคู่",
+              "grade": "[AT/EV] Lv.5",
               "stats": "SkillDMG +3%, AT +480, EV +2%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [AT/EV]",
+              "iid": 15464,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15464.png",
+              "grade": "[AT/EV] Lv.6",
+              "stats": "SkillDMG +4%, AT +510, EV +2.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [AT/EV]",
+              "iid": 15465,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15465.png",
+              "grade": "[AT/EV] Lv.7",
+              "stats": "SkillDMG +4%, AT +540, EV +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [AT/EV]",
+              "iid": 15466,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15466.png",
+              "grade": "[AT/EV] Lv.8",
+              "stats": "SkillDMG +4%, AT +570, EV +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [AT/EV]",
+              "iid": 15467,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15467.png",
+              "grade": "[AT/EV] Lv.9",
+              "stats": "SkillDMG +5%, AT +600, EV +4%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [AT/EV]",
               "iid": 15468,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15468.png",
-              "grade": "สายคู่",
+              "grade": "[AT/EV] Lv.10",
               "stats": "SkillDMG +5%, AT +630, EV +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [AT/EV]",
+              "iid": 15469,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15469.png",
+              "grade": "[AT/EV] Lv.11",
+              "stats": "SkillDMG +5%, AT +660, EV +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [AT/EV]",
+              "iid": 15470,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15470.png",
+              "grade": "[AT/EV] Lv.12",
+              "stats": "SkillDMG +6%, AT +720, EV +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [AT/EV]",
+              "iid": 15471,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15471.png",
+              "grade": "[AT/EV] Lv.13",
+              "stats": "SkillDMG +6%, AT +780, EV +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [AT/EV]",
+              "iid": 15472,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15472.png",
+              "grade": "[AT/EV] Lv.14",
+              "stats": "SkillDMG +6%, AT +870, EV +6.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [AT/EV]",
               "iid": 15473,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15473.png",
-              "grade": "สายคู่",
+              "grade": "[AT/EV] Lv.15",
               "stats": "SkillDMG +7%, AT +960, EV +7%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [AT/EV]",
               "iid": 15474,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15474.png",
-              "grade": "สายคู่",
+              "grade": "[AT/EV] สมบูรณ์",
               "stats": "SkillDMG +10%, AT +1,200, EV +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [AT/CT]",
+              "iid": 15475,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15475.png",
+              "grade": "[AT/CT] Lv.0",
+              "stats": "AT +300, CT +2.75%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [AT/CT]",
               "iid": 15476,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15476.png",
-              "grade": "สายคู่",
+              "grade": "[AT/CT] Lv.1",
               "stats": "SkillDMG +1%, AT +360, CT +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [AT/CT]",
+              "iid": 15477,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15477.png",
+              "grade": "[AT/CT] Lv.2",
+              "stats": "SkillDMG +2%, AT +390, CT +3.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [AT/CT]",
+              "iid": 15478,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15478.png",
+              "grade": "[AT/CT] Lv.3",
+              "stats": "SkillDMG +3%, AT +420, CT +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [AT/CT]",
+              "iid": 15479,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15479.png",
+              "grade": "[AT/CT] Lv.4",
+              "stats": "SkillDMG +3%, AT +450, CT +3.75%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [AT/CT]",
               "iid": 15480,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15480.png",
-              "grade": "สายคู่",
+              "grade": "[AT/CT] Lv.5",
               "stats": "SkillDMG +3%, AT +480, CT +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [AT/CT]",
+              "iid": 15481,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15481.png",
+              "grade": "[AT/CT] Lv.6",
+              "stats": "SkillDMG +4%, AT +510, CT +4.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [AT/CT]",
+              "iid": 15482,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15482.png",
+              "grade": "[AT/CT] Lv.7",
+              "stats": "SkillDMG +4%, AT +540, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [AT/CT]",
+              "iid": 15483,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15483.png",
+              "grade": "[AT/CT] Lv.8",
+              "stats": "SkillDMG +4%, AT +570, CT +4.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [AT/CT]",
+              "iid": 15484,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15484.png",
+              "grade": "[AT/CT] Lv.9",
+              "stats": "SkillDMG +5%, AT +600, CT +5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [AT/CT]",
               "iid": 15485,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15485.png",
-              "grade": "สายคู่",
+              "grade": "[AT/CT] Lv.10",
               "stats": "SkillDMG +5%, AT +630, CT +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [AT/CT]",
+              "iid": 15486,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15486.png",
+              "grade": "[AT/CT] Lv.11",
+              "stats": "SkillDMG +5%, AT +660, CT +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [AT/CT]",
+              "iid": 15487,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15487.png",
+              "grade": "[AT/CT] Lv.12",
+              "stats": "SkillDMG +6%, AT +720, CT +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [AT/CT]",
+              "iid": 15488,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15488.png",
+              "grade": "[AT/CT] Lv.13",
+              "stats": "SkillDMG +6%, AT +780, CT +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [AT/CT]",
+              "iid": 15489,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15489.png",
+              "grade": "[AT/CT] Lv.14",
+              "stats": "SkillDMG +6%, AT +870, CT +7.5%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [AT/CT]",
               "iid": 15490,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15490.png",
-              "grade": "สายคู่",
+              "grade": "[AT/CT] Lv.15",
               "stats": "SkillDMG +7%, AT +960, CT +8%"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [AT/CT]",
               "iid": 15491,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15491.png",
-              "grade": "สายคู่",
+              "grade": "[AT/CT] สมบูรณ์",
               "stats": "SkillDMG +10%, AT +1,200, CT +10%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [AT/HP]",
+              "iid": 15492,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15492.png",
+              "grade": "[AT/HP] Lv.0",
+              "stats": "AT +300, HP +150"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [AT/HP]",
               "iid": 15493,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15493.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HP] Lv.1",
               "stats": "SkillDMG +1%, AT +360, HP +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [AT/HP]",
+              "iid": 15494,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15494.png",
+              "grade": "[AT/HP] Lv.2",
+              "stats": "SkillDMG +2%, AT +390, HP +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [AT/HP]",
+              "iid": 15495,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15495.png",
+              "grade": "[AT/HP] Lv.3",
+              "stats": "SkillDMG +3%, AT +420, HP +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [AT/HP]",
+              "iid": 15496,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15496.png",
+              "grade": "[AT/HP] Lv.4",
+              "stats": "SkillDMG +3%, AT +450, HP +350"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [AT/HP]",
               "iid": 15497,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15497.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HP] Lv.5",
               "stats": "SkillDMG +3%, AT +480, HP +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [AT/HP]",
+              "iid": 15498,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15498.png",
+              "grade": "[AT/HP] Lv.6",
+              "stats": "SkillDMG +4%, AT +510, HP +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [AT/HP]",
+              "iid": 15499,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15499.png",
+              "grade": "[AT/HP] Lv.7",
+              "stats": "SkillDMG +4%, AT +540, HP +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [AT/HP]",
+              "iid": 15500,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15500.png",
+              "grade": "[AT/HP] Lv.8",
+              "stats": "SkillDMG +4%, AT +570, HP +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [AT/HP]",
+              "iid": 15501,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15501.png",
+              "grade": "[AT/HP] Lv.9",
+              "stats": "SkillDMG +5%, AT +600, HP +700"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [AT/HP]",
               "iid": 15502,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15502.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HP] Lv.10",
               "stats": "SkillDMG +5%, AT +630, HP +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [AT/HP]",
+              "iid": 15503,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15503.png",
+              "grade": "[AT/HP] Lv.11",
+              "stats": "SkillDMG +5%, AT +660, HP +900"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [AT/HP]",
+              "iid": 15504,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15504.png",
+              "grade": "[AT/HP] Lv.12",
+              "stats": "SkillDMG +6%, AT +720, HP +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [AT/HP]",
+              "iid": 15505,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15505.png",
+              "grade": "[AT/HP] Lv.13",
+              "stats": "SkillDMG +6%, AT +780, HP +1,100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [AT/HP]",
+              "iid": 15506,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15506.png",
+              "grade": "[AT/HP] Lv.14",
+              "stats": "SkillDMG +6%, AT +870, HP +1,200"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [AT/HP]",
               "iid": 15507,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15507.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HP] Lv.15",
               "stats": "SkillDMG +7%, AT +960, HP +1,300"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [AT/HP]",
               "iid": 15508,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15508.png",
-              "grade": "สายคู่",
+              "grade": "[AT/HP] สมบูรณ์",
               "stats": "SkillDMG +10%, AT +1,200, HP +1,500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [AT/AT]",
+              "iid": 15509,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15509.png",
+              "grade": "[AT/AT] Lv.0",
+              "stats": "AT +300, AT +275"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [AT/AT]",
               "iid": 15510,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15510.png",
-              "grade": "สายคู่",
+              "grade": "[AT/AT] Lv.1",
               "stats": "SkillDMG +1%, AT +360, AT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [AT/AT]",
+              "iid": 15511,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15511.png",
+              "grade": "[AT/AT] Lv.2",
+              "stats": "SkillDMG +2%, AT +390, AT +325"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [AT/AT]",
+              "iid": 15512,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15512.png",
+              "grade": "[AT/AT] Lv.3",
+              "stats": "SkillDMG +3%, AT +420, AT +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [AT/AT]",
+              "iid": 15513,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15513.png",
+              "grade": "[AT/AT] Lv.4",
+              "stats": "SkillDMG +3%, AT +450, AT +375"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [AT/AT]",
               "iid": 15514,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15514.png",
-              "grade": "สายคู่",
+              "grade": "[AT/AT] Lv.5",
               "stats": "SkillDMG +3%, AT +480, AT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [AT/AT]",
+              "iid": 15515,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15515.png",
+              "grade": "[AT/AT] Lv.6",
+              "stats": "SkillDMG +4%, AT +510, AT +425"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [AT/AT]",
+              "iid": 15516,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15516.png",
+              "grade": "[AT/AT] Lv.7",
+              "stats": "SkillDMG +4%, AT +540, AT +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [AT/AT]",
+              "iid": 15517,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15517.png",
+              "grade": "[AT/AT] Lv.8",
+              "stats": "SkillDMG +4%, AT +570, AT +475"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [AT/AT]",
+              "iid": 15518,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15518.png",
+              "grade": "[AT/AT] Lv.9",
+              "stats": "SkillDMG +5%, AT +600, AT +500"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [AT/AT]",
               "iid": 15519,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15519.png",
-              "grade": "สายคู่",
+              "grade": "[AT/AT] Lv.10",
               "stats": "SkillDMG +5%, AT +630, AT +525"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [AT/AT]",
+              "iid": 15520,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15520.png",
+              "grade": "[AT/AT] Lv.11",
+              "stats": "SkillDMG +5%, AT +660, AT +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [AT/AT]",
+              "iid": 15521,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15521.png",
+              "grade": "[AT/AT] Lv.12",
+              "stats": "SkillDMG +6%, AT +720, AT +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [AT/AT]",
+              "iid": 15522,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15522.png",
+              "grade": "[AT/AT] Lv.13",
+              "stats": "SkillDMG +6%, AT +780, AT +650"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [AT/AT]",
+              "iid": 15523,
+              "slot": "แอดเวนเจอร์ [AT]",
+              "icon": "/images/client_items/15523.png",
+              "grade": "[AT/AT] Lv.14",
+              "stats": "SkillDMG +6%, AT +870, AT +725"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [AT/AT]",
               "iid": 15524,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15524.png",
-              "grade": "สายคู่",
+              "grade": "[AT/AT] Lv.15",
               "stats": "SkillDMG +7%, AT +960, AT +800"
             },
             {
               "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [AT/AT]",
               "iid": 15525,
-              "slot": "แอดเวนเจอร์ 2 สาย",
+              "slot": "แอดเวนเจอร์ [AT]",
               "icon": "/images/client_items/15525.png",
-              "grade": "สายคู่",
+              "grade": "[AT/AT] สมบูรณ์",
               "stats": "SkillDMG +10%, AT +1,200, AT +1,000"
+            }
+          ]
+        },
+        {
+          "id": "goggles_adv_dual_ct",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [CT/*] (CT/AT, CT/HT, CT/CT, CT/HP, CT/EV) (85 ชิ้น)",
+          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+          "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/15355.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [CT/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม 85 ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+          "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+          "bis_options": "ขั้นสมบูรณ์ [CT/AT]: Skill DMG +10%, CT +15%, AT +1,000",
+          "pieces": [
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [CT/HT]",
+              "iid": 15271,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15271.png",
+              "grade": "[CT/HT] Lv.0",
+              "stats": "CT +4.5%, HT +10"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/HT]",
+              "iid": 15272,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15272.png",
+              "grade": "[CT/HT] Lv.1",
+              "stats": "SkillDMG +1%, CT +5%, HT +25"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [CT/HT]",
+              "iid": 15273,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15273.png",
+              "grade": "[CT/HT] Lv.2",
+              "stats": "SkillDMG +2%, CT +5.5%, HT +50"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [CT/HT]",
+              "iid": 15274,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15274.png",
+              "grade": "[CT/HT] Lv.3",
+              "stats": "SkillDMG +3%, CT +6%, HT +100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [CT/HT]",
+              "iid": 15275,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15275.png",
+              "grade": "[CT/HT] Lv.4",
+              "stats": "SkillDMG +3%, CT +6.5%, HT +125"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/HT]",
+              "iid": 15276,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15276.png",
+              "grade": "[CT/HT] Lv.5",
+              "stats": "SkillDMG +3%, CT +7%, HT +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [CT/HT]",
+              "iid": 15277,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15277.png",
+              "grade": "[CT/HT] Lv.6",
+              "stats": "SkillDMG +4%, CT +7.5%, HT +175"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [CT/HT]",
+              "iid": 15278,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15278.png",
+              "grade": "[CT/HT] Lv.7",
+              "stats": "SkillDMG +4%, CT +8%, HT +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [CT/HT]",
+              "iid": 15279,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15279.png",
+              "grade": "[CT/HT] Lv.8",
+              "stats": "SkillDMG +4%, CT +8.5%, HT +225"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [CT/HT]",
+              "iid": 15280,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15280.png",
+              "grade": "[CT/HT] Lv.9",
+              "stats": "SkillDMG +5%, CT +9%, HT +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/HT]",
+              "iid": 15281,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15281.png",
+              "grade": "[CT/HT] Lv.10",
+              "stats": "SkillDMG +5%, CT +9.5%, HT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [CT/HT]",
+              "iid": 15282,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15282.png",
+              "grade": "[CT/HT] Lv.11",
+              "stats": "SkillDMG +5%, CT +10%, HT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [CT/HT]",
+              "iid": 15283,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15283.png",
+              "grade": "[CT/HT] Lv.12",
+              "stats": "SkillDMG +6%, CT +10.5%, HT +340"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [CT/HT]",
+              "iid": 15284,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15284.png",
+              "grade": "[CT/HT] Lv.13",
+              "stats": "SkillDMG +6%, CT +11%, HT +360"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [CT/HT]",
+              "iid": 15285,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15285.png",
+              "grade": "[CT/HT] Lv.14",
+              "stats": "SkillDMG +6%, CT +11.5%, HT +380"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/HT]",
+              "iid": 15286,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15286.png",
+              "grade": "[CT/HT] Lv.15",
+              "stats": "SkillDMG +7%, CT +12%, HT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/HT]",
+              "iid": 15287,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15287.png",
+              "grade": "[CT/HT] สมบูรณ์",
+              "stats": "SkillDMG +10%, CT +15%, HT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [CT/EV]",
+              "iid": 15288,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15288.png",
+              "grade": "[CT/EV] Lv.0",
+              "stats": "CT +4.5%, EV +25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/EV]",
+              "iid": 15289,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15289.png",
+              "grade": "[CT/EV] Lv.1",
+              "stats": "SkillDMG +1%, CT +5%, EV +50%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [CT/EV]",
+              "iid": 15290,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15290.png",
+              "grade": "[CT/EV] Lv.2",
+              "stats": "SkillDMG +2%, CT +5.5%, EV +75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [CT/EV]",
+              "iid": 15291,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15291.png",
+              "grade": "[CT/EV] Lv.3",
+              "stats": "SkillDMG +3%, CT +6%, EV +1%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [CT/EV]",
+              "iid": 15292,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15292.png",
+              "grade": "[CT/EV] Lv.4",
+              "stats": "SkillDMG +3%, CT +6.5%, EV +1.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/EV]",
+              "iid": 15293,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15293.png",
+              "grade": "[CT/EV] Lv.5",
+              "stats": "SkillDMG +3%, CT +7%, EV +2%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [CT/EV]",
+              "iid": 15294,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15294.png",
+              "grade": "[CT/EV] Lv.6",
+              "stats": "SkillDMG +4%, CT +7.5%, EV +2.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [CT/EV]",
+              "iid": 15295,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15295.png",
+              "grade": "[CT/EV] Lv.7",
+              "stats": "SkillDMG +4%, CT +8%, EV +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [CT/EV]",
+              "iid": 15296,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15296.png",
+              "grade": "[CT/EV] Lv.8",
+              "stats": "SkillDMG +4%, CT +8.5%, EV +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [CT/EV]",
+              "iid": 15297,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15297.png",
+              "grade": "[CT/EV] Lv.9",
+              "stats": "SkillDMG +5%, CT +9%, EV +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/EV]",
+              "iid": 15298,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15298.png",
+              "grade": "[CT/EV] Lv.10",
+              "stats": "SkillDMG +5%, CT +9.5%, EV +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [CT/EV]",
+              "iid": 15299,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15299.png",
+              "grade": "[CT/EV] Lv.11",
+              "stats": "SkillDMG +5%, CT +10%, EV +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [CT/EV]",
+              "iid": 15300,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15300.png",
+              "grade": "[CT/EV] Lv.12",
+              "stats": "SkillDMG +6%, CT +10.5%, EV +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [CT/EV]",
+              "iid": 15301,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15301.png",
+              "grade": "[CT/EV] Lv.13",
+              "stats": "SkillDMG +6%, CT +11%, EV +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [CT/EV]",
+              "iid": 15302,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15302.png",
+              "grade": "[CT/EV] Lv.14",
+              "stats": "SkillDMG +6%, CT +11.5%, EV +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/EV]",
+              "iid": 15303,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15303.png",
+              "grade": "[CT/EV] Lv.15",
+              "stats": "SkillDMG +7%, CT +12%, EV +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/EV]",
+              "iid": 15304,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15304.png",
+              "grade": "[CT/EV] สมบูรณ์",
+              "stats": "SkillDMG +10%, CT +15%, EV +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [CT/CT]",
+              "iid": 15305,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15305.png",
+              "grade": "[CT/CT] Lv.0",
+              "stats": "CT +4.5%, CT +2.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/CT]",
+              "iid": 15306,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15306.png",
+              "grade": "[CT/CT] Lv.1",
+              "stats": "SkillDMG +1%, CT +5%, CT +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [CT/CT]",
+              "iid": 15307,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15307.png",
+              "grade": "[CT/CT] Lv.2",
+              "stats": "SkillDMG +2%, CT +5.5%, CT +3.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [CT/CT]",
+              "iid": 15308,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15308.png",
+              "grade": "[CT/CT] Lv.3",
+              "stats": "SkillDMG +3%, CT +6%, CT +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [CT/CT]",
+              "iid": 15309,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15309.png",
+              "grade": "[CT/CT] Lv.4",
+              "stats": "SkillDMG +3%, CT +6.5%, CT +3.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/CT]",
+              "iid": 15310,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15310.png",
+              "grade": "[CT/CT] Lv.5",
+              "stats": "SkillDMG +3%, CT +7%, CT +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [CT/CT]",
+              "iid": 15311,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15311.png",
+              "grade": "[CT/CT] Lv.6",
+              "stats": "SkillDMG +4%, CT +7.5%, CT +4.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [CT/CT]",
+              "iid": 15312,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15312.png",
+              "grade": "[CT/CT] Lv.7",
+              "stats": "SkillDMG +4%, CT +8%, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [CT/CT]",
+              "iid": 15313,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15313.png",
+              "grade": "[CT/CT] Lv.8",
+              "stats": "SkillDMG +4%, CT +8.5%, CT +4.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [CT/CT]",
+              "iid": 15314,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15314.png",
+              "grade": "[CT/CT] Lv.9",
+              "stats": "SkillDMG +5%, CT +9%, CT +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/CT]",
+              "iid": 15315,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15315.png",
+              "grade": "[CT/CT] Lv.10",
+              "stats": "SkillDMG +5%, CT +9.5%, CT +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [CT/CT]",
+              "iid": 15316,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15316.png",
+              "grade": "[CT/CT] Lv.11",
+              "stats": "SkillDMG +5%, CT +10%, CT +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [CT/CT]",
+              "iid": 15317,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15317.png",
+              "grade": "[CT/CT] Lv.12",
+              "stats": "SkillDMG +6%, CT +10.5%, CT +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [CT/CT]",
+              "iid": 15318,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15318.png",
+              "grade": "[CT/CT] Lv.13",
+              "stats": "SkillDMG +6%, CT +11%, CT +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [CT/CT]",
+              "iid": 15319,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15319.png",
+              "grade": "[CT/CT] Lv.14",
+              "stats": "SkillDMG +6%, CT +11.5%, CT +7.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/CT]",
+              "iid": 15320,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15320.png",
+              "grade": "[CT/CT] Lv.15",
+              "stats": "SkillDMG +7%, CT +12%, CT +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/CT]",
+              "iid": 15321,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15321.png",
+              "grade": "[CT/CT] สมบูรณ์",
+              "stats": "SkillDMG +10%, CT +15%, CT +10%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [CT/HP]",
+              "iid": 15322,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15322.png",
+              "grade": "[CT/HP] Lv.0",
+              "stats": "CT +4.5%, HP +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/HP]",
+              "iid": 15323,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15323.png",
+              "grade": "[CT/HP] Lv.1",
+              "stats": "SkillDMG +1%, CT +5%, HP +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [CT/HP]",
+              "iid": 15324,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15324.png",
+              "grade": "[CT/HP] Lv.2",
+              "stats": "SkillDMG +2%, CT +5.5%, HP +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [CT/HP]",
+              "iid": 15325,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15325.png",
+              "grade": "[CT/HP] Lv.3",
+              "stats": "SkillDMG +3%, CT +6%, HP +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [CT/HP]",
+              "iid": 15326,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15326.png",
+              "grade": "[CT/HP] Lv.4",
+              "stats": "SkillDMG +3%, CT +6.5%, HP +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/HP]",
+              "iid": 15327,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15327.png",
+              "grade": "[CT/HP] Lv.5",
+              "stats": "SkillDMG +3%, CT +7%, HP +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [CT/HP]",
+              "iid": 15328,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15328.png",
+              "grade": "[CT/HP] Lv.6",
+              "stats": "SkillDMG +4%, CT +7.5%, HP +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [CT/HP]",
+              "iid": 15329,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15329.png",
+              "grade": "[CT/HP] Lv.7",
+              "stats": "SkillDMG +4%, CT +8%, HP +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [CT/HP]",
+              "iid": 15330,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15330.png",
+              "grade": "[CT/HP] Lv.8",
+              "stats": "SkillDMG +4%, CT +8.5%, HP +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [CT/HP]",
+              "iid": 15331,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15331.png",
+              "grade": "[CT/HP] Lv.9",
+              "stats": "SkillDMG +5%, CT +9%, HP +700"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/HP]",
+              "iid": 15332,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15332.png",
+              "grade": "[CT/HP] Lv.10",
+              "stats": "SkillDMG +5%, CT +9.5%, HP +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [CT/HP]",
+              "iid": 15333,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15333.png",
+              "grade": "[CT/HP] Lv.11",
+              "stats": "SkillDMG +5%, CT +10%, HP +900"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [CT/HP]",
+              "iid": 15334,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15334.png",
+              "grade": "[CT/HP] Lv.12",
+              "stats": "SkillDMG +6%, CT +10.5%, HP +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [CT/HP]",
+              "iid": 15335,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15335.png",
+              "grade": "[CT/HP] Lv.13",
+              "stats": "SkillDMG +6%, CT +11%, HP +1,100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [CT/HP]",
+              "iid": 15336,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15336.png",
+              "grade": "[CT/HP] Lv.14",
+              "stats": "SkillDMG +6%, CT +11.5%, HP +1,200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/HP]",
+              "iid": 15337,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15337.png",
+              "grade": "[CT/HP] Lv.15",
+              "stats": "SkillDMG +7%, CT +12%, HP +1,300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/HP]",
+              "iid": 15338,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15338.png",
+              "grade": "[CT/HP] สมบูรณ์",
+              "stats": "SkillDMG +10%, CT +15%, HP +1,500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [CT/AT]",
+              "iid": 15339,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15339.png",
+              "grade": "[CT/AT] Lv.0",
+              "stats": "CT +4.5%, AT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [CT/AT]",
+              "iid": 15340,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15340.png",
+              "grade": "[CT/AT] Lv.1",
+              "stats": "SkillDMG +1%, CT +5%, AT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [CT/AT]",
+              "iid": 15341,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15341.png",
+              "grade": "[CT/AT] Lv.2",
+              "stats": "SkillDMG +2%, CT +5.5%, AT +325"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [CT/AT]",
+              "iid": 15342,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15342.png",
+              "grade": "[CT/AT] Lv.3",
+              "stats": "SkillDMG +3%, CT +6%, AT +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [CT/AT]",
+              "iid": 15343,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15343.png",
+              "grade": "[CT/AT] Lv.4",
+              "stats": "SkillDMG +3%, CT +6.5%, AT +375"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [CT/AT]",
+              "iid": 15344,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15344.png",
+              "grade": "[CT/AT] Lv.5",
+              "stats": "SkillDMG +3%, CT +7%, AT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [CT/AT]",
+              "iid": 15345,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15345.png",
+              "grade": "[CT/AT] Lv.6",
+              "stats": "SkillDMG +4%, CT +7.5%, AT +425"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [CT/AT]",
+              "iid": 15346,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15346.png",
+              "grade": "[CT/AT] Lv.7",
+              "stats": "SkillDMG +4%, CT +8%, AT +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [CT/AT]",
+              "iid": 15347,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15347.png",
+              "grade": "[CT/AT] Lv.8",
+              "stats": "SkillDMG +4%, CT +8.5%, AT +475"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [CT/AT]",
+              "iid": 15348,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15348.png",
+              "grade": "[CT/AT] Lv.9",
+              "stats": "SkillDMG +5%, CT +9%, AT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [CT/AT]",
+              "iid": 15349,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15349.png",
+              "grade": "[CT/AT] Lv.10",
+              "stats": "SkillDMG +5%, CT +9.5%, AT +525"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [CT/AT]",
+              "iid": 15350,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15350.png",
+              "grade": "[CT/AT] Lv.11",
+              "stats": "SkillDMG +5%, CT +10%, AT +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [CT/AT]",
+              "iid": 15351,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15351.png",
+              "grade": "[CT/AT] Lv.12",
+              "stats": "SkillDMG +6%, CT +10.5%, AT +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [CT/AT]",
+              "iid": 15352,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15352.png",
+              "grade": "[CT/AT] Lv.13",
+              "stats": "SkillDMG +6%, CT +11%, AT +650"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [CT/AT]",
+              "iid": 15353,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15353.png",
+              "grade": "[CT/AT] Lv.14",
+              "stats": "SkillDMG +6%, CT +11.5%, AT +725"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [CT/AT]",
+              "iid": 15354,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15354.png",
+              "grade": "[CT/AT] Lv.15",
+              "stats": "SkillDMG +7%, CT +12%, AT +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [CT/AT]",
+              "iid": 15355,
+              "slot": "แอดเวนเจอร์ [CT]",
+              "icon": "/images/client_items/15355.png",
+              "grade": "[CT/AT] สมบูรณ์",
+              "stats": "SkillDMG +10%, CT +15%, AT +1,000"
+            }
+          ]
+        },
+        {
+          "id": "goggles_adv_dual_hp",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [HP/*] (HP/AT, HP/HT, HP/CT, HP/HP, HP/EV) (85 ชิ้น)",
+          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+          "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/15440.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [HP/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม 85 ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+          "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+          "bis_options": "ขั้นสมบูรณ์ [HP/AT]: Skill DMG +10%, HP +2,000, AT +1,000 | [HP/HP]: HP +2,000 + HP +1,500",
+          "pieces": [
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HP/HT]",
+              "iid": 15356,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15356.png",
+              "grade": "[HP/HT] Lv.0",
+              "stats": "HP +200, HT +10"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/HT]",
+              "iid": 15357,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15357.png",
+              "grade": "[HP/HT] Lv.1",
+              "stats": "SkillDMG +1%, HP +300, HT +25"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HP/HT]",
+              "iid": 15358,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15358.png",
+              "grade": "[HP/HT] Lv.2",
+              "stats": "SkillDMG +2%, HP +400, HT +50"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HP/HT]",
+              "iid": 15359,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15359.png",
+              "grade": "[HP/HT] Lv.3",
+              "stats": "SkillDMG +3%, HP +500, HT +100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HP/HT]",
+              "iid": 15360,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15360.png",
+              "grade": "[HP/HT] Lv.4",
+              "stats": "SkillDMG +3%, HP +600, HT +125"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/HT]",
+              "iid": 15361,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15361.png",
+              "grade": "[HP/HT] Lv.5",
+              "stats": "SkillDMG +3%, HP +700, HT +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HP/HT]",
+              "iid": 15362,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15362.png",
+              "grade": "[HP/HT] Lv.6",
+              "stats": "SkillDMG +4%, HP +800, HT +175"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HP/HT]",
+              "iid": 15363,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15363.png",
+              "grade": "[HP/HT] Lv.7",
+              "stats": "SkillDMG +4%, HP +900, HT +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HP/HT]",
+              "iid": 15364,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15364.png",
+              "grade": "[HP/HT] Lv.8",
+              "stats": "SkillDMG +4%, HP +1,000, HT +225"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HP/HT]",
+              "iid": 15365,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15365.png",
+              "grade": "[HP/HT] Lv.9",
+              "stats": "SkillDMG +5%, HP +1,100, HT +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/HT]",
+              "iid": 15366,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15366.png",
+              "grade": "[HP/HT] Lv.10",
+              "stats": "SkillDMG +5%, HP +1,200, HT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HP/HT]",
+              "iid": 15367,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15367.png",
+              "grade": "[HP/HT] Lv.11",
+              "stats": "SkillDMG +5%, HP +1,300, HT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HP/HT]",
+              "iid": 15368,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15368.png",
+              "grade": "[HP/HT] Lv.12",
+              "stats": "SkillDMG +6%, HP +1,400, HT +340"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HP/HT]",
+              "iid": 15369,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15369.png",
+              "grade": "[HP/HT] Lv.13",
+              "stats": "SkillDMG +6%, HP +1,500, HT +360"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HP/HT]",
+              "iid": 15370,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15370.png",
+              "grade": "[HP/HT] Lv.14",
+              "stats": "SkillDMG +6%, HP +1,600, HT +380"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/HT]",
+              "iid": 15371,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15371.png",
+              "grade": "[HP/HT] Lv.15",
+              "stats": "SkillDMG +7%, HP +1,700, HT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/HT]",
+              "iid": 15372,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15372.png",
+              "grade": "[HP/HT] สมบูรณ์",
+              "stats": "SkillDMG +10%, HP +2,000, HT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HP/EV]",
+              "iid": 15373,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15373.png",
+              "grade": "[HP/EV] Lv.0",
+              "stats": "HP +200, EV +25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/EV]",
+              "iid": 15374,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15374.png",
+              "grade": "[HP/EV] Lv.1",
+              "stats": "SkillDMG +1%, HP +300, EV +50%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HP/EV]",
+              "iid": 15375,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15375.png",
+              "grade": "[HP/EV] Lv.2",
+              "stats": "SkillDMG +2%, HP +400, EV +75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HP/EV]",
+              "iid": 15376,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15376.png",
+              "grade": "[HP/EV] Lv.3",
+              "stats": "SkillDMG +3%, HP +500, EV +1%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HP/EV]",
+              "iid": 15377,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15377.png",
+              "grade": "[HP/EV] Lv.4",
+              "stats": "SkillDMG +3%, HP +600, EV +1.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/EV]",
+              "iid": 15378,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15378.png",
+              "grade": "[HP/EV] Lv.5",
+              "stats": "SkillDMG +3%, HP +700, EV +2%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HP/EV]",
+              "iid": 15379,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15379.png",
+              "grade": "[HP/EV] Lv.6",
+              "stats": "SkillDMG +4%, HP +800, EV +2.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HP/EV]",
+              "iid": 15380,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15380.png",
+              "grade": "[HP/EV] Lv.7",
+              "stats": "SkillDMG +4%, HP +900, EV +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HP/EV]",
+              "iid": 15381,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15381.png",
+              "grade": "[HP/EV] Lv.8",
+              "stats": "SkillDMG +4%, HP +1,000, EV +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HP/EV]",
+              "iid": 15382,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15382.png",
+              "grade": "[HP/EV] Lv.9",
+              "stats": "SkillDMG +5%, HP +1,100, EV +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/EV]",
+              "iid": 15383,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15383.png",
+              "grade": "[HP/EV] Lv.10",
+              "stats": "SkillDMG +5%, HP +1,200, EV +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HP/EV]",
+              "iid": 15384,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15384.png",
+              "grade": "[HP/EV] Lv.11",
+              "stats": "SkillDMG +5%, HP +1,300, EV +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HP/EV]",
+              "iid": 15385,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15385.png",
+              "grade": "[HP/EV] Lv.12",
+              "stats": "SkillDMG +6%, HP +1,400, EV +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HP/EV]",
+              "iid": 15386,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15386.png",
+              "grade": "[HP/EV] Lv.13",
+              "stats": "SkillDMG +6%, HP +1,500, EV +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HP/EV]",
+              "iid": 15387,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15387.png",
+              "grade": "[HP/EV] Lv.14",
+              "stats": "SkillDMG +6%, HP +1,600, EV +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/EV]",
+              "iid": 15388,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15388.png",
+              "grade": "[HP/EV] Lv.15",
+              "stats": "SkillDMG +7%, HP +1,700, EV +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/EV]",
+              "iid": 15389,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15389.png",
+              "grade": "[HP/EV] สมบูรณ์",
+              "stats": "SkillDMG +10%, HP +2,000, EV +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HP/CT]",
+              "iid": 15390,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15390.png",
+              "grade": "[HP/CT] Lv.0",
+              "stats": "HP +200, CT +2.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/CT]",
+              "iid": 15391,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15391.png",
+              "grade": "[HP/CT] Lv.1",
+              "stats": "SkillDMG +1%, HP +300, CT +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HP/CT]",
+              "iid": 15392,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15392.png",
+              "grade": "[HP/CT] Lv.2",
+              "stats": "SkillDMG +2%, HP +400, CT +3.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HP/CT]",
+              "iid": 15393,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15393.png",
+              "grade": "[HP/CT] Lv.3",
+              "stats": "SkillDMG +3%, HP +500, CT +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HP/CT]",
+              "iid": 15394,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15394.png",
+              "grade": "[HP/CT] Lv.4",
+              "stats": "SkillDMG +3%, HP +600, CT +3.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/CT]",
+              "iid": 15395,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15395.png",
+              "grade": "[HP/CT] Lv.5",
+              "stats": "SkillDMG +3%, HP +700, CT +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HP/CT]",
+              "iid": 15396,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15396.png",
+              "grade": "[HP/CT] Lv.6",
+              "stats": "SkillDMG +4%, HP +800, CT +4.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HP/CT]",
+              "iid": 15397,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15397.png",
+              "grade": "[HP/CT] Lv.7",
+              "stats": "SkillDMG +4%, HP +900, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HP/CT]",
+              "iid": 15398,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15398.png",
+              "grade": "[HP/CT] Lv.8",
+              "stats": "SkillDMG +4%, HP +1,000, CT +4.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HP/CT]",
+              "iid": 15399,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15399.png",
+              "grade": "[HP/CT] Lv.9",
+              "stats": "SkillDMG +5%, HP +1,100, CT +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/CT]",
+              "iid": 15400,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15400.png",
+              "grade": "[HP/CT] Lv.10",
+              "stats": "SkillDMG +5%, HP +1,200, CT +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HP/CT]",
+              "iid": 15401,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15401.png",
+              "grade": "[HP/CT] Lv.11",
+              "stats": "SkillDMG +5%, HP +1,300, CT +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HP/CT]",
+              "iid": 15402,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15402.png",
+              "grade": "[HP/CT] Lv.12",
+              "stats": "SkillDMG +6%, HP +1,400, CT +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HP/CT]",
+              "iid": 15403,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15403.png",
+              "grade": "[HP/CT] Lv.13",
+              "stats": "SkillDMG +6%, HP +1,500, CT +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HP/CT]",
+              "iid": 15404,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15404.png",
+              "grade": "[HP/CT] Lv.14",
+              "stats": "SkillDMG +6%, HP +1,600, CT +7.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/CT]",
+              "iid": 15405,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15405.png",
+              "grade": "[HP/CT] Lv.15",
+              "stats": "SkillDMG +7%, HP +1,700, CT +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/CT]",
+              "iid": 15406,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15406.png",
+              "grade": "[HP/CT] สมบูรณ์",
+              "stats": "SkillDMG +10%, HP +2,000, CT +10%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HP/HP]",
+              "iid": 15407,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15407.png",
+              "grade": "[HP/HP] Lv.0",
+              "stats": "HP +200, HP +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/HP]",
+              "iid": 15408,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15408.png",
+              "grade": "[HP/HP] Lv.1",
+              "stats": "SkillDMG +1%, HP +300, HP +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HP/HP]",
+              "iid": 15409,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15409.png",
+              "grade": "[HP/HP] Lv.2",
+              "stats": "SkillDMG +2%, HP +400, HP +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HP/HP]",
+              "iid": 15410,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15410.png",
+              "grade": "[HP/HP] Lv.3",
+              "stats": "SkillDMG +3%, HP +500, HP +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HP/HP]",
+              "iid": 15411,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15411.png",
+              "grade": "[HP/HP] Lv.4",
+              "stats": "SkillDMG +3%, HP +600, HP +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/HP]",
+              "iid": 15412,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15412.png",
+              "grade": "[HP/HP] Lv.5",
+              "stats": "SkillDMG +3%, HP +700, HP +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HP/HP]",
+              "iid": 15413,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15413.png",
+              "grade": "[HP/HP] Lv.6",
+              "stats": "SkillDMG +4%, HP +800, HP +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HP/HP]",
+              "iid": 15414,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15414.png",
+              "grade": "[HP/HP] Lv.7",
+              "stats": "SkillDMG +4%, HP +900, HP +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HP/HP]",
+              "iid": 15415,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15415.png",
+              "grade": "[HP/HP] Lv.8",
+              "stats": "SkillDMG +4%, HP +1,000, HP +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HP/HP]",
+              "iid": 15416,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15416.png",
+              "grade": "[HP/HP] Lv.9",
+              "stats": "SkillDMG +5%, HP +1,100, HP +700"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/HP]",
+              "iid": 15417,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15417.png",
+              "grade": "[HP/HP] Lv.10",
+              "stats": "SkillDMG +5%, HP +1,200, HP +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HP/HP]",
+              "iid": 15418,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15418.png",
+              "grade": "[HP/HP] Lv.11",
+              "stats": "SkillDMG +5%, HP +1,300, HP +900"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HP/HP]",
+              "iid": 15419,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15419.png",
+              "grade": "[HP/HP] Lv.12",
+              "stats": "SkillDMG +6%, HP +1,400, HP +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HP/HP]",
+              "iid": 15420,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15420.png",
+              "grade": "[HP/HP] Lv.13",
+              "stats": "SkillDMG +6%, HP +1,500, HP +1,100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HP/HP]",
+              "iid": 15421,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15421.png",
+              "grade": "[HP/HP] Lv.14",
+              "stats": "SkillDMG +6%, HP +1,600, HP +1,200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/HP]",
+              "iid": 15422,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15422.png",
+              "grade": "[HP/HP] Lv.15",
+              "stats": "SkillDMG +7%, HP +1,700, HP +1,300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/HP]",
+              "iid": 15423,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15423.png",
+              "grade": "[HP/HP] สมบูรณ์",
+              "stats": "SkillDMG +10%, HP +2,000, HP +1,500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [HP/AT]",
+              "iid": 15424,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15424.png",
+              "grade": "[HP/AT] Lv.0",
+              "stats": "HP +200, AT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [HP/AT]",
+              "iid": 15425,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15425.png",
+              "grade": "[HP/AT] Lv.1",
+              "stats": "SkillDMG +1%, HP +300, AT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [HP/AT]",
+              "iid": 15426,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15426.png",
+              "grade": "[HP/AT] Lv.2",
+              "stats": "SkillDMG +2%, HP +400, AT +325"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [HP/AT]",
+              "iid": 15427,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15427.png",
+              "grade": "[HP/AT] Lv.3",
+              "stats": "SkillDMG +3%, HP +500, AT +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [HP/AT]",
+              "iid": 15428,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15428.png",
+              "grade": "[HP/AT] Lv.4",
+              "stats": "SkillDMG +3%, HP +600, AT +375"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [HP/AT]",
+              "iid": 15429,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15429.png",
+              "grade": "[HP/AT] Lv.5",
+              "stats": "SkillDMG +3%, HP +700, AT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [HP/AT]",
+              "iid": 15430,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15430.png",
+              "grade": "[HP/AT] Lv.6",
+              "stats": "SkillDMG +4%, HP +800, AT +425"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [HP/AT]",
+              "iid": 15431,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15431.png",
+              "grade": "[HP/AT] Lv.7",
+              "stats": "SkillDMG +4%, HP +900, AT +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [HP/AT]",
+              "iid": 15432,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15432.png",
+              "grade": "[HP/AT] Lv.8",
+              "stats": "SkillDMG +4%, HP +1,000, AT +475"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [HP/AT]",
+              "iid": 15433,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15433.png",
+              "grade": "[HP/AT] Lv.9",
+              "stats": "SkillDMG +5%, HP +1,100, AT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [HP/AT]",
+              "iid": 15434,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15434.png",
+              "grade": "[HP/AT] Lv.10",
+              "stats": "SkillDMG +5%, HP +1,200, AT +525"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [HP/AT]",
+              "iid": 15435,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15435.png",
+              "grade": "[HP/AT] Lv.11",
+              "stats": "SkillDMG +5%, HP +1,300, AT +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [HP/AT]",
+              "iid": 15436,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15436.png",
+              "grade": "[HP/AT] Lv.12",
+              "stats": "SkillDMG +6%, HP +1,400, AT +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [HP/AT]",
+              "iid": 15437,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15437.png",
+              "grade": "[HP/AT] Lv.13",
+              "stats": "SkillDMG +6%, HP +1,500, AT +650"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [HP/AT]",
+              "iid": 15438,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15438.png",
+              "grade": "[HP/AT] Lv.14",
+              "stats": "SkillDMG +6%, HP +1,600, AT +725"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [HP/AT]",
+              "iid": 15439,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15439.png",
+              "grade": "[HP/AT] Lv.15",
+              "stats": "SkillDMG +7%, HP +1,700, AT +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [HP/AT]",
+              "iid": 15440,
+              "slot": "แอดเวนเจอร์ [HP]",
+              "icon": "/images/client_items/15440.png",
+              "grade": "[HP/AT] สมบูรณ์",
+              "stats": "SkillDMG +10%, HP +2,000, AT +1,000"
+            }
+          ]
+        },
+        {
+          "id": "goggles_adv_dual_ev",
+          "name": "แว่นนิรภัยแอดเวนเจอร์ 2 สเตตัส — สายหลัก [EV/*] (EV/AT, EV/HT, EV/CT, EV/HP, EV/EV) (85 ชิ้น)",
+          "type": "แว่นตาอัปเกรด 2 สเตตัส (Lv.0 - Lv.15 - ขั้นสมบูรณ์)",
+          "dungeon": "รอยัลเบส (ระดับยาก) (Royal Base Hard)",
+          "duration": "ถาวร (Permanent)",
+          "icon": "/images/client_items/15270.png",
+          "desc": "แว่นนิรภัยแอดเวนเจอร์รุ่น 2 สเตตัสคู่สายหลัก [EV/*] ครบทั้ง 5 คู่ย่อยและครบทุกเลเวลตั้งแต่ Lv.0 ถึง Lv.15 และ ขั้นสมบูรณ์ (รวม 85 ชิ้น) สุ่มสร้างและอัปเกรดที่ NPC โดรุมอน ด้วยวัตถุดิบจากรอยัลเบส [ยาก]",
+          "source": "ดันเจี้ยน รอยัลเบส (ระดับยาก) -> คราฟต์ & อัปเกรดที่ NPC โดรุมอน (Dorumon - Goggles Make)",
+          "bis_options": "ขั้นสมบูรณ์ [EV/AT] / [EV/HT]: เพิ่ม EV แถวหลักพร้อมสเตตัสรอง AT/HT และ Skill DMG +10%",
+          "pieces": [
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [EV/HT]",
+              "iid": 15186,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15186.png",
+              "grade": "[EV/HT] Lv.0",
+              "stats": "EV +50%, HT +10"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/HT]",
+              "iid": 15187,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15187.png",
+              "grade": "[EV/HT] Lv.1",
+              "stats": "SkillDMG +1%, EV +1%, HT +25"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [EV/HT]",
+              "iid": 15188,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15188.png",
+              "grade": "[EV/HT] Lv.2",
+              "stats": "SkillDMG +2%, EV +1.5%, HT +50"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [EV/HT]",
+              "iid": 15189,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15189.png",
+              "grade": "[EV/HT] Lv.3",
+              "stats": "SkillDMG +3%, EV +2%, HT +100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [EV/HT]",
+              "iid": 15190,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15190.png",
+              "grade": "[EV/HT] Lv.4",
+              "stats": "SkillDMG +3%, EV +2.5%, HT +125"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/HT]",
+              "iid": 15191,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15191.png",
+              "grade": "[EV/HT] Lv.5",
+              "stats": "SkillDMG +3%, EV +3%, HT +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [EV/HT]",
+              "iid": 15192,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15192.png",
+              "grade": "[EV/HT] Lv.6",
+              "stats": "SkillDMG +4%, EV +3.5%, HT +175"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [EV/HT]",
+              "iid": 15193,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15193.png",
+              "grade": "[EV/HT] Lv.7",
+              "stats": "SkillDMG +4%, EV +4%, HT +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [EV/HT]",
+              "iid": 15194,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15194.png",
+              "grade": "[EV/HT] Lv.8",
+              "stats": "SkillDMG +4%, EV +4.5%, HT +225"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [EV/HT]",
+              "iid": 15195,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15195.png",
+              "grade": "[EV/HT] Lv.9",
+              "stats": "SkillDMG +5%, EV +5%, HT +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/HT]",
+              "iid": 15196,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15196.png",
+              "grade": "[EV/HT] Lv.10",
+              "stats": "SkillDMG +5%, EV +5.5%, HT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [EV/HT]",
+              "iid": 15197,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15197.png",
+              "grade": "[EV/HT] Lv.11",
+              "stats": "SkillDMG +5%, EV +6%, HT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [EV/HT]",
+              "iid": 15198,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15198.png",
+              "grade": "[EV/HT] Lv.12",
+              "stats": "SkillDMG +6%, EV +6.5%, HT +340"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [EV/HT]",
+              "iid": 15199,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15199.png",
+              "grade": "[EV/HT] Lv.13",
+              "stats": "SkillDMG +6%, EV +7.5%, HT +360"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [EV/HT]",
+              "iid": 15200,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15200.png",
+              "grade": "[EV/HT] Lv.14",
+              "stats": "SkillDMG +6%, EV +8%, HT +380"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/HT]",
+              "iid": 15201,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15201.png",
+              "grade": "[EV/HT] Lv.15",
+              "stats": "SkillDMG +7%, EV +8.5%, HT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/HT]",
+              "iid": 15202,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15202.png",
+              "grade": "[EV/HT] สมบูรณ์",
+              "stats": "SkillDMG +10%, EV +10%, HT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [EV/EV]",
+              "iid": 15203,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15203.png",
+              "grade": "[EV/EV] Lv.0",
+              "stats": "EV +50%, EV +25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/EV]",
+              "iid": 15204,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15204.png",
+              "grade": "[EV/EV] Lv.1",
+              "stats": "SkillDMG +1%, EV +1%, EV +50%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [EV/EV]",
+              "iid": 15205,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15205.png",
+              "grade": "[EV/EV] Lv.2",
+              "stats": "SkillDMG +2%, EV +1.5%, EV +75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [EV/EV]",
+              "iid": 15206,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15206.png",
+              "grade": "[EV/EV] Lv.3",
+              "stats": "SkillDMG +3%, EV +2%, EV +1%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [EV/EV]",
+              "iid": 15207,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15207.png",
+              "grade": "[EV/EV] Lv.4",
+              "stats": "SkillDMG +3%, EV +2.5%, EV +1.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/EV]",
+              "iid": 15208,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15208.png",
+              "grade": "[EV/EV] Lv.5",
+              "stats": "SkillDMG +3%, EV +3%, EV +2%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [EV/EV]",
+              "iid": 15209,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15209.png",
+              "grade": "[EV/EV] Lv.6",
+              "stats": "SkillDMG +4%, EV +3.5%, EV +2.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [EV/EV]",
+              "iid": 15210,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15210.png",
+              "grade": "[EV/EV] Lv.7",
+              "stats": "SkillDMG +4%, EV +4%, EV +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [EV/EV]",
+              "iid": 15211,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15211.png",
+              "grade": "[EV/EV] Lv.8",
+              "stats": "SkillDMG +4%, EV +4%, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [EV/EV]",
+              "iid": 15212,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15212.png",
+              "grade": "[EV/EV] Lv.9",
+              "stats": "SkillDMG +5%, EV +5%, EV +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/EV]",
+              "iid": 15213,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15213.png",
+              "grade": "[EV/EV] Lv.10",
+              "stats": "SkillDMG +5%, EV +5.5%, EV +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [EV/EV]",
+              "iid": 15214,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15214.png",
+              "grade": "[EV/EV] Lv.11",
+              "stats": "SkillDMG +5%, EV +6%, EV +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [EV/EV]",
+              "iid": 15215,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15215.png",
+              "grade": "[EV/EV] Lv.12",
+              "stats": "SkillDMG +6%, EV +6.5%, EV +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [EV/EV]",
+              "iid": 15216,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15216.png",
+              "grade": "[EV/EV] Lv.13",
+              "stats": "SkillDMG +6%, EV +7.5%, EV +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [EV/EV]",
+              "iid": 15217,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15217.png",
+              "grade": "[EV/EV] Lv.14",
+              "stats": "SkillDMG +6%, EV +8%, EV +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/EV]",
+              "iid": 15218,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15218.png",
+              "grade": "[EV/EV] Lv.15",
+              "stats": "SkillDMG +7%, EV +8.5%, EV +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/EV]",
+              "iid": 15219,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15219.png",
+              "grade": "[EV/EV] สมบูรณ์",
+              "stats": "SkillDMG +10%, EV +10%, EV +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [EV/CT]",
+              "iid": 15220,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15220.png",
+              "grade": "[EV/CT] Lv.0",
+              "stats": "EV +50%, CT +2.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/CT]",
+              "iid": 15221,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15221.png",
+              "grade": "[EV/CT] Lv.1",
+              "stats": "SkillDMG +1%, EV +1%, CT +3%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [EV/CT]",
+              "iid": 15222,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15222.png",
+              "grade": "[EV/CT] Lv.2",
+              "stats": "SkillDMG +2%, EV +1.5%, CT +3.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [EV/CT]",
+              "iid": 15223,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15223.png",
+              "grade": "[EV/CT] Lv.3",
+              "stats": "SkillDMG +3%, EV +2%, CT +3.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [EV/CT]",
+              "iid": 15224,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15224.png",
+              "grade": "[EV/CT] Lv.4",
+              "stats": "SkillDMG +3%, EV +2.5%, CT +3.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/CT]",
+              "iid": 15225,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15225.png",
+              "grade": "[EV/CT] Lv.5",
+              "stats": "SkillDMG +3%, EV +3%, CT +4%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [EV/CT]",
+              "iid": 15226,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15226.png",
+              "grade": "[EV/CT] Lv.6",
+              "stats": "SkillDMG +4%, EV +3.5%, CT +4.25%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [EV/CT]",
+              "iid": 15227,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15227.png",
+              "grade": "[EV/CT] Lv.7",
+              "stats": "SkillDMG +4%, EV +4%, CT +4.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [EV/CT]",
+              "iid": 15228,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15228.png",
+              "grade": "[EV/CT] Lv.8",
+              "stats": "SkillDMG +4%, EV +4.5%, CT +4.75%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [EV/CT]",
+              "iid": 15229,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15229.png",
+              "grade": "[EV/CT] Lv.9",
+              "stats": "SkillDMG +5%, EV +5%, CT +5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/CT]",
+              "iid": 15230,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15230.png",
+              "grade": "[EV/CT] Lv.10",
+              "stats": "SkillDMG +5%, EV +5.5%, CT +5.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [EV/CT]",
+              "iid": 15231,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15231.png",
+              "grade": "[EV/CT] Lv.11",
+              "stats": "SkillDMG +5%, EV +6%, CT +6%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [EV/CT]",
+              "iid": 15232,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15232.png",
+              "grade": "[EV/CT] Lv.12",
+              "stats": "SkillDMG +6%, EV +6.5%, CT +6.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [EV/CT]",
+              "iid": 15233,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15233.png",
+              "grade": "[EV/CT] Lv.13",
+              "stats": "SkillDMG +6%, EV +7.5%, CT +7%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [EV/CT]",
+              "iid": 15234,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15234.png",
+              "grade": "[EV/CT] Lv.14",
+              "stats": "SkillDMG +6%, EV +8%, CT +7.5%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/CT]",
+              "iid": 15235,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15235.png",
+              "grade": "[EV/CT] Lv.15",
+              "stats": "SkillDMG +7%, EV +8.5%, CT +8%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/CT]",
+              "iid": 15236,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15236.png",
+              "grade": "[EV/CT] สมบูรณ์",
+              "stats": "SkillDMG +10%, EV +10%, CT +10%"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [EV/HP]",
+              "iid": 15237,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15237.png",
+              "grade": "[EV/HP] Lv.0",
+              "stats": "EV +50%, HP +150"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/HP]",
+              "iid": 15238,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15238.png",
+              "grade": "[EV/HP] Lv.1",
+              "stats": "SkillDMG +1%, EV +1%, HP +200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [EV/HP]",
+              "iid": 15239,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15239.png",
+              "grade": "[EV/HP] Lv.2",
+              "stats": "SkillDMG +2%, EV +1.5%, HP +250"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [EV/HP]",
+              "iid": 15240,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15240.png",
+              "grade": "[EV/HP] Lv.3",
+              "stats": "SkillDMG +3%, EV +2%, HP +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [EV/HP]",
+              "iid": 15241,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15241.png",
+              "grade": "[EV/HP] Lv.4",
+              "stats": "SkillDMG +3%, EV +2.5%, HP +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/HP]",
+              "iid": 15242,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15242.png",
+              "grade": "[EV/HP] Lv.5",
+              "stats": "SkillDMG +3%, EV +3%, HP +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [EV/HP]",
+              "iid": 15243,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15243.png",
+              "grade": "[EV/HP] Lv.6",
+              "stats": "SkillDMG +4%, EV +3.5%, HP +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [EV/HP]",
+              "iid": 15244,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15244.png",
+              "grade": "[EV/HP] Lv.7",
+              "stats": "SkillDMG +4%, EV +4%, HP +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [EV/HP]",
+              "iid": 15245,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15245.png",
+              "grade": "[EV/HP] Lv.8",
+              "stats": "SkillDMG +4%, EV +4.5%, HP +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [EV/HP]",
+              "iid": 15246,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15246.png",
+              "grade": "[EV/HP] Lv.9",
+              "stats": "SkillDMG +5%, EV +5%, HP +700"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/HP]",
+              "iid": 15247,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15247.png",
+              "grade": "[EV/HP] Lv.10",
+              "stats": "SkillDMG +5%, EV +5.5%, HP +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [EV/HP]",
+              "iid": 15248,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15248.png",
+              "grade": "[EV/HP] Lv.11",
+              "stats": "SkillDMG +5%, EV +6%, HP +900"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [EV/HP]",
+              "iid": 15249,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15249.png",
+              "grade": "[EV/HP] Lv.12",
+              "stats": "SkillDMG +6%, EV +6.5%, HP +1,000"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [EV/HP]",
+              "iid": 15250,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15250.png",
+              "grade": "[EV/HP] Lv.13",
+              "stats": "SkillDMG +6%, EV +7.5%, HP +1,100"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [EV/HP]",
+              "iid": 15251,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15251.png",
+              "grade": "[EV/HP] Lv.14",
+              "stats": "SkillDMG +6%, EV +8%, HP +1,200"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/HP]",
+              "iid": 15252,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15252.png",
+              "grade": "[EV/HP] Lv.15",
+              "stats": "SkillDMG +7%, EV +8.5%, HP +1,300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/HP]",
+              "iid": 15253,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15253.png",
+              "grade": "[EV/HP] สมบูรณ์",
+              "stats": "SkillDMG +10%, EV +10%, HP +1,500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ [EV/AT]",
+              "iid": 15254,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15254.png",
+              "grade": "[EV/AT] Lv.0",
+              "stats": "EV +50%, AT +275"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 1 [EV/AT]",
+              "iid": 15255,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15255.png",
+              "grade": "[EV/AT] Lv.1",
+              "stats": "SkillDMG +1%, EV +1%, AT +300"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 2 [EV/AT]",
+              "iid": 15256,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15256.png",
+              "grade": "[EV/AT] Lv.2",
+              "stats": "SkillDMG +2%, EV +1.5%, AT +325"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 3 [EV/AT]",
+              "iid": 15257,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15257.png",
+              "grade": "[EV/AT] Lv.3",
+              "stats": "SkillDMG +3%, EV +2%, AT +350"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 4 [EV/AT]",
+              "iid": 15258,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15258.png",
+              "grade": "[EV/AT] Lv.4",
+              "stats": "SkillDMG +3%, EV +2.5%, AT +375"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 5 [EV/AT]",
+              "iid": 15259,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15259.png",
+              "grade": "[EV/AT] Lv.5",
+              "stats": "SkillDMG +3%, EV +3%, AT +400"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 6 [EV/AT]",
+              "iid": 15260,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15260.png",
+              "grade": "[EV/AT] Lv.6",
+              "stats": "SkillDMG +4%, EV +3.5%, AT +425"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 7 [EV/AT]",
+              "iid": 15261,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15261.png",
+              "grade": "[EV/AT] Lv.7",
+              "stats": "SkillDMG +4%, EV +4%, AT +450"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 8 [EV/AT]",
+              "iid": 15262,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15262.png",
+              "grade": "[EV/AT] Lv.8",
+              "stats": "SkillDMG +4%, EV +4.5%, AT +475"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 9 [EV/AT]",
+              "iid": 15263,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15263.png",
+              "grade": "[EV/AT] Lv.9",
+              "stats": "SkillDMG +5%, EV +5%, AT +500"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 10 [EV/AT]",
+              "iid": 15264,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15264.png",
+              "grade": "[EV/AT] Lv.10",
+              "stats": "SkillDMG +5%, EV +5.5%, AT +525"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 11 [EV/AT]",
+              "iid": 15265,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15265.png",
+              "grade": "[EV/AT] Lv.11",
+              "stats": "SkillDMG +5%, EV +6%, AT +550"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 12 [EV/AT]",
+              "iid": 15266,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15266.png",
+              "grade": "[EV/AT] Lv.12",
+              "stats": "SkillDMG +6%, EV +6.5%, AT +600"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 13 [EV/AT]",
+              "iid": 15267,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15267.png",
+              "grade": "[EV/AT] Lv.13",
+              "stats": "SkillDMG +6%, EV +7.5%, AT +650"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 14 [EV/AT]",
+              "iid": 15268,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15268.png",
+              "grade": "[EV/AT] Lv.14",
+              "stats": "SkillDMG +6%, EV +8%, AT +725"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ Lv 15 [EV/AT]",
+              "iid": 15269,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15269.png",
+              "grade": "[EV/AT] Lv.15",
+              "stats": "SkillDMG +7%, EV +8.5%, AT +800"
+            },
+            {
+              "name": "แว่นนิรภัยแอดเวนเจอร์ที่สมบูรณ์ [EV/AT]",
+              "iid": 15270,
+              "slot": "แอดเวนเจอร์ [EV]",
+              "icon": "/images/client_items/15270.png",
+              "grade": "[EV/AT] สมบูรณ์",
+              "stats": "SkillDMG +10%, EV +10%, AT +1,000"
             }
           ]
         },
