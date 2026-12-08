@@ -235,16 +235,79 @@ function showNotFoundPage(pathStr, customMsg) {
   window.scrollTo({ top: 0 });
 }
 
+function isSafeHttpUrl(urlStr) {
+  if (!urlStr) return false;
+  const trimmed = String(urlStr).trim();
+  if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return false;
+  try {
+    const u = new URL(trimmed, window.location.origin);
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch (e) {
+    return false;
+  }
+}
+
+function sanitizeLinksInSubtree(root = document) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('a[href]').forEach(a => {
+    const raw = (a.getAttribute('href') || '').trim();
+    if (!raw || raw === '#') return;
+    if (/^(javascript|data|vbscript|file):/i.test(raw) || raw.startsWith('//')) {
+      a.setAttribute('href', '#');
+      a.removeAttribute('target');
+      return;
+    }
+    try {
+      const u = new URL(raw, window.location.origin);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') {
+        a.setAttribute('href', '#');
+        a.removeAttribute('target');
+        return;
+      }
+      if (u.origin !== window.location.origin || a.getAttribute('target') === '_blank') {
+        const rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+        rel.add('noopener');
+        rel.add('noreferrer');
+        a.setAttribute('rel', Array.from(rel).join(' '));
+      }
+    } catch (e) {
+      a.setAttribute('href', '#');
+      a.removeAttribute('target');
+    }
+  });
+}
+
 function initRouter() {
+  sanitizeLinksInSubtree(document);
   window.addEventListener('popstate', handleRoute);
   window.addEventListener('hashchange', handleRoute);
+  const blockUnsafeLink = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const raw = (a.getAttribute('href') || '').trim();
+    if (/^(javascript|data|vbscript|file):/i.test(raw) || raw.startsWith('//')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return true;
+    }
+    if (!isSafeHttpUrl(raw)) {
+      e.preventDefault();
+      return true;
+    }
+    return false;
+  };
+  document.addEventListener('auxclick', blockUnsafeLink, true);
   document.addEventListener('click', (e) => {
+    if (blockUnsafeLink(e)) return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     if (a.target === '_blank' || a.hasAttribute('download')) return;
-    const href = a.getAttribute('href') || '';
+    const href = (a.getAttribute('href') || '').trim();
     if (!href.startsWith('/') || href.startsWith('//')) return;
+    try {
+      if (new URL(href, window.location.origin).origin !== window.location.origin) return;
+    } catch (err) { return; }
     if (/^\/(api|images|models|static|favicon\.ico)\b/.test(href)) return;
     e.preventDefault();
     const extraOnClick = a.getAttribute('onclick');
@@ -339,18 +402,14 @@ function handleRoute() {
     else closeEgg(true);
   } else if (rawRoute === 'guide' || rawRoute.startsWith('guide/')) {
     const chParam = rawRoute.startsWith('guide/') ? decodeURIComponent(rawRoute.slice(6)).trim() : '';
+    const targetMode = (chParam === 'leveling') ? 'leveling' : ((chParam === 'weekly' || chParam === 'dungeons') ? 'weekly' : 'quests');
+    if (STATE.guide) STATE.guide.mode = targetMode;
     showTab('guide');
-    if (chParam === 'leveling') {
-      switchGuideMode('leveling');
-    } else if (chParam === 'weekly' || chParam === 'dungeons') {
-      switchGuideMode('weekly');
-    } else if (chParam) {
-      switchGuideMode('quests');
-      if (STATE.guide) {
-        STATE.guide.activeChapter = chParam;
-        STATE.guide.expandedChapters.add(chParam);
-        renderGuide();
-      }
+    switchGuideMode(targetMode);
+    if (targetMode === 'quests' && chParam && chParam !== 'quests' && STATE.guide) {
+      STATE.guide.activeChapter = chParam;
+      STATE.guide.expandedChapters.add(chParam);
+      renderGuide();
     }
   } else if (TABS.includes(rawRoute)) {
     showTab(rawRoute);
@@ -461,13 +520,18 @@ function showTab(tabId) {
   const targetPanel = document.getElementById(`tab-${tabId}`);
   if (targetPanel) targetPanel.classList.add('active');
 
+  const expectedHref = tabId === 'home' ? '/' : '/' + tabId;
   document.querySelectorAll('.desktop-nav .nav-link').forEach(btn => {
+    const dt = btn.getAttribute('data-tab');
+    const href = btn.getAttribute('href') || '';
     const oc = btn.getAttribute('onclick') || '';
-    btn.classList.toggle('active', oc.includes(`'${tabId}'`));
+    btn.classList.toggle('active', dt ? dt === tabId : (href === expectedHref || oc.includes(`'${tabId}'`)));
   });
   document.querySelectorAll('.mobile-bottom-nav .mobile-nav-item').forEach(item => {
+    const dt = item.getAttribute('data-tab');
+    const href = item.getAttribute('href') || '';
     const oc = item.getAttribute('onclick') || '';
-    item.classList.toggle('active', oc.includes(`'${tabId}'`));
+    item.classList.toggle('active', dt ? dt === tabId : (href === expectedHref || oc.includes(`'${tabId}'`)));
   });
 
   if (tabId === 'tamers') { loadTamers(); }
@@ -1750,11 +1814,12 @@ async function openPatch(id) {
         <div class="patch-head">
           <span class="patch-kind k-${esc(a.kind)}">${esc((PATCH_KIND.find(k => k[0] === a.kind) || ['', a.kind])[1])}</span>
           <h1>${esc(a.title)}</h1>
-          <div class="muted">${esc(thDate(a.date_iso))} · ที่มา: <a href="${esc(a.url)}" target="_blank" rel="noopener">vplay.in.th</a></div>
+          <div class="muted">${esc(thDate(a.date_iso))} · ที่มา: ${isSafeHttpUrl(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">vplay.in.th</a>` : 'vplay.in.th'}</div>
         </div>
         <div class="patch-body">${a.html}</div>
       </article>
       ${nav}`;
+    sanitizeLinksInSubtree(view);
     window.scrollTo({ top: 0 });
   } catch (e) {
     view.innerHTML = `<div class="empty-note">ไม่พบแพตช์นี้ <a href="/patches" onclick="event.preventDefault(); closePatch(); navigateTo('patches')">กลับไปรายการ</a></div>`;
