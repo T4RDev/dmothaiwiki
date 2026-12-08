@@ -29,7 +29,7 @@
   async function loadData(key, path) {
     if (CACHE[key]) return CACHE[key];
     try {
-      const res = await originalFetch(path);
+      const res = await originalFetch(path, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       CACHE[key] = data;
