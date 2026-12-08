@@ -400,12 +400,13 @@ h1, h2, h3, h4, .font-heading {
 
 .filter-pill {
   background-color: var(--bg-surface);
-  color: var(--text-muted);
+  color: #cbd5e1;
   border: 1px solid var(--border-color);
   padding: 5px 12px;
   border-radius: var(--radius-full);
+  font-family: Arial, 'Leelawadee UI', 'Tahoma', sans-serif;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
@@ -1390,7 +1391,7 @@ h1, h2, h3, h4, .font-heading {
 .filter-label span { color: var(--text-sub); font-weight: 400; }
 .icon-pill { display: inline-flex; align-items: center; gap: 5px; }
 .pill-icon { width: 18px; height: 18px; object-fit: contain; }
-.filter-pill small { opacity: 0.6; font-weight: 500; }
+.filter-pill small { opacity: 0.72; font-weight: 600; }
 .pill-th { opacity: 0.7; font-weight: 400; }
 .empty-note { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-lg); }
 .empty-note.small { padding: 16px; font-size: 0.85rem; }
@@ -4092,8 +4093,9 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
 .dunit-ftab-btn {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(56, 189, 248, 0.2);
-  color: var(--text-muted);
-  font-size: 0.78rem;
+  color: #cbd5e1;
+  font-family: Arial, 'Leelawadee UI', 'Tahoma', sans-serif;
+  font-size: 0.8rem;
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 8px;
@@ -5683,9 +5685,9 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
   background: rgba(30, 41, 59, 0.8);
   border: 1px solid rgba(148, 163, 184, 0.25);
   color: #cbd5e1;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  font-family: inherit;
+  font-family: Arial, 'Leelawadee UI', 'Tahoma', sans-serif;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
@@ -6093,6 +6095,7 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
   border: 1px solid rgba(148, 163, 184, 0.22);
   background: rgba(30, 41, 59, 0.65);
   color: #cbd5e1;
+  font-family: Arial, 'Leelawadee UI', 'Tahoma', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
