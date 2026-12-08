@@ -267,6 +267,7 @@
     "413": 45189,
     "414": 71107,
     "415": 71109,
+    "486": 77020,
     "341": 30483,
     "342": 30483,
     "343": 30483,
@@ -7535,6 +7536,25 @@
       "v": 6,
       "url": "/models/seals/77017.glb",
       "nif": "Data/Digimon/Last_Evolusion_Kizuna/Last_Evolusion_Kizuna.nif"
+    },
+    "77020": {
+      "verts": 58452,
+      "tris": 97096,
+      "bytes": 4854908,
+      "textures": 5,
+      "min": [
+        -266.20612439668014,
+        90.461670840895,
+        -388.0268757277324
+      ],
+      "max": [
+        220.62267300944262,
+        777.8093852481717,
+        112.68205775133673
+      ],
+      "v": 6,
+      "url": "/models/seals/77020.glb",
+      "nif": "Data/Digimon/LilithmonX_Re/LilithmonX_re.nif"
     }
   }
 }

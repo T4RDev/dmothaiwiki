@@ -63,7 +63,7 @@ def build(dex, profiles):
         d = matcher.find(cid, names.get(cid, ""))
         p = by_slug.get(d["slug"]) if d else None
         if p:
-            return {"slug": p["slug"], "title": p["title"], "name": p.get("thai_name") or p["title"],
+            return {"slug": p["slug"], "title": p["title"], "name": p.get("thai_name") or _clean(names.get(cid, "")) or p["title"],
                     "icon": p.get("icon") or p.get("image", ""), "rank": p.get("rank", ""),
                     "rank_color": p.get("rank_color", ""), "form_th": p.get("form_th", "")}
         from thai_client_apply import ClientEvo

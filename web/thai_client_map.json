@@ -1,6 +1,8 @@
 {
   "_help": "จับคู่ ID ดิจิมอนในไคลเอนต์เซิฟไทย (digimonname_str) -> ชื่อหน้าใน dmowiki ใช้เมื่อจับคู่อัตโนมัติไม่ได้หรือจับผิด",
   "69009": "Abbadomon",
+  "77009": "Omegamon X Extreme",
+  "77020": "Lilithmon X (Awaken)",
   "77022": "Abbadomon Core",
   "52156": "MetalTyrannomon",
   "63011": "Gankoomon",
@@ -58,5 +60,7 @@
   "41057": "Tylomon",
   "51049": "Argomon (Ultimate)",
   "61052": "Argomon (Mega)",
-  "77010": "Goddramon"
+  "77010": "Goddramon",
+  "45188": "Deadly Axemon",
+  "45189": "SkullKnightmon"
 }

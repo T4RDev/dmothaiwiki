@@ -99,6 +99,17 @@ if patch_arch_idx.exists():
             p_items.append(item)
         (DATA_DIR / "patches.json").write_text(json.dumps(p_items, ensure_ascii=False), encoding="utf-8")
         print(f"  -> Wrote data/patches.json ({len(p_items)} articles with valid IDs)")
+        patch_html_dir = DATA_DIR / "patches"
+        patch_html_dir.mkdir(parents=True, exist_ok=True)
+        import shutil
+        copied_html = 0
+        for hp in patch_arch_idx.parent.glob("*.html"):
+            dst_hp = patch_html_dir / hp.name
+            if not dst_hp.exists() or dst_hp.stat().st_size != hp.stat().st_size:
+                shutil.copy2(hp, dst_hp)
+                copied_html += 1
+        if copied_html:
+            print(f"  -> Synced {copied_html} patch HTML files into data/patches/")
     except Exception as e:
         print(f"  [WARN] Failed to load patch archive index: {e}")
         (DATA_DIR / "patches.json").write_text("[]", encoding="utf-8")

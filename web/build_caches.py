@@ -51,12 +51,15 @@ def build_all_caches():
     except Exception as e:
         print(f"       -> [ERROR] Decks failed: {e}")
 
-    # 3. Dungeons Cache
+    # 3. Dungeons & NPC Exchanges Cache
     try:
         print("[CACHE] 3/7 Building Dungeons cache...")
+        import dungeons_client
         dg = build_dungeons()
         (WEB / "dungeons_client_cache.json").write_text(json.dumps(dg, ensure_ascii=False), encoding="utf-8")
-        print(f"       -> Done! {len(dg)} client dungeons cached.")
+        ex = {str(k): v for k, v in dungeons_client.EXCHANGES.items()}
+        (WEB / "npc_exchanges_cache.json").write_text(json.dumps(ex, ensure_ascii=False), encoding="utf-8")
+        print(f"       -> Done! {len(dg)} client dungeons & {len(ex)} NPC exchange tables cached.")
     except Exception as e:
         print(f"       -> [ERROR] Dungeons failed: {e}")
 
