@@ -161,10 +161,10 @@ CHAPTER_MAP_SPECS = [
             ("ดาร์คทาวเวอร์ (ดินแดนต้องห้าม)", "/images/maps/westerntown_darktower_zone.png", lambda q: "ดาร์คทาวเวอร์" in q["raw_map_name"]),
             ("เขาวงกตดิจิมอน (ทางเข้า)", "/images/maps/digimon_labyrinth_field_zone.png", lambda q: q["raw_map_name"] == "เขาวงกตดิจิมอน"),
             ("เขาวงกตดิจิมอน ชั้น B2", "/images/maps/digimon_labyrinth_field_zone.png", lambda q: "เขาวงกตดิจิมอน" in q["raw_map_name"] and any(k in q["raw_map_name"] for k in ["B2", "b2"])),
-            ("เขาวงกตดิจิมอน ชั้น 1 (F1)", "/images/maps/labyrinth_01_zone.png", lambda q: "เขาวงกตดิจิมอน F1" in q["raw_map_name"]),
-            ("เขาวงกตดิจิมอน ชั้น 2 (F2)", "/images/maps/labyrinth_02_zone.png", lambda q: "เขาวงกตดิจิมอน F2" in q["raw_map_name"]),
-            ("เขาวงกตดิจิมอน ชั้น 3 (F3)", "/images/maps/labyrinth_03_zone.png", lambda q: "Maze 3F" in q["raw_map_name"] or "เขาวงกตดิจิมอน F3" in q["raw_map_name"]),
-            ("เขาวงกตดิจิมอน ชั้น 4 (F4)", "/images/maps/labyrinth_04_zone.png", lambda q: "Maze 4F" in q["raw_map_name"] or "เขาวงกตดิจิมอน F4" in q["raw_map_name"]),
+            ("เขาวงกตดิจิมอน ชั้น 1 (F1)", "/images/maps/labyrinth_01_mini.png", lambda q: "เขาวงกตดิจิมอน F1" in q["raw_map_name"]),
+            ("เขาวงกตดิจิมอน ชั้น 2 (F2)", "/images/maps/labyrinth_02_mini.png", lambda q: "เขาวงกตดิจิมอน F2" in q["raw_map_name"]),
+            ("เขาวงกตดิจิมอน ชั้น 3 (F3)", "/images/maps/labyrinth_03_mini.png", lambda q: "Maze 3F" in q["raw_map_name"] or "เขาวงกตดิจิมอน F3" in q["raw_map_name"]),
+            ("เขาวงกตดิจิมอน ชั้น 4 (F4)", "/images/maps/labyrinth_04_mini.png", lambda q: "Maze 4F" in q["raw_map_name"] or "เขาวงกตดิจิมอน F4" in q["raw_map_name"]),
         ]
     },
     # 3. Glacier
@@ -198,7 +198,7 @@ CHAPTER_MAP_SPECS = [
             ("พื้นที่อารยธรรมที่สูญหาย", "/images/maps/1303_zone.png", lambda q: "พื้นที่อารยธรรมที่สูญหาย" in q["raw_map_name"]),
             ("ซากอารยธรรมโบราณแห่งความลับ", "/images/maps/1304_mini.png", lambda q: "ซากอารยธรรมโบราณ" in q["raw_map_name"]),
             ("ชายฝั่งเกาะไฟล์", "/images/maps/1305_zone.png", lambda q: "ชายฝั่งเกาะไฟล์" in q["raw_map_name"]),
-            ("ภูเขาอินฟินิตี้", "/images/maps/1311_zone.png", lambda q: any(k in q["raw_map_name"] for k in ["หุบเขานิรันดร์", "ภูเขาอินฟินิตี้"])),
+            ("ภูเขาอินฟินิตี้", "/images/maps/1306_zone.png", lambda q: any(k in q["raw_map_name"] for k in ["หุบเขานิรันดร์", "ภูเขาอินฟินิตี้"])),
             ("รอยร้าวของเดวีมอน", "/images/maps/1309_mini.png", lambda q: "รอยร้าวของเดวีมอน" in q["raw_map_name"]),
         ]
     },

@@ -5696,7 +5696,7 @@ function renderWeeklyDungeonsGuide() {
             <!-- Left Column: Map Preview & Access Info -->
             <div class="leveling-map-box">
               <div class="leveling-map-thumb-wrap" data-map-name="${esc(d.map_name)}" data-map-image="${esc(d.map_image)}" onclick="openGuideMapByElem(this); event.stopPropagation();" title="กดเพื่อดูรูปแผนที่ขนาดใหญ่">
-                <img src="${d.map_image}" class="leveling-map-thumb-img" alt="${esc(d.map_name)}" onerror="this.src='/images/maps/105_zone.png';">
+                <img src="${d.map_image}" class="leveling-map-thumb-img" alt="${esc(d.map_name)}" onerror="if(!this.dataset.cdn){this.dataset.cdn='1';this.src='https://pub-f7d271edf6e24f25b6b06f2767a3dfe3.r2.dev${d.map_image}';}else{this.src='/images/maps/105_zone.png';}">
                 <div class="leveling-map-thumb-overlay">
                   <img src="/images/ui/ui_map.png" class="stat-icon-inline" alt="" style="width: 14px; height: 14px; vertical-align: middle;"> คลิกเพื่อซูมรูปแผนที่
                 </div>
