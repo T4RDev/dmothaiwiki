@@ -38,7 +38,7 @@ const STATE = {
     weeklyData: null,
     weeklyActiveCat: 'all',
     weeklySearchQuery: '',
-    expandedWeekly: new Set(['kimeramon_dungeon', 'blackmetal_dungeon', 'susanoomon_dungeon', 'royal_base_hard', 'dark_web', 'neverland_eosmon', 'nightmare_dungeon', 'digimon_arena'])
+    expandedWeekly: new Set(['kimeramon_easy', 'kimeramon_hard', 'blackmetal_dungeon', 'susanoomon_dungeon', 'royal_base_hard', 'dark_web', 'neverland_eosmon', 'nightmare_dungeon', 'shop_district_easy', 'shop_district_hard', 'digimon_arena_normal', 'digimon_arena_hard'])
   }
 };
 
