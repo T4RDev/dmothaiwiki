@@ -57,3 +57,5 @@ output/images/quickmenu_dump/
 Thumbs.db
 .vscode/
 .idea/
+.auto_deploy.lock
+auto_deploy.log
