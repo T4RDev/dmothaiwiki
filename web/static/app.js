@@ -5677,9 +5677,11 @@ function renderWeeklyDungeonsGuide() {
                 <span style="font-size: 1.18rem; font-weight: 800; color: #fff;">${esc(d.name)}</span>
               </div>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+                ${d.party_badge ? `<span class="badge" style="background: rgba(56,189,248,0.18); color: #38bdf8; border-color: rgba(56,189,248,0.4); font-weight: 700;">${esc(d.party_badge)}</span>` : ''}
+                ${d.ticket_badge ? `<span class="badge" style="background: ${d.uses_ticket ? 'rgba(245,158,11,0.18)' : 'rgba(16,185,129,0.18)'}; color: ${d.uses_ticket ? '#fbbf24' : '#34d399'}; border-color: ${d.uses_ticket ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.45)'}; font-weight: 700;">${esc(d.ticket_badge)}</span>` : ''}
                 ${d.monster_level ? `<span class="badge" style="background: rgba(168,85,247,0.2); color: #d8b4fe; border-color: rgba(168,85,247,0.4); font-weight: 700;">${esc(d.monster_level)}</span>` : ''}
-                <span class="badge" style="background: rgba(239,68,68,0.18); color: #f87171; border-color: rgba(239,68,68,0.4); font-weight: 700;">เลเวลดิจิมอนที่ต้องใช้: ${esc(d.min_entry_level || d.level_recommended)}</span>
-                <span style="font-size: 0.82rem; color: var(--text-muted);">${esc(d.sub_name)} · โหมด: <strong style="color: #f1f5f9;">${esc(d.party_size)}</strong></span>
+                <span class="badge" style="background: rgba(239,68,68,0.18); color: #f87171; border-color: rgba(239,68,68,0.4); font-weight: 700;">เลเวลดิจิมอน: ${esc(d.min_entry_level || d.level_recommended)}</span>
+                <span style="font-size: 0.82rem; color: var(--text-muted);">${esc(d.sub_name)}</span>
               </div>
             </div>
           </div>
@@ -5709,7 +5711,9 @@ function renderWeeklyDungeonsGuide() {
                   <div style="color: #cbd5e1; margin-top: 2px; font-size: 0.8rem; line-height: 1.4;">${esc(d.ticket_requirement)}</div>
                 </div>
               </div>
-              <div style="font-size: 0.8rem; color: #94a3b8; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 8px 10px; line-height: 1.45;">
+              <div style="font-size: 0.8rem; color: #94a3b8; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 8px 10px; line-height: 1.55;">
+                <strong style="color: #38bdf8;">โหมดผู้เล่น:</strong> ${esc(d.party_size)}<br>
+                ${d.time_limit ? `<strong style="color: #fbbf24;">จำกัดเวลา:</strong> ${esc(d.time_limit)}<br>` : ''}
                 <strong style="color: #38bdf8;">บอสประจำดันเจี้ยน:</strong> ${esc(d.boss_name)}<br>
                 <strong style="color: #a78bfa;">การรีเซ็ต:</strong> รีเซ็ตโควต้ารายสัปดาห์ (ทุกวันอังคารหลังเซิร์ฟเวอร์ปิดปรับปรุง)
               </div>
