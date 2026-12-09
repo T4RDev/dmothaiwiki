@@ -288,12 +288,13 @@ def build_eggs(dex, conn):
     # (Gabumon = "กาบูมอน" 31138 + "กาบูมอน[เครสการูรูมอน]" 33082). dmowiki's eggs only add drops, mall boxes and
     # screenshots to the client egg they belong to.
     try:
-        from egg_client import ClientLines, egg_table, egg_label
+        from egg_client import ClientLines, egg_table, egg_label, cashshop_and_reinforced
         CL = ClientLines(dex)
         table = egg_table(CL)
+        cs_map, reinf_map = cashshop_and_reinforced(CL, table) if table else ({}, {})
     except Exception as ex:
         print("[WARN] client egg table unavailable:", ex)
-        CL, table = None, {}
+        CL, table, cs_map, reinf_map = None, {}, {}, {}
     if CL and table:
         client = {}                      # slug -> [base ids]
         for base in sorted(table):
@@ -460,99 +461,69 @@ def build_eggs(dex, conn):
             elif any(title_raw.startswith(b) for b in ('shoutmon', 'ballistamon', 'mailbirdramon', 'greymon (c)')):
                 jog = True
 
-        # สร้างข้อมูลไข่มอลล์ / อีเวนต์ (เซิร์ฟเวอร์ไทย CrackDMO)
-        fam = {"aquatic": "water", "insectoid": "insect", "rock": "universal"}.get((typ or "").lower(), (typ or "universal").lower())
-        if fam not in ('dragon', 'beast', 'devil', 'bird', 'plant', 'fire', 'insect', 'water', 'mutant', 'universal'):
-            fam = "universal"
-        # the client's own egg icons: plain / Lv.3 = icon, Lv.4 = icon + 16, Lv.5 = icon + 32
+        # ข้อมูลไข่มอลล์ / ไข่เสริมพลังจริงจากไคลเอนต์เซิร์ฟเวอร์ไทย (cashshop_digimon/packages.bin + evodigitama.json)
         tic = type_icon.get(typ)
-        lv_icon = {3: (CL.icon_file(tic) if tic else "") or f"/images/client_items/egg_reinforced_lv3_{fam}.png",
-                   4: (CL.icon_file(tic + 16) if tic else "") or f"/images/client_items/egg_reinforced_lv4_{fam}.png",
-                   5: (CL.icon_file(tic + 32) if tic else "") or f"/images/client_items/egg_reinforced_lv5_{fam}.png"}
+        base_id = e.get("_base")
+        cs_item = cs_map.get(base_id) if base_id else None
+        re_items = reinf_map.get(base_id, {}) if base_id else {}
+        lv_icon = {
+            lv: (CL.icon_file(re_items[lv]["icon_id"]) if (CL and lv in re_items and re_items[lv].get("icon_id"))
+                 else (CL.icon_file((tic or 0) + (lv - 3) * 16) if (CL and tic) else ""))
+            for lv in (3, 4, 5)
+        }
         digi_name_th = d.get("thai_name") or d["title"]
 
         mall_eggs = []
+        in_cashshop = False
         if not spirit:
-            if jog:
-                mall_eggs = [
-                    {
-                        "level": 4,
-                        "name_th": f"ไข่ดิจิมอนโจเกรสเสริมพลัง ระดับ 4 [{digi_name_th}]",
-                        "name_en": f"Jogress Reinforced Mercenary DigiEgg Lv.4 [{d['title']}]",
-                        "icon": "/images/client_items/egg_jogress_lv4_large.png",
-                        "tag": "Lv.4 โจเกรส",
-                        "tag_class": "jogress lv4",
-                        "desc": "ไข่ดิจิมอนสายโจเกรส ใส่ดาต้าสำเร็จ 4 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว ~110% - 125%)",
-                        "is_jogress": True,
-                    },
-                    {
-                        "level": 5,
-                        "name_th": f"ไข่ดิจิมอนโจเกรสเสริมพลัง ระดับ 5 [{digi_name_th}]",
-                        "name_en": f"Jogress Reinforced Mercenary DigiEgg Lv.5 [{d['title']}]",
-                        "icon": "/images/client_items/egg_jogress_lv5_large.png",
-                        "tag": "Lv.5 โจเกรส",
-                        "tag_class": "jogress lv5",
-                        "desc": "ไข่ดิจิมอนสายโจเกรส ใส่ดาต้าสำเร็จ 5 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว 125% ขึ้นไป · ขนาดใหญ่สุด)",
-                        "is_jogress": True,
-                    },
-                    {
-                        "level": 45,
-                        "name_th": "ไข่สุ่มดิจิทามะโจเกรสลึกลับ [ระดับ 4-5]",
-                        "name_en": "Mystery Jogress Reinforced DigiEgg [Lv.4-5]",
-                        "icon": "/images/client_items/egg_jogress_lv4.png",
-                        "tag": "สุ่ม 4-5 โจเกรส",
-                        "tag_class": "jogress lv45",
-                        "desc": "สุ่มรับไข่ดิจิมอนโจเกรสเสริมพลัง ระดับ 4 หรือ ระดับ 5 แบบสุ่มตัว",
-                        "is_jogress": True,
-                    },
-                ]
-            else:
-                mall_eggs = [
-                    {
-                        "level": 3,
-                        "name_th": f"ไข่ดิจิมอนเสริมพลัง ระดับ 3 [{digi_name_th}]",
-                        "name_en": f"Reinforced Mercenary DigiEgg Lv.3 [{d['title']}]",
-                        "icon": lv_icon[3],
-                        "tag": "Lv.3 (3/5)",
-                        "tag_class": "lv3",
-                        "desc": "ใส่ดาต้าสำเร็จ 3 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว ~85% - 100%)",
+            if cs_item and CL:
+                cs_ic = CL.icon_file(cs_item["icon_id"]) or lv_icon.get(5, "")
+                in_cashshop = True
+                mall_eggs.append({
+                    "level": 35,
+                    "name_th": cs_item["name"],
+                    "name_en": f"Cash Shop Mercenary DigiEgg [{d['title']}]",
+                    "icon": cs_ic,
+                    "tag": "ไข่มอลล์ (3-5)",
+                    "tag_class": "jogress lv5" if cs_item["id"] == 8500 else "lv4",
+                    "desc": cs_item["desc"] or "ไอเทมแคชชอปเซิร์ฟไทย สุ่มรับไข่เสริมพลังระดับ 3 ถึง 5",
+                    "is_jogress": False,
+                    "is_cashshop": True,
+                })
+            lv_desc = {
+                3: "ใส่ดาต้าสำเร็จ 3 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว ~85% - 100%)",
+                4: "ใส่ดาต้าสำเร็จ 4 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว ~110% - 125%)",
+                5: "ใส่ดาต้าสำเร็จ 5 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว 125% ขึ้นไป · ขนาดใหญ่สุด)",
+            }
+            for lv in (3, 4, 5):
+                ri = re_items.get(lv)
+                if not ri and not cs_item:
+                    continue
+                if ri or cs_item:
+                    name_th = ri["name"] if ri else f"{digi_name_th} ดิจิทามะระดับ {lv}"
+                    mall_eggs.append({
+                        "level": lv,
+                        "name_th": name_th,
+                        "name_en": f"Reinforced Mercenary DigiEgg Lv.{lv} [{d['title']}]",
+                        "icon": lv_icon[lv],
+                        "tag": f"Lv.{lv} ({lv}/5)",
+                        "tag_class": f"lv{lv}",
+                        "desc": lv_desc[lv],
                         "is_jogress": False,
-                    },
-                    {
-                        "level": 4,
-                        "name_th": f"ไข่ดิจิมอนเสริมพลัง ระดับ 4 [{digi_name_th}]",
-                        "name_en": f"Reinforced Mercenary DigiEgg Lv.4 [{d['title']}]",
-                        "icon": lv_icon[4],
-                        "tag": "Lv.4 (4/5)",
-                        "tag_class": "lv4",
-                        "desc": "ใส่ดาต้าสำเร็จ 4 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว ~110% - 125%)",
-                        "is_jogress": False,
-                    },
-                    {
-                        "level": 5,
-                        "name_th": f"ไข่ดิจิมอนเสริมพลัง ระดับ 5 [{digi_name_th}]",
-                        "name_en": f"Reinforced Mercenary DigiEgg Lv.5 [{d['title']}]",
-                        "icon": lv_icon[5],
-                        "tag": "Lv.5 (5/5)",
-                        "tag_class": "lv5",
-                        "desc": "ใส่ดาต้าสำเร็จ 5 ขั้น การันตีฟักสำเร็จ 100% (ขนาดตัว 125% ขึ้นไป · ขนาดใหญ่สุด)",
-                        "is_jogress": False,
-                    },
-                ]
+                        "is_cashshop": False,
+                    })
 
+        real_lvs = sorted({m["level"] for m in mall_eggs if m["level"] in (3, 4, 5)}) or list(levels)
         tags = []
         if e["drops"]:
             tags.append("drop")
         else:
             tags.append("nodrop")
-        if mall_eggs:
+        if in_cashshop or e["boxes"]:
             tags.append("mall")
         if jog:
             tags.append("jogress")
-            tags += ["lv4", "lv5"]
-        else:
-            tags += ["lv3", "lv4", "lv5"]
-        tags += [f"lv{lv}" for lv in levels]
+        tags += [f"lv{lv}" for lv in sorted(set(levels) | set(real_lvs))]
         si = spirit_info(dex, d) if spirit else None
         # the line shown for the egg: its named line, else (Dracomon "Blue") the first step of the client line
         first = chain[0] if chain else None
@@ -592,6 +563,7 @@ def build_eggs(dex, conn):
             "levels": levels, "tags": tags, "spirit": spirit,
             "spirit_info": si,
             "is_jogress": jog,
+            "in_cashshop": in_cashshop,
             "mall_eggs": mall_eggs,
             "hatchable": e["hatchable"] or bool(e["drops"]) or bool(e["boxes"]) or bool(mall_eggs),
             "drops": [{**x, "monster_slug": (dex.by_key.get(norm(x["monster"])) or {}).get("slug", ""),

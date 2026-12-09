@@ -1512,14 +1512,11 @@ function eggTags(e) {
   } else {
     if (e.drops && e.drops.length) t.push('<span class="egg-tag drop">ดรอปตามแมพ</span>');
     else t.push('<span class="egg-tag nodrop">ไม่ดรอปตามแมพ</span>');
-    if (e.is_jogress) {
-      t.push('<span class="egg-tag jogress-badge">ไข่โจเกรส</span>');
-      t.push('<span class="egg-tag lv lv4">โจเกรส 4/5</span>');
-      t.push('<span class="egg-tag lv lv5">โจเกรส 5/5</span>');
-    } else {
-      t.push('<span class="egg-tag lv lv3">มอลล์ 3/5</span>');
-      t.push('<span class="egg-tag lv lv4">มอลล์ 4/5</span>');
-      t.push('<span class="egg-tag lv lv5">มอลล์ 5/5</span>');
+    if (e.is_jogress) t.push('<span class="egg-tag jogress-badge">ไข่โจเกรส</span>');
+    if (e.in_cashshop) t.push('<span class="egg-tag lv lv4">ไข่มอลล์</span>');
+    const lvs = (e.mall_eggs || []).map(b => b.level).filter(l => l === 3 || l === 4 || l === 5);
+    for (const lv of [...new Set(lvs)]) {
+      t.push(`<span class="egg-tag lv lv${lv}">ระดับ ${lv}/5</span>`);
     }
   }
   return t.join('');
@@ -1656,21 +1653,21 @@ function openEgg(key) {
         : `<div class="muted">${e.spirit ? 'ได้จากระบบสปิริต ไม่ได้ดรอปเป็นไข่' : 'ไข่ใบนี้ไม่มีดรอปตามแมพ ได้จากมอลล์ อีเวนต์ หรือเควสเท่านั้น'}</div>`}
           </div>
           <div class="panel"${e.spirit ? ' style="display:none"' : ''}>
-            <h3 class="panel-title"><img src="/images/ui/ui_shop.png" class="btn-game-icon" alt=""> ไข่มอลล์ / อีเวนต์ <span>${e.is_jogress ? 'ไข่โจเกรสเสริมพลัง (Lv.4 · Lv.5)' : 'ไข่เสริมพลัง (3/5 · 4/5 · 5/5)'}</span></h3>
+            <h3 class="panel-title"><img src="/images/ui/ui_shop.png" class="btn-game-icon" alt=""> ไข่มอลล์ / ไข่เสริมพลัง <span>${e.in_cashshop ? 'มีขายในแคชชอป + ระดับ 3-5' : 'จากกิจกรรม / กล่องสุ่ม (ไม่มีขายตรงในมอลล์)'}</span></h3>
             ${(e.mall_eggs && e.mall_eggs.length) ? `<div class="egg-boxes">${e.mall_eggs.map(b => `
-              <div class="egg-box ${b.is_jogress ? 'egg-box-jogress' : ''}">
-                <img src="${esc(b.icon)}" alt="" style="width:44px; height:44px; object-fit:contain; border-radius:8px;" onerror="this.src='/images/client_items/egg_reinforced_lv5_universal.png'">
+              <div class="egg-box ${b.is_cashshop ? 'egg-box-jogress' : ''}">
+                <img src="${esc(b.icon)}" alt="" style="width:44px; height:44px; object-fit:contain; border-radius:8px;" onerror="this.src='/images/client_items/icon_2251.png'">
                 <div style="flex:1">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                    <strong style="color:${b.is_jogress ? '#d8b4fe' : '#f8fafc'}; font-size:0.88rem;">${esc(b.name_th)}</strong>
+                    <strong style="color:${b.is_cashshop ? '#d8b4fe' : '#f8fafc'}; font-size:0.88rem;">${esc(b.name_th)}</strong>
                     <span class="egg-tag ${esc(b.tag_class || 'lv')}">${esc(b.tag)}</span>
                   </div>
                   <div class="muted" style="font-size:0.75rem; margin-top:2px;">${esc(b.name_en)}</div>
                   <div style="font-size:0.78rem; color:#94a3b8; margin-top:4px; line-height:1.35;">${esc(b.desc)}</div>
                 </div>
               </div>`).join('')}</div>
-              <div class="egg-hint"><strong>ไข่เสริมพลัง</strong>: ใส่ดาต้ามาให้แล้ว การันตีฟักสำเร็จ 100% ไม่ต้องลุ้นและไม่ต้องใช้ Hatch Backup</div>`
-        : '<div class="muted">ไม่มีข้อมูลไข่มอลล์</div>'}
+              <div class="egg-hint"><strong>ไข่เสริมพลัง (ระดับ 3-5)</strong>: ใส่ดาต้ามาให้แล้ว การันตีฟักสำเร็จ 100% ไม่ต้องลุ้นและไม่ต้องใช้ Hatch Backup</div>`
+        : '<div class="muted">ไม่มีข้อมูลไข่มอลล์หรือไข่เสริมพลังในไคลเอนต์</div>'}
           </div>
         </div>
       </div>`;

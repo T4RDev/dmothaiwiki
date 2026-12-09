@@ -231,3 +231,124 @@ def egg_label(item_name, base_name):
         return m.group(1).strip()
     lead = re.sub(r"\s", "", s)
     return "" if (not lead or lead == re.sub(r"\s", "", base_name)) else s.strip()
+
+
+def _strip_egg_item(nm):
+    s = (nm or "").replace("\n", " ").strip()
+    s = re.sub(r"^.*?\(ไข่มอลล์[^)]*\)\s*[-–]?\s*", "", s)
+    s = re.sub(r"^(?:เมอร์[เชซ]นารี\s*)?ดิจิทามะ\s*[-–]?\s*", "", s)
+    s = re.sub(r"\s*(?:เมอร์[เชซ]นารี\s*)?ดิจิทามะ.*$", "", s)
+    s = re.sub(r"\s*ระดับ\s*\d+(?:\s*[-~]\s*\d+)?.*$", "", s)
+    return re.sub(r"\s+", " ", s).strip(" -–")
+
+
+def _norm_egg_th(s):
+    s = (s or "").replace("ฺ", "").replace("์", "").replace(" ", "").replace("-", "").lower()
+    s = s.replace("ม่อน", "มอน").replace("[", "(").replace("]", ")")
+    s = s.replace("มิลลิเนียมมอน", "มิลเลนเนียม").replace("มิลเลเนียมมอน", "มิลเลนเนียม").replace("มอนมอน", "มอน")
+    return s
+
+
+def _clean_desc(d):
+    s = re.sub(r"@<[^>]+>", "", (d or "")).replace("</tc>", "").replace("\n", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def cashshop_and_reinforced(lines, table):
+    """Real Thai client per-base Cash Shop items (cashshop_digimon/packages.bin) + Reinforced Lv.3/4/5 eggs (evodigitama.json)."""
+    import json
+    import struct
+    import thai_client_evo as E
+
+    items = lines.E.items()
+    p = E.CRACK / "out_json" / "table" / "evodigitama.json"
+    rows = json.loads(p.read_text(encoding="utf-8"))["rows"] if p.exists() else []
+
+    # 1. Real Reinforced Lv.3/4/5 items per base ID from evodigitama.json
+    reinforced = {}
+    for r in rows:
+        iid, base = _u32(r[0], r[1]), _u32(r[2], r[3])
+        if 76000 <= base < 77000 or base not in table:
+            continue
+        it = items.get(iid)
+        if not it:
+            continue
+        nm = _clean(it["name"])
+        if any(bad in nm for bad in ("กิจกรรม", "ทดสอบ", "Test")):
+            continue
+        m = re.search(r"ระดับ\s*([345])(?!\s*[-~])", nm)
+        if not m:
+            continue
+        lv = int(m.group(1))
+        cur = reinforced.setdefault(base, {}).get(lv)
+        if cur is None or len(nm) < len(cur["name"]):
+            reinforced[base][lv] = {
+                "id": iid,
+                "name": re.sub(r"\s*\[(?:ร่าง)?(?:เต็มวัย|สมบูรณ์|สุดยอด|วัยทารก)[^\]]*\]", "", nm).strip(),
+                "icon_id": it["icon_id"],
+                "desc": _clean_desc(it["desc"]),
+            }
+
+    # 2. Actual Cash Shop single-egg items in cashshop_digimon.bin & cashshop_packages.bin
+    cs_ids = set()
+    for fname in ("cashshop_digimon.bin", "cashshop_packages.bin"):
+        bp = E.CRACK / "out_decrypted" / "data" / "bin" / "table" / fname
+        if not bp.exists():
+            continue
+        raw = bp.read_bytes()
+        for off in range(4, len(raw) - 3, 2):
+            v = struct.unpack_from("<I", raw, off)[0]
+            if v in items:
+                cs_ids.add(v)
+
+    base_by_k = {}
+    for b, t in table.items():
+        base_by_k.setdefault(_norm_egg_th(_strip_egg_item(t["name"])), []).append(b)
+        k2 = _norm_egg_th(_strip_egg_item(lines.names.get(b, "")))
+        if k2:
+            base_by_k.setdefault(k2, []).append(b)
+
+    EXACT_KEY = {
+        "เอ็กซวีมอน": "วีมอน",
+        "ดราโคมอนบลู": "ดราโคมอน(ฟา)",
+        "ดราโคมอนกรีน": "ดราโคมอน(เขียว)",
+        "โอทามามอนเมอรเชนารี": "โอทามะมอน",
+        "สึไกมอน": "สึไกมอน(เดมอน)",
+        "เชนวูมอน": "เชนวูมอน",
+        "จินลอนมอน": "จินลอนมอน",
+    }
+
+    cashshop = {}
+    for iid in sorted(cs_ids):
+        it = items[iid]
+        nm = _clean(it["name"])
+        if "ดิจิทามะ" not in nm and "(ไข่มอลล์)" not in nm:
+            continue
+        if any(x in nm for x in ("สุ่ม", "แบ็คอัพ", "เซ็ทฟักไข่", "แพ็คเกจ", "ก้าวข้ามขีดจำกัด")):
+            continue
+        k = _norm_egg_th(_strip_egg_item(nm))
+        if k == "พัลมอน(โทเกมอน)":
+            hits = [b for b in table if b in (31041, 32041)]
+        elif k == "ดราโคมอนบลู":
+            hits = [b for b in table if b == 31014]
+        elif k == "ดราโคมอนกรีน":
+            hits = [b for b in table if b == 32014]
+        elif k == "เอ็กซวีมอน":
+            hits = [b for b in table if b == 31008]
+        elif k == "โอทามามอนเมอรเชนารี":
+            hits = [b for b in table if b == 35143]
+        elif k == "แบล็คอากูมอน(มิลเลนเนียม)":
+            hits = [b for b in table if b == 31044]
+        else:
+            hits = base_by_k.get(k) or base_by_k.get(EXACT_KEY.get(k, ""), [])
+        for b in hits:
+            # Avoid matching 31019 Salamon's generic name onto Salamon(Silphymon) or BlackGatomon when item explicitly names line
+            cur = cashshop.get(b)
+            if cur is None or iid < cur["id"]:
+                cashshop[b] = {
+                    "id": iid,
+                    "name": nm,
+                    "icon_id": it["icon_id"],
+                    "desc": _clean_desc(it["desc"]),
+                }
+    return cashshop, reinforced
