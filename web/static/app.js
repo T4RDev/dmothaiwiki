@@ -1642,7 +1642,6 @@ function openEgg(key) {
           <div class="egg-row"><span class="egg-lab">ดาต้าที่ใช้ฟัก</span>${eggData(e, true)}</div>`}
           ${e.data_type ? '<div class="egg-hint">ต้องใส่ดาต้าอย่างน้อย 3 ขั้นถึงจะฟักได้ แต่ละขั้นมีโอกาสล้มเหลว (ใช้ Hatch Backup กันไข่แตก)</div>' : ''}
           ${e.chain && e.chain.length ? `<div class="egg-row" style="margin-top:10px"><span class="egg-lab">วิวัฒนาการสายนี้</span></div>${eggChain(e)}` : ''}
-          ${e.hatch_shot ? `<img class="egg-shot" src="${esc(e.hatch_shot)}" alt="หน้าจอฟักไข่" onerror="this.style.display='none'">` : ''}
         </div>
         <div>
           ${e.spirit ? spiritPanel(e) : ''}

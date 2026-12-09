@@ -588,7 +588,7 @@ def build_eggs(dex, conn):
             "data_th": DATA_TH.get(typ, typ),
             "data_item": f"{typ} Low Class DATA" if typ else "",
             "data_icon": (dex.icon_for(f"{typ} Low Class Data", [], ("",)) if typ else ""),
-            "hatch_shot": _line_shot(dex, d["title"], [e["line"]] + e.get("_aka", [])),
+            "hatch_shot": "",
             "levels": levels, "tags": tags, "spirit": spirit,
             "spirit_info": si,
             "is_jogress": jog,
