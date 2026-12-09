@@ -327,3 +327,60 @@ class ClientRide:
             p["can_ride"] = "No"
             p["ride_items"] = []
             p["ride_source"] = ""
+
+
+_STAGE_NAME = {
+    "In-Training": "อินเทรนนิ่ง", "Baby": "ทารก", "Rookie": "รุคกี้", "Rookie X": "รุคกี้ X",
+    "Champion": "แชมเปี้ยน", "Champion X": "แชมเปี้ยน X", "Ultimate": "อัลติเมท", "Ultimate X": "อัลติเมท X",
+    "Mega": "เมก้า", "Mega X": "เมก้า X", "Side Mega": "เมก้า (สายรอง)",
+    "Burst Mode": "เบิร์สโหมด", "Burst Mode X": "เบิร์สโหมด X", "Jogress": "โจเกรส", "Jogress X": "โจเกรส X",
+    "Armor": "อาร์เมอร์", "Variant": "วาเรียนท์", "H-Hybrid": "ไฮบริด (H)", "B-Hybrid": "ไฮบริด (B)",
+    "A-Hybrid": "ไฮบริด (A)", "Z-Hybrid": "ไฮบริด (Z)",
+}
+
+
+def apply_client_names(digimon_list):
+    """Set thai_name strictly from the Thai client's digimonname_str.json whenever a playable match exists."""
+    from collections import Counter
+    import thai_client_evo as E
+    try:
+        dn = E.digimon_names()
+    except Exception:
+        return
+    raw = {}
+    for p in digimon_list:
+        cid = p.get("client_id")
+        if cid and cid in dn:
+            cn = re.sub(r"\s*ดิจิมอนใหม่\s*", "", dn[cid]).strip()
+            if cn and not cn.startswith("กำจัด"):
+                raw[p["slug"]] = cn
+    pass1 = {}
+    for p in digimon_list:
+        s = p["slug"]
+        cn = raw.get(s)
+        if not cn:
+            continue
+        t = p.get("title", "")
+        if ("Awaken" in t or str(p.get("client_id", "")).startswith("67")) and "อะเวคเค่น" not in cn and "ชิน" not in cn:
+            cn = f"{cn} (อะเวคเค่น)"
+        elif "Jogress" in t and "โจเกรส" not in cn:
+            cn = f"{cn} (โจเกรส)"
+        elif "Fusion" in t and "ฟิวชั่น" not in cn:
+            cn = f"{cn} (ฟิวชั่น)"
+        elif "Original" in t and "ออริจินัล" not in cn:
+            cn = f"{cn} (ออริจินัล)"
+        elif "King Ver." in t:
+            cn = f"{cn} (คิง)"
+        pass1[s] = cn
+    counts = Counter(pass1.values())
+    for p in digimon_list:
+        s = p["slug"]
+        cn = pass1.get(s)
+        if not cn:
+            continue
+        if counts[cn] > 1 and s not in ("OuRyumon", "OuRyuumon") and not any(w in cn for w in ("แชมเปี้ยน", "อัลติเมท", "เมก้า", "รุคกี้", "ร่าง")):
+            st = _STAGE_NAME.get(p.get("form", ""), "")
+            if st:
+                cn = f"{cn} ({st})"
+        p["thai_name"] = cn
+        p["thai_name_unofficial"] = False

@@ -31,7 +31,7 @@ except Exception as _tme:
 from seal_master_client import build_seals
 import thai_patch as thai_patch_syncer
 from thai_patch_apply import ThaiPatch
-from thai_client_apply import ClientEvo, ClientStats, ClientRide
+from thai_client_apply import ClientEvo, ClientStats, ClientRide, apply_client_names
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = BASE_DIR / "output"
@@ -447,12 +447,17 @@ def build_cache():
         p["aoe_slots"] = sorted(aoe)
         digimon_list.append(p)
 
+    apply_client_names(digimon_list)
     by_slug_th = {p["slug"]: p["thai_name"] for p in digimon_list if p.get("thai_name")}
+    by_slug_ic = {p["slug"]: p["icon"] for p in digimon_list if p.get("icon")}
     by_title_th = {p["title"]: p["thai_name"] for p in digimon_list if p.get("thai_name")}
     def _sync_tree_th(nodes):
         for n in nodes or []:
-            if n.get("slug") in by_slug_th:
-                n["thai"] = by_slug_th[n["slug"]]
+            slug = n.get("slug")
+            if slug in by_slug_th:
+                n["thai"] = by_slug_th[slug]
+            if slug in by_slug_ic:
+                n["icon"] = by_slug_ic[slug]
             _sync_tree_th(n.get("children"))
     for p in digimon_list:
         _sync_tree_th(p.get("tree"))
