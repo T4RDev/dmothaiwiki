@@ -415,7 +415,7 @@ def build_cache():
         if client_ride:
             client_ride.apply(p)
         p["passives_th"] = [dex.text_th(x) or x for x in p["passives"]] if any(dex.text_th(x) for x in p["passives"]) else []
-        p["lore_th"] = dex.text_th(p["lore"])
+        p["lore_th"] = dex.text_th(p["lore"]) or dex.text_th(f"lore:{p['slug']}")
         p.update(parse_effects(d["_data"].get("text", "")))
         # Fallback: rebuild "Group: / Label / : value" triples from the passives list
         if not p["rank_passives"] and p["passives"]:
@@ -446,6 +446,19 @@ def build_cache():
             s["aoe"] = aoe.get(i)
         p["aoe_slots"] = sorted(aoe)
         digimon_list.append(p)
+
+    by_slug_th = {p["slug"]: p["thai_name"] for p in digimon_list if p.get("thai_name")}
+    by_title_th = {p["title"]: p["thai_name"] for p in digimon_list if p.get("thai_name")}
+    def _sync_tree_th(nodes):
+        for n in nodes or []:
+            if n.get("slug") in by_slug_th:
+                n["thai"] = by_slug_th[n["slug"]]
+            _sync_tree_th(n.get("children"))
+    for p in digimon_list:
+        _sync_tree_th(p.get("tree"))
+        if p.get("evo_from_names"):
+            cur_from = p.get("evo_from_th") or [""] * len(p["evo_from_names"])
+            p["evo_from_th"] = [by_title_th.get(n) or cur for n, cur in zip(p["evo_from_names"], cur_from)]
 
     # Rank passive table: same Rank + attribute/element always gives the same effect on the wiki,
     # so learn it from the pages that list it and fill in every ranked Digimon.

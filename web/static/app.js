@@ -933,7 +933,14 @@ async function showDigimonDetailPage(slug) {
               ${ibRow('ชนิด', thEn(d.type_th, d.type))}
               ${ibRow('ตระกูล', (d.families || []).map(f => `<div class="ib-item">${iconImg(f.icon, f.name)}<span>${thEn(f.th, f.name)}</span></div>`).join(''))}
               ${ibRow(d.evo_kind === 'Jogress' ? 'โจเกรสจาก' : 'วิวัฒนาการมาจาก', evoFrom)}
-              ${ibRow('เงื่อนไขวิวัฒนาการ', esc(d.required_to_evolve))}
+              ${ibRow('เงื่อนไขวิวัฒนาการ', thEn(({
+                'Jogress Chip': 'ชิปโจเกรส',
+                'DigiXros Chip': 'ชิปดิจิครอส',
+                'Accelerator': 'แอคเซเลอเรเตอร์',
+                'XAI': 'XAI (อุปกรณ์ไซ)',
+                'XAI Jogress Chip': 'ชิปโจเกรส + XAI',
+                'Jogress Chip Spirit Accelerator': 'ชิปโจเกรส + สปิริตแอคเซเลอเรเตอร์',
+              })[d.required_to_evolve] || '', d.required_to_evolve))}
               ${ibRow('สถานที่พบ', thEn(d.location_th, d.location))}
               ${ibRow('ขี่ได้', ride)}
               ${ibRow('ฟักไข่ได้', hatch)}
