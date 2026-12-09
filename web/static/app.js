@@ -1083,7 +1083,8 @@ function fmtMoney(n) {
 
 function dgItem(it, small) {
   if (!it) return '';
-  return `<span class="jq-item${small ? ' sm' : ''}" title="${esc(it.name)}">${it.icon ? `<img src="${esc(it.icon)}" alt="" onerror="this.remove()">` : ''}${esc(it.name)}${it.count > 1 ? ` ×${fmtNum(it.count)}` : ''}</span>`;
+  const qty = Number(it.count || 0) > 1 ? `<span class="jq-qty">×${fmtNum(it.count)}</span>` : '';
+  return `<span class="jq-item${small ? ' sm' : ''}" title="${esc(it.name)}">${it.icon ? `<img src="${esc(it.icon)}" alt="" onerror="this.remove()">` : ''}<span>${esc(it.name)}</span>${qty}</span>`;
 }
 
 function dgNpcPic(n, big) {
@@ -2180,9 +2181,23 @@ async function openExchange(npcId, boxId, initialQuery = '') {
   box._trades = ids ? ids.map(i => EXCH_CACHE[npcId][i]).filter(Boolean) : EXCH_CACHE[npcId];
   box.dataset.ready = '1';
   box.dataset.page = '0';
+  box.dataset.tab = 'all';
+
+  const tabCounts = new Map();
+  box._trades.forEach(t => {
+    if (t.tab) tabCounts.set(t.tab, (tabCounts.get(t.tab) || 0) + 1);
+  });
+  const tabs = [...tabCounts.entries()];
+  const tabsHtml = tabs.length > 1 ? `
+    <div class="dg-exch-tabs">
+      <button class="dg-tab-pill active" data-tab="all" onclick="setExchangeTab('${boxId}', 'all')">ทั้งหมด <small>${box._trades.length}</small></button>
+      ${tabs.map(([name, cnt]) => `<button class="dg-tab-pill" data-tab="${esc(name)}" onclick="setExchangeTab('${boxId}', '${esc(name).replace(/'/g, '&#39;')}')">${esc(name)} <small>${cnt}</small></button>`).join('')}
+    </div>` : '';
+
   box.innerHTML = `
+    ${tabsHtml}
     <div class="dg-exch-tools">
-      <input type="text" class="dg-exch-search" placeholder="ค้นหาในรายการแลก (${box._trades.length} รายการ)..." oninput="this.closest('.dg-exch-box').dataset.page='0'; renderExchange('${boxId}')">
+      <input type="text" class="dg-exch-search" placeholder="ค้นหาไอเทมหรือวัตถุดิบใน NPC นี้ (${box._trades.length} รายการ)..." oninput="this.closest('.dg-exch-box').dataset.page='0'; renderExchange('${boxId}')">
       <button class="preset-btn" onclick="toggleExchangeGroups('${boxId}', true)">เปิดทุกกลุ่ม</button>
       <button class="preset-btn" onclick="toggleExchangeGroups('${boxId}', false)">ปิดทุกกลุ่ม</button>
     </div>
@@ -2193,39 +2208,59 @@ async function openExchange(npcId, boxId, initialQuery = '') {
   renderExchange(boxId);
 }
 
+function setExchangeTab(boxId, tabName) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  box.dataset.tab = tabName || 'all';
+  box.dataset.page = '0';
+  box.querySelectorAll('.dg-tab-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === box.dataset.tab);
+  });
+  renderExchange(boxId);
+}
+
 function exchGroupKey(name) {
-  // "กล่องแอดเวนเจอร์ที่สมบูรณ์ Lv 12 [HT/EV]" -> "กล่องแอดเวนเจอร์ที่สมบูรณ์ [HT/EV]"
   return name.replace(/\s*Lv\.?\s*\d+/i, '').replace(/\s+/g, ' ').trim();
 }
 
 function exchRow(t) {
-  return `<div class="dg-trade">${dgItem(t.item)}<span class="dg-arrow">⇐</span><span class="jq-wrap">${t.mats.map(m => dgItem(m, true)).join('')}</span>${t.rate < 100 ? `<span class="muted">โอกาส ${t.rate}%</span>` : ''}${t.cost ? fmtMoney(t.cost) : ''}</div>`;
+  const hasMats = t.mats && t.mats.length > 0;
+  const reqHtml = hasMats ? `<span class="dg-arrow" title="ใช้สำหรับสร้าง">⇐</span><span class="jq-wrap">${t.mats.map(m => dgItem(m, true)).join('')}</span>` : '';
+  const priceHtml = t.cost ? `${!hasMats ? '<span class="dg-arrow">·</span>' : ''}${fmtMoney(t.cost)}` : '';
+  const rateHtml = t.rate < 100 ? `<span class="npc-rate-pill">โอกาส ${t.rate}%</span>` : '';
+  return `<div class="dg-trade"><span class="dg-trade-out">${dgItem(t.item)}</span>${reqHtml}${rateHtml}${priceHtml}</div>`;
 }
 
 function renderExchange(boxId) {
   const box = document.getElementById(boxId);
   if (!box || !box._trades) return;
   const q = (box.querySelector('.dg-exch-search').value || '').trim().toLowerCase();
-  const list = box._trades.filter(t => !q || [t.item.name, ...t.mats.map(m => m.name)].join(' ').toLowerCase().includes(q));
+  const activeTab = box.dataset.tab || 'all';
+  const list = box._trades.filter(t => {
+    if (!q && activeTab !== 'all' && t.tab !== activeTab) return false;
+    if (q && ![t.item.name, t.tab || '', t.group || '', ...t.mats.map(m => m.name)].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
   const groups = [];
   const byKey = {};
   list.forEach(t => {
     const k = exchGroupKey(t.item.name);
-    if (!byKey[k]) { byKey[k] = { key: k, icon: t.item.icon, items: [] }; groups.push(byKey[k]); }
+    if (!byKey[k]) { byKey[k] = { key: k, icon: t.item.icon, tab: t.tab || '', group: t.group || '', items: [] }; groups.push(byKey[k]); }
     byKey[k].items.push(t);
   });
   const pages = Math.max(1, Math.ceil(groups.length / EXCH_PAGE));
   const page = Math.min(Number(box.dataset.page || 0), pages - 1);
   const shown = groups.slice(page * EXCH_PAGE, (page + 1) * EXCH_PAGE);
-  box.querySelector('.dg-exch-list').innerHTML = !list.length ? '<div class="muted">ไม่พบรายการที่ค้นหา</div>' :
+  box.querySelector('.dg-exch-list').innerHTML = !list.length ? '<div class="muted">ไม่พบรายการที่ค้นหาในหมวดนี้</div>' :
     shown.map(g => g.items.length === 1 ? exchRow(g.items[0]) : `
       <details class="dg-exch-group"${q ? ' open' : ''}>
         <summary>${g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.remove()">` : ''}<b>${esc(g.key)}</b>
-          <span class="muted">${g.items.length} ระดับ</span></summary>
+          ${g.group && g.group !== g.key ? `<span class="npc-grp-tag">${esc(g.group)}</span>` : ''}
+          <span class="muted">${g.items.length} แบบ</span></summary>
         <div class="dg-trades">${g.items.map(exchRow).join('')}</div>
       </details>`).join('');
   box.querySelector('.dg-exch-pages').innerHTML = pages < 2 ? `<span class="muted">${list.length} รายการ · ${groups.length} กลุ่ม</span>` :
-    `<span class="muted">${list.length} รายการ · ${groups.length} กลุ่ม · หน้า</span>` +
+    `<span class="muted">${list.length} รายการ · หน้า</span>` +
     Array.from({ length: pages }, (_, i) => `<button class="dg-page-btn${i === page ? ' active' : ''}" onclick="gotoExchangePage('${boxId}', ${i})">${i + 1}</button>`).join('');
 }
 
@@ -2245,7 +2280,7 @@ const NPC_DIR = {
   data: null,
   category: 'all',
   mapFilter: 'all',
-  onMapOnly: false,
+  showArchived: false,
   search: '',
   singleId: 0
 };
@@ -2278,9 +2313,9 @@ function setNpcMapFilter(mapName) {
   renderNpcDirectory();
 }
 
-function toggleNpcOnMapOnly() {
+function toggleNpcArchived() {
   NPC_DIR.singleId = 0;
-  NPC_DIR.onMapOnly = !NPC_DIR.onMapOnly;
+  NPC_DIR.showArchived = !NPC_DIR.showArchived;
   renderNpcDirectory();
 }
 
@@ -2298,44 +2333,61 @@ function renderNpcDirectory() {
   const d = NPC_DIR.data;
   if (!d) return;
   const allNpcs = d.npcs || [];
+  const q = NPC_DIR.search.toLowerCase();
+  const basePool = NPC_DIR.showArchived ? allNpcs : allNpcs.filter(n => n.on_map);
 
   const sumEl = document.getElementById('npc-dir-summary');
-  if (sumEl) sumEl.textContent = `${d.total_npcs || allNpcs.length} NPC (${d.on_map_npcs || 0} บนแมพ) · ${(d.total_trades || 0).toLocaleString()} รายการ`;
+  if (sumEl) {
+    const activeCnt = d.on_map_npcs || allNpcs.filter(n => n.on_map).length;
+    const tradeSum = NPC_DIR.showArchived ? (d.all_trades || d.total_trades || 0) : (d.total_trades || 0);
+    sumEl.textContent = NPC_DIR.showArchived
+      ? `${allNpcs.length} NPC (รวมกิจกรรมเก่า) · ${tradeSum.toLocaleString()} รายการ`
+      : `${activeCnt} NPC บนแมพเซิร์ฟไทย · ${tradeSum.toLocaleString()} รายการ`;
+  }
+
+  const catCounts = {};
+  basePool.forEach(n => { catCounts[n.category] = (catCounts[n.category] || 0) + 1; });
 
   const catBox = document.getElementById('npc-cat-pills');
   if (catBox) {
-    catBox.innerHTML = (d.categories || []).map(c =>
-      `<a href="${c.id === 'all' ? '/npcs' : '/npcs/' + encodeURIComponent(c.id)}" class="filter-pill${NPC_DIR.category === c.id ? ' active' : ''}" onclick="event.preventDefault(); setNpcCategory('${esc(c.id)}')">${esc(c.label)} <small>${c.count}</small></a>`
-    ).join('');
+    catBox.innerHTML = (d.categories || []).map(c => {
+      const cnt = c.id === 'all' ? basePool.length : (catCounts[c.id] || 0);
+      return `<a href="${c.id === 'all' ? '/npcs' : '/npcs/' + encodeURIComponent(c.id)}" class="filter-pill${NPC_DIR.category === c.id ? ' active' : ''}" onclick="event.preventDefault(); setNpcCategory('${esc(c.id)}')">${esc(c.label)} <small>${cnt}</small></a>`;
+    }).join('');
   }
 
   const mapBox = document.getElementById('npc-map-pills');
   if (mapBox) {
     const mapCounts = {};
-    allNpcs.filter(n => n.on_map).forEach(n => { mapCounts[n.map] = (mapCounts[n.map] || 0) + 1; });
+    allNpcs.filter(n => n.on_map).forEach(n => {
+      const primaryMap = n.map.split(' / ')[0];
+      mapCounts[primaryMap] = (mapCounts[primaryMap] || 0) + 1;
+    });
     const topMaps = Object.entries(mapCounts).sort((a, b) => b[1] - a[1]).slice(0, 7);
     mapBox.innerHTML = `<button class="filter-pill${NPC_DIR.mapFilter === 'all' ? ' active' : ''}" onclick="setNpcMapFilter('all')">ทุกแมพ</button>` +
       topMaps.map(([m, c]) => `<button class="filter-pill${NPC_DIR.mapFilter === m ? ' active' : ''}" onclick="setNpcMapFilter('${esc(m)}')">${esc(m)} <small>${c}</small></button>`).join('');
   }
 
-  const onMapBtn = document.getElementById('npc-onmap-toggle');
-  if (onMapBtn) onMapBtn.classList.toggle('active', NPC_DIR.onMapOnly);
+  const archBtn = document.getElementById('npc-archive-toggle');
+  if (archBtn) {
+    const archCnt = d.archived_npcs || allNpcs.filter(n => !n.on_map).length;
+    archBtn.classList.toggle('active', NPC_DIR.showArchived);
+    archBtn.textContent = NPC_DIR.showArchived ? `กำลังรวมกิจกรรมเก่า (${archCnt})` : `รวมกิจกรรมเก่า / นอกแมพ (${archCnt})`;
+  }
 
   const singleBack = document.getElementById('npc-single-back');
   if (singleBack) singleBack.style.display = NPC_DIR.singleId ? '' : 'none';
 
-  const q = NPC_DIR.search.toLowerCase();
-  let shown = allNpcs;
+  let shown = basePool;
   if (NPC_DIR.singleId) {
     shown = allNpcs.filter(n => n.id === NPC_DIR.singleId);
     if (!shown.length) { showNotFoundPage(`npc/${NPC_DIR.singleId}`); return; }
     document.title = `${shown[0].name} - NPC & แลกของ - DMO Thai Wiki`;
   } else {
-    document.title = 'NPC & แลกของต่างๆ - DMO Thai Wiki';
-    shown = allNpcs.filter(n => {
+    document.title = 'NPC ผลิต แลกของ & ร้านค้า - DMO Thai Wiki';
+    shown = basePool.filter(n => {
       if (NPC_DIR.category !== 'all' && n.category !== NPC_DIR.category) return false;
-      if (NPC_DIR.onMapOnly && !n.on_map) return false;
-      if (NPC_DIR.mapFilter !== 'all' && n.map !== NPC_DIR.mapFilter) return false;
+      if (NPC_DIR.mapFilter !== 'all' && !n.map.includes(NPC_DIR.mapFilter)) return false;
       if (q && !(n.search_text || '').toLowerCase().includes(q)) return false;
       return true;
     });
@@ -2344,19 +2396,28 @@ function renderNpcDirectory() {
   const listEl = document.getElementById('npc-dir-list');
   if (!listEl) return;
   if (!shown.length) {
-    listEl.innerHTML = `<div class="empty-note">ไม่พบ NPC หรือไอเทมที่ตรงกับ "${esc(NPC_DIR.search)}"</div>`;
+    listEl.innerHTML = `<div class="empty-note">ไม่พบ NPC หรือไอเทมที่ตรงกับเงื่อนไข ${q ? `"${esc(NPC_DIR.search)}"` : ''}</div>`;
     return;
   }
 
   const autoOpen = Boolean(NPC_DIR.singleId) || (Boolean(q) && shown.length <= 5);
-  const srcLabel = s => s === 'both' ? 'ผลิต + ร้านแลก' : (s === 'exchange' ? 'ร้านแลกของ' : 'ผลิต / คราฟต์');
+  const srcMeta = s => ({
+    shop: { cls: 'shop', label: 'ร้านค้า / ดิจิคอร์' },
+    extraevo: { cls: 'evo', label: 'สปิริต / วิวัฒนาการพิเศษ' },
+    both: { cls: 'exch', label: 'ผลิต + แลกของ' },
+    exchange: { cls: 'exch', label: 'ร้านแลกของ' },
+    craft: { cls: '', label: 'ผลิต / คราฟต์' },
+  }[s] || { cls: '', label: 'ผลิต / แลกของ' });
 
   listEl.innerHTML = shown.map(n => {
     const boxId = `npc-ex-${n.id}`;
     const qSafe = esc(NPC_DIR.search).replace(/'/g, '&#39;');
-    const previews = (n.preview || []).map(p =>
-      `<span class="npc-prev-chip">${p.item.icon ? `<img src="${esc(p.item.icon)}" alt="" onerror="this.remove()">` : ''}<span>${esc(p.item.name)}</span></span>`
-    ).join('');
+    const sm = srcMeta(n.source);
+    const ntabs = (n.tabs || []).length;
+    const countLabel = ntabs > 1 ? `${ntabs} แท็บ · ${n.total.toLocaleString()} รายการ` : `${n.total.toLocaleString()} รายการ`;
+    const tabChips = ntabs > 1
+      ? n.tabs.slice(0, 6).map(t => `<span class="npc-tab-chip">📂 ${esc(t.name)} <small>${t.count}</small></span>`).join('') + (ntabs > 6 ? `<span class="npc-tab-chip muted">+${ntabs - 6} แท็บ</span>` : '')
+      : (n.preview || []).map(p => `<span class="npc-prev-chip">${p.item.icon ? `<img src="${esc(p.item.icon)}" alt="" onerror="this.remove()">` : ''}<span>${esc(p.item.name)}</span></span>`).join('');
     return `
       <details class="npc-dir-card dg-exch" ${autoOpen ? 'open' : ''} ontoggle="if(this.open) openExchange(${n.id}, '${boxId}', '${qSafe}')">
         <summary class="npc-dir-summary">
@@ -2366,9 +2427,10 @@ function renderNpcDirectory() {
               <div style="font-size:1rem;font-weight:700;color:#f8fafc;">${esc(n.name)}${n.title ? ` <span class="muted" style="font-weight:500;font-size:0.86rem;">&lt;${esc(n.title)}&gt;</span>` : ''}</div>
               <div class="npc-dir-badges" style="margin-top:4px;">
                 <span class="npc-badge ${n.on_map ? 'map' : 'event'}">${n.on_map ? `📍 ${esc(n.map)}` : `⏳ ${esc(n.map)}`}</span>
-                <span class="npc-badge cnt">${n.total.toLocaleString()} รายการ (${n.groups} กลุ่ม)</span>
-                <span class="npc-badge ${n.source === 'exchange' ? 'exch' : ''}">${srcLabel(n.source)}</span>
+                <span class="npc-badge cnt">${countLabel}</span>
+                <span class="npc-badge ${sm.cls}">${sm.label}</span>
               </div>
+              ${!NPC_DIR.singleId && tabChips ? `<div class="npc-dir-previews" style="margin-top:6px;padding-top:6px;">${tabChips}</div>` : ''}
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;" onclick="event.stopPropagation()">
@@ -2376,7 +2438,6 @@ function renderNpcDirectory() {
           </div>
         </summary>
         ${n.dialog ? `<div class="npc-dir-dialog">“${esc(n.dialog)}”</div>` : ''}
-        ${previews ? `<div class="npc-dir-previews">${previews}</div>` : ''}
         <div class="dg-exch-box" id="${boxId}" style="margin-top:12px;">${SKEL.exchange(4)}</div>
       </details>`;
   }).join('');

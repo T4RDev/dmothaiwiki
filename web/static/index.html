@@ -1138,12 +1138,12 @@
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
           <h2 style="font-size: 1.25rem; display: flex; align-items: center; gap: 8px; margin: 0;">
             <img src="/images/ui/ui_shop.png" class="btn-game-icon" alt="">
-            <span>NPC ผลิต &amp; แลกของต่างๆ (Crafting &amp; Exchange NPCs)</span>
+            <span>NPC ผลิต แลกของ &amp; ร้านค้า (เซิร์ฟเวอร์ไทย)</span>
           </h2>
           <span class="badge" id="npc-dir-summary" style="background: rgba(56,189,248,0.15); color: #38bdf8; border-color: rgba(56,189,248,0.35);">กำลังโหลดข้อมูลจากไคลเอนต์...</span>
         </div>
         <div class="egg-note" style="margin-bottom: 14px;">
-          รวม NPC ผลิตอุปกรณ์ (<strong>itemcreation</strong>) และ NPC แลกเปลี่ยนไอเทม/ตลาดมืด (<strong>itemexchange</strong>) ทั้งหมดของเซิร์ฟเวอร์ไทย ค้นหาได้ทั้ง <strong>ชื่อ NPC, ชื่อแมพ, ชื่อไอเทมที่อยากคราฟต์ หรือชื่อวัตถุดิบที่มีอยู่</strong> เพื่อดูว่าต้องไปแลกที่ตัวไหนและใช้อะไรบ้าง
+          รวม NPC ที่มีอยู่จริงในเซิร์ฟเวอร์ไทยตอนนี้ ทั้งสาย<strong>ผลิตอุปกรณ์</strong>, <strong>แลกของดันเจี้ยน</strong>, <strong>สปิริต/วิวัฒนาการพิเศษ</strong>, <strong>ร้านดิจิคอร์</strong> และ<strong>ร้านค้าหลักใน DATS</strong> ค้นหาได้ทั้งชื่อ NPC ชื่อแมพ ของที่อยากทำ หรือวัตถุดิบที่มี
         </div>
 
         <div class="filter-bar" style="margin-bottom: 0; padding: 12px;">
@@ -1153,18 +1153,18 @@
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
             </svg>
             <input type="text" id="npc-search-input"
-              placeholder="ค้นหา NPC, แมพ, ไอเทม หรือวัตถุดิบ เช่น แหวนแห่งความหวัง, ดอกไม้แห่งความมืด, ครอสโหลดเดอร์, เหรียญอารีน่า, เท็นโตมอน..."
+              placeholder="ค้นหา NPC, แมพ, ไอเทม หรือวัตถุดิบ เช่น ดิจิโคลน, แหวนแห่งความหวัง, สปิริต, ครอสโหลดเดอร์, เหรียญอารีน่า..."
               autocomplete="off" oninput="onNpcSearchChange()">
           </div>
 
           <div>
-            <div class="filter-label">หมวดหมู่ NPC &amp; การแลกเปลี่ยน</div>
+            <div class="filter-label">ประเภทบริการ</div>
             <div class="filter-pills-row" id="npc-cat-pills"></div>
           </div>
 
           <div class="dg-filter-row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
             <div class="filter-pills-row" id="npc-map-pills" style="padding-bottom: 0;"></div>
-            <button id="npc-onmap-toggle" class="filter-pill" onclick="toggleNpcOnMapOnly()">แสดงเฉพาะ NPC ที่วางอยู่บนแมพปัจจุบัน</button>
+            <button id="npc-archive-toggle" class="filter-pill" onclick="toggleNpcArchived()">รวมกิจกรรมเก่า / นอกแมพ</button>
           </div>
         </div>
       </div>
