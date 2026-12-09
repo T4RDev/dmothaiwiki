@@ -2048,7 +2048,7 @@ function showJogressList() {
 // ==========================================
 // 1d. DIGIMON ARCHIVE DECKS (Thai client: dbookdeckdata / dbookcompositiondata)
 // ==========================================
-const DECK_STATE = { items: null, opt: 'all' };
+const DECK_STATE = { items: null, opt: 'all', mode: 'all' };
 
 async function loadDecks() {
   if (!DECK_STATE.items) {
@@ -2058,7 +2058,15 @@ async function loadDecks() {
     if (grid) grid.innerHTML = SKEL.decks(6);
     try { DECK_STATE.items = await (await fetch('/api/decks')).json(); } catch (e) { DECK_STATE.items = []; }
     const opts = {};
-    DECK_STATE.items.forEach(d => d.effects.forEach(e => { opts[e.option] = opts[e.option] || { ...e, count: 0 }; opts[e.option].count++; }));
+    DECK_STATE.items.forEach(d => {
+      const seen = new Set();
+      d.effects.forEach(e => {
+        if (seen.has(e.option)) return;
+        seen.add(e.option);
+        opts[e.option] = opts[e.option] || { ...e, count: 0 };
+        opts[e.option].count++;
+      });
+    });
     el.innerHTML = `<button class="filter-pill active" data-k="all">ทั้งหมด <small>${DECK_STATE.items.length}</small></button>` +
       Object.values(opts).sort((a, b) => b.count - a.count).map(o =>
         `<button class="filter-pill" data-k="${o.option}">${esc(o.name)} <small>${o.count}</small></button>`).join('');
@@ -2067,6 +2075,21 @@ async function loadDecks() {
       DECK_STATE.opt = b.dataset.k;
       renderDecks();
     }));
+    const modeEl = document.getElementById('deck-mode-pills');
+    if (modeEl) {
+      const alwaysCnt = DECK_STATE.items.filter(d => d.effects.some(e => e.always)).length;
+      const procCnt = DECK_STATE.items.filter(d => d.effects.some(e => !e.always)).length;
+      modeEl.querySelectorAll('.filter-pill').forEach(b => {
+        if (b.dataset.k === 'all') b.innerHTML = `ทั้งหมด <small>${DECK_STATE.items.length}</small>`;
+        else if (b.dataset.k === 'always') b.innerHTML = `ติดตลอดเวลา (Passive) <small>${alwaysCnt}</small>`;
+        else if (b.dataset.k === 'proc') b.innerHTML = `มีโอกาสติด (Proc) <small>${procCnt}</small>`;
+        b.addEventListener('click', () => {
+          modeEl.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+          DECK_STATE.mode = b.dataset.k;
+          renderDecks();
+        });
+      });
+    }
   }
   renderDecks();
 }
@@ -2080,9 +2103,8 @@ function deckMember(m, dup) {
 }
 
 function deckEffect(e) {
-  const ic = e.icon && e.icon.includes('/') ? `<img src="${esc(e.icon)}" class="stat-icon-inline" alt="">` : (e.icon || '');
-  return `<div class="deck-eff${e.always ? '' : ' proc'}"><span class="deck-eff-ic">${ic}</span>
-    <div><b>${esc(e.name)}${e.option === 4 ? '' : ` +${e.value}%`}</b>
+  return `<div class="deck-eff${e.always ? '' : ' proc'}">
+    <div class="deck-eff-body"><b>${esc(e.name)}${e.option === 4 ? '' : ` +${e.value}%`}</b>
       <div class="deck-eff-when">${e.always ? 'ตลอดเวลา' : `${esc(e.on)} · มีโอกาส ${e.chance}%${e.seconds ? ` · นาน ${e.seconds} วินาที` : ''}`}</div></div></div>`;
 }
 
@@ -2092,6 +2114,7 @@ function renderDecks() {
   const q = (document.getElementById('deck-search-input').value || '').trim().toLowerCase();
   const items = DECK_STATE.items.filter(d =>
     (DECK_STATE.opt === 'all' || d.effects.some(e => String(e.option) === DECK_STATE.opt)) &&
+    (DECK_STATE.mode === 'all' || (DECK_STATE.mode === 'always' ? d.effects.some(e => e.always) : d.effects.some(e => !e.always))) &&
     (!q || JSON.stringify([d.name, d.desc, d.members.map(m => [m.name, m.title, m.line]), d.effects.map(e => e.name)]).toLowerCase().includes(q)));
   document.getElementById('deck-count').textContent = items.length;
   if (!items.length) { grid.innerHTML = '<div class="empty-note">ไม่พบเด็คที่ตรงกับคำค้น</div>'; return; }
@@ -2102,12 +2125,14 @@ function renderDecks() {
   }
   grid.innerHTML = items.map(d => {
     const isFocus = want && (String(d.id) === want || d.name === want);
+    const counts = {};
+    d.members.forEach(m => { counts[m.name] = (counts[m.name] || 0) + 1; });
     return `
     <div class="deck-card${isFocus ? ' focus' : ''}" id="deck-${d.id}">
       <div class="deck-head"><h3>${esc(d.name)}</h3><span class="deck-count">${d.members.length} ตัว</span></div>
       ${d.desc ? `<details class="deck-desc"><summary>เรื่องราวของเด็ค</summary><p>${esc(d.desc)}</p></details>` : ''}
       <div class="deck-sub">ดิจิมอนที่ต้องสะสม (เปิดร่างนี้ในสารานุกรมให้ครบ)</div>
-      <div class="deck-members">${d.members.map(m => deckMember(m)).join('')}</div>
+      <div class="deck-members">${d.members.map(m => deckMember(m, counts[m.name] > 1)).join('')}</div>
       <div class="deck-sub">บัฟเมื่อสะสมครบเด็ค</div>
       <div class="deck-effs">${d.effects.map(deckEffect).join('')}</div>
     </div>`;

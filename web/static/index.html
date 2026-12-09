@@ -33,7 +33,7 @@
       document.documentElement.setAttribute('data-boot-route', r);
     })();
   </script>
-  <link rel="stylesheet" href="/static/style.css?v=3.0.9">
+  <link rel="stylesheet" href="/static/style.css?v=3.1.0">
   <link rel="shortcut icon" href="/favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png?v=4">
   <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png?v=4">
@@ -516,6 +516,14 @@
             <input type="text" id="deck-search-input"
               placeholder="ค้นหาเด็ค หรือชื่อดิจิมอน เช่น โอเมกามอน, รอยัลไนท์, คริติคอล..." autocomplete="off"
               oninput="renderDecks()">
+          </div>
+          <div>
+            <div class="filter-label">ลักษณะบัฟ</div>
+            <div class="filter-pills-row" id="deck-mode-pills">
+              <button class="filter-pill active" data-k="all">ทั้งหมด</button>
+              <button class="filter-pill" data-k="always">ติดตลอดเวลา (Passive)</button>
+              <button class="filter-pill" data-k="proc">มีโอกาสติด (Proc)</button>
+            </div>
           </div>
           <div>
             <div class="filter-label">บัฟที่ได้</div>
@@ -1352,7 +1360,7 @@
   <script src="/static/vendor/GLTFLoader.js"></script>
   <script src="/static/vendor/OrbitControls.js"></script>
   <script src="/static/client_api.js?v=1.5.2"></script>
-  <script src="/static/app.js?v=3.0.7"></script>
+  <script src="/static/app.js?v=3.0.8"></script>
 </body>
 
 </html>
