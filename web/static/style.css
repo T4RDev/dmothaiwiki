@@ -1512,7 +1512,7 @@ h1, h2, h3, h4, .font-heading {
 .muted { color: var(--text-sub); }
 
 a.digi-card { text-decoration: none; color: inherit; }
-.card-rank { position: absolute; top: 8px; right: 8px; }
+.card-rank { position: absolute; top: 8px; right: 8px; z-index: 3; }
 .rank-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--rk, #475569); color: #000; font-weight: 800; border-radius: 5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
 .rank-chip.sm { font-size: 0.68rem; padding: 1px 6px 1px 3px; }
 .rank-chip.lg { font-size: 0.9rem; padding: 3px 12px 3px 6px; }
@@ -6984,7 +6984,19 @@ html[data-boot-route="not-found"] #view-not-found { display: block !important; }
     gap: 10px;
   }
   .digi-card {
-    padding: 11px 8px;
+    padding: 30px 8px 11px;
+  }
+  .digi-avatar-wrapper {
+    width: 84px;
+    height: 84px;
+  }
+  .quick-presets-grid .preset-btn {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    line-height: 1.3;
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
