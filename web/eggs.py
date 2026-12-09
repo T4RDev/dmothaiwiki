@@ -838,6 +838,21 @@ def _hatch_shot(dex, title, line):
         else:
             cands.insert(0, "V-mon Jogress Hatching Screen")
             cands.append("ExV-mon Hatching Screen")
+    elif "wormmon" in t_lower:
+        if "imperial" in ln or "jogress" in ln:
+            cands.insert(0, "Wormmon Jogress Hatching Screen")
+    elif "blackagumon" in t_lower:
+        if "millennium" in ln or "darktyrannomon" in ln:
+            cands.insert(0, "BlackAgumon (DarkTyrannomon - Jogress Line) Hatching Screenshot")
+    elif "gazimon" in t_lower:
+        if "millennium" in ln or "deltamon" in ln:
+            cands.insert(0, "Gazimon (Deltamon - Jogress Line) Hatching Screenshot")
+    elif "guilmon" in t_lower:
+        if "chaos" in ln:
+            cands.insert(0, "ChaosGallantmon Hatching Screen")
+    elif "palmon" in t_lower:
+        if "original" in ln:
+            cands.insert(0, "Palmon (Original) Hatch")
     elif "dorumon" in t_lower:
         if "alpha" in ln or "reptile" in ln:
             cands.insert(0, "Dorumon (Reptile) Hatch")
@@ -847,7 +862,9 @@ def _hatch_shot(dex, title, line):
             cands.insert(0, "Dorumon (Dorugamon) Hatch")
             cands.append("Dorumon (Reptile) Hatch")
     elif "demidevimon" in t_lower:
-        if "soul" in ln or "bake" in ln:
+        if "soul" in ln:
+            cands.insert(0, "Soulmon hatching screen")
+        elif "bake" in ln:
             cands.insert(0, "Demidevimon (Bakemon) Hatch")
         else:
             cands.insert(0, "Demidevimon (Myotismon) Hatching Screen")
@@ -859,13 +876,18 @@ def _hatch_shot(dex, title, line):
             cands.insert(0, "Salamon (Gatomon) Hatching Screen")
             cands.append("Salamon (Mikemon) Hatch")
     elif "tsukaimon" in t_lower:
-        if "daemon" in ln or "murm" in ln:
+        if "demon" in ln or "daemon" in ln:
+            cands.insert(0, "Demon Hatching Screen")
+        elif "murm" in ln:
             cands.insert(0, "Tsukaimon (Murmukusmon) Hatch")
         else:
             cands.insert(0, "Tsukaimon (Barbamon) Hatching Screen")
             cands.append("Tsukaimon (Murmukusmon) Hatch")
     elif "kotemon" in t_lower:
-        cands.insert(0, "Kotemon (Gladimon) Hatch")
+        if "musya" in ln:
+            cands.insert(0, "Musyamon Hatching Screen")
+        else:
+            cands.insert(0, "Kotemon (Gladimon) Hatch")
     elif "toyagumon" in t_lower or "toy agumon" in t_lower:
         cands.insert(0, "ToyAgumon Hatch")
     elif "queenchessmon" in t_lower:
