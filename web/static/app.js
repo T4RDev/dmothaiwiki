@@ -2302,7 +2302,6 @@ const NPC_DIR = {
   data: null,
   category: 'all',
   mapFilter: 'all',
-  showArchived: false,
   search: '',
   singleId: 0
 };
@@ -2335,12 +2334,6 @@ function setNpcMapFilter(mapName) {
   renderNpcDirectory();
 }
 
-function toggleNpcArchived() {
-  NPC_DIR.singleId = 0;
-  NPC_DIR.showArchived = !NPC_DIR.showArchived;
-  renderNpcDirectory();
-}
-
 function onNpcSearchChange() {
   clearTimeout(_npcSearchTimer);
   _npcSearchTimer = setTimeout(() => {
@@ -2356,15 +2349,13 @@ function renderNpcDirectory() {
   if (!d) return;
   const allNpcs = d.npcs || [];
   const q = NPC_DIR.search.toLowerCase();
-  const basePool = NPC_DIR.showArchived ? allNpcs : allNpcs.filter(n => n.on_map);
+  const basePool = allNpcs;
 
   const sumEl = document.getElementById('npc-dir-summary');
   if (sumEl) {
-    const activeCnt = d.on_map_npcs || allNpcs.filter(n => n.on_map).length;
-    const tradeSum = NPC_DIR.showArchived ? (d.all_trades || d.total_trades || 0) : (d.total_trades || 0);
-    sumEl.textContent = NPC_DIR.showArchived
-      ? `${allNpcs.length} NPC (รวมกิจกรรมเก่า) · ${tradeSum.toLocaleString()} รายการ`
-      : `${activeCnt} NPC บนแมพเซิร์ฟไทย · ${tradeSum.toLocaleString()} รายการ`;
+    const activeCnt = d.on_map_npcs || allNpcs.length;
+    const tradeSum = d.total_trades || 0;
+    sumEl.textContent = `${activeCnt} NPC ถาวร · ${tradeSum.toLocaleString()} รายการ`;
   }
 
   const catCounts = {};
@@ -2381,20 +2372,13 @@ function renderNpcDirectory() {
   const mapBox = document.getElementById('npc-map-pills');
   if (mapBox) {
     const mapCounts = {};
-    allNpcs.filter(n => n.on_map).forEach(n => {
+    allNpcs.forEach(n => {
       const primaryMap = n.map.split(' / ')[0];
       mapCounts[primaryMap] = (mapCounts[primaryMap] || 0) + 1;
     });
     const topMaps = Object.entries(mapCounts).sort((a, b) => b[1] - a[1]).slice(0, 7);
     mapBox.innerHTML = `<button class="filter-pill${NPC_DIR.mapFilter === 'all' ? ' active' : ''}" onclick="setNpcMapFilter('all')">ทุกแมพ</button>` +
       topMaps.map(([m, c]) => `<button class="filter-pill${NPC_DIR.mapFilter === m ? ' active' : ''}" onclick="setNpcMapFilter('${esc(m)}')">${esc(m)} <small>${c}</small></button>`).join('');
-  }
-
-  const archBtn = document.getElementById('npc-archive-toggle');
-  if (archBtn) {
-    const archCnt = d.archived_npcs || allNpcs.filter(n => !n.on_map).length;
-    archBtn.classList.toggle('active', NPC_DIR.showArchived);
-    archBtn.textContent = NPC_DIR.showArchived ? `กำลังรวมกิจกรรมเก่า (${archCnt})` : `รวมกิจกรรมเก่า / นอกแมพ (${archCnt})`;
   }
 
   const singleBack = document.getElementById('npc-single-back');

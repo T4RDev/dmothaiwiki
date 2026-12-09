@@ -102,7 +102,18 @@ def build_all_caches():
     except Exception as e:
         print(f"       -> [ERROR] Tamers failed: {e}")
 
-    print("\n[CACHE] === ALL 7 CACHES BUILT & SAVED SUCCESSFULLY! ===")
+    # 8. Full Permanent NPC & Exchange Catalog (prevents dungeon-only subset from overwriting full catalog)
+    try:
+        print("[CACHE] 8/8 Rebuilding full permanent NPC & Exchange catalog...")
+        scripts_dir = ROOT / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import build_npc_exchange_catalog
+        build_npc_exchange_catalog.main()
+    except Exception as e:
+        print(f"       -> [ERROR] NPC catalog rebuild failed: {e}")
+
+    print("\n[CACHE] === ALL 8 CACHES BUILT & SAVED SUCCESSFULLY! ===")
 
 if __name__ == "__main__":
     build_all_caches()

@@ -237,11 +237,10 @@ def main() -> None:
             _run_py(SCRIPTS_DIR / "rebuild_digimon_cache.py")
             if client_changed:
                 _run_py(SCRIPTS_DIR / "build_quest_guide.py")
-                _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
+            _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
             _run_py(ROOT / "build_static_export.py")
-            if client_changed:
-                # Re-run full NPC exchange merge after build_static_export so 89 NPCs are preserved
-                _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
+            # Re-run full permanent NPC catalog after build_static_export so full NPC exchanges stay synced
+            _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
 
         if args.dry_run:
             _run_py(SCRIPTS_DIR / "sync_r2_delta.py", "--dry-run")

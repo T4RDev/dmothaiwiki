@@ -47,7 +47,6 @@ CURATED_SHOP_NIDS = (
     92102,  # <โจเกรส> คูลูมอน @ DATS
     96815,  # <คูปองแลกสกิน> เดลูมอน @ DATS
     90127,  # <ร้านขายเสื้อผ้า> เมกุมิ @ DATS
-    98003,  # <ร้านค้าคาเมมอน> คาเมมอน @ เทอร์มินัลแห่งเปลวเพลิง
     93550,  # <ผอ.หน่วย DATS> ลุงยูชิมะ @ หมู่บ้านแห่งการเริ่มต้น
     90256,  # <เควส โจเกรส> จิจิมอน @ เขาวงกตดิจิมอน F1
     90257,  # <เควส โจเกรส> จิจิมอน @ เขาวงกตดิจิมอน F2
@@ -63,8 +62,16 @@ DUPLICATE_HIDE_NIDS = {
     90921,  # subset of 93550 (ลุงยูชิมะ)
 }
 
-# Dead/legacy/dummy on-map NPCs that confuse active players -> archive under old events
-LEGACY_ARCHIVE_NIDS = {
+# Patch-limited, seasonal, jumping, EP, or legacy/dummy NPCs (NOT permanent -> exclude from /npcs directory)
+PATCH_OR_LEGACY_NIDS = {
+    96803,  # <ซีซั่นพาส> ยูคิดารุมอน @ DATS (Season Pass)
+    96553,  # <แลก EP> บันโจเลโอมอน @ DATS (Patch Event EP)
+    90463,  # <ผู้ปกป้องโลกดิจิตอล> บาบามอน @ DATS (Rotating event outfits/items)
+    96802,  # <รับแลกเปลี่ยน> เกโคมอน @ DATS (Patch event)
+    98010,  # <ผลิตไอเทม> ดิจิทามะมอน @ เทอร์มินัลแห่งเปลวเพลิง (Frontier jumping event)
+    98011,  # <ผลิตไอเทม> ปิโยมอน @ เทอร์มินัลแห่งเปลวเพลิง (Frontier jumping event)
+    98003,  # <ร้านค้าคาเมมอน> คาเมมอน @ เทอร์มินัลแห่งเปลวเพลิง (Frontier jumping shop)
+    97720,  # <ผู้ต้อนรับสู่ดันเจี้ยน> อากูมอน @ เนเวอร์แลนด์ (SSS+ Jumping Coin)
     90498,  # <ดันเจี้ยนมาสเตอร์2> ทาเครุ (old DM2 tokens)
     91208,  # ตู้ขายของอัตโนมัติ (single quest water bottle)
     93051,  # <กิจกรรมจัมปิ้งท่องเที่ยวโอไดบะ> โคจิโร่ (old jumping event)
@@ -491,7 +498,7 @@ def main() -> None:
             dialog = ""
 
         mp = npc_map.get(nid)
-        is_on_map = bool(mp) and (nid not in LEGACY_ARCHIVE_NIDS)
+        is_permanent = bool(mp) and (nid not in PATCH_OR_LEGACY_NIDS)
         map_id = mp[0] if mp else 0
         mname = mapname.get(map_id, f"Map #{map_id}") if map_id else ""
         # Show multi-location hints for deduplicated NPCs
@@ -505,6 +512,13 @@ def main() -> None:
         coords = {"x": mp[1], "y": mp[2]} if mp else None
         icon = npc_icon(nid, name)
         cat = classify_npc(nid, name, title, mname, merged, source)
+
+        # Always store full exchange recipes for direct lookups & dungeon guide links
+        exchanges_out[str(nid)] = merged
+
+        # Keep /npcs directory strictly to permanent in-game NPCs
+        if not is_permanent:
+            continue
 
         # Count ALL unique groups AND collect top 3 previews + exact in-game tab breakdown
         previews = []
@@ -530,15 +544,14 @@ def main() -> None:
                     seen_kw.add(low)
                     kw_tokens.append(candidate)
 
-        exchanges_out[str(nid)] = merged
         directory_list.append({
             "id": nid,
             "name": name,
             "title": title,
             "dialog": dialog,
             "map_id": map_id,
-            "map": mname or "กิจกรรมเก่า / ไม่ได้วางบนแมพปัจจุบัน",
-            "on_map": is_on_map,
+            "map": mname,
+            "on_map": True,
             "coords": coords,
             "icon": icon,
             "source": source,
@@ -550,16 +563,13 @@ def main() -> None:
             "search_text": " | ".join(kw_tokens),
         })
 
-    # Sort: active on-map NPCs first, by category priority, then descending trade count
-    directory_list.sort(key=lambda x: (0 if x["on_map"] else 1, cat_priority.get(x["category"], 9), -x["total"], x["id"]))
+    # Sort permanent NPCs by category priority, then descending trade count
+    directory_list.sort(key=lambda x: (cat_priority.get(x["category"], 9), -x["total"], x["id"]))
 
-    active_npcs = [x for x in directory_list if x["on_map"]]
     dir_payload = {
         "total_npcs": len(directory_list),
-        "on_map_npcs": len(active_npcs),
-        "archived_npcs": len(directory_list) - len(active_npcs),
-        "total_trades": sum(x["total"] for x in active_npcs),
-        "all_trades": sum(x["total"] for x in directory_list),
+        "on_map_npcs": len(directory_list),
+        "total_trades": sum(x["total"] for x in directory_list),
         "categories": [
             {"id": "all", "label": "ทั้งหมด"},
             {"id": "endgame_craft", "label": "คราฟต์อุปกรณ์ & ดิจิไวซ์"},
@@ -567,7 +577,6 @@ def main() -> None:
             {"id": "seals_digimon", "label": "ซีลมาสเตอร์ & แฟคเตอร์ X"},
             {"id": "field_exchange", "label": "ร้านแลกตามแมพ & 4 สัตว์เทพ"},
             {"id": "shops_core", "label": "ร้านดิจิคอร์ & ร้านค้า DATS"},
-            {"id": "event_ep", "label": "ซีซั่นพาส / แลก EP / กิจกรรม"},
         ],
         "npcs": directory_list,
     }
@@ -580,8 +589,8 @@ def main() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(dir_payload, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Done: {len(active_npcs)} active on-map NPCs ({sum(x['total'] for x in active_npcs)} trades), "
-          f"{len(directory_list) - len(active_npcs)} archived/off-map NPCs (total {len(directory_list)} NPCs).")
+    print(f"Done: {len(directory_list)} permanent on-map NPCs ({sum(x['total'] for x in directory_list)} trades), "
+          f"{len(exchanges_out)} total exchange tables saved.")
 
 
 if __name__ == "__main__":
