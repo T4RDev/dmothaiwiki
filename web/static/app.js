@@ -1762,9 +1762,7 @@ async function refreshPatchSyncStatus() {
   if (!el) return;
   try {
     const st = await (await fetch('/api/patches/status')).json();
-    const parts = ['อัปเดตอัตโนมัติทุก ' + Math.round((st.interval_sec || 1800) / 60) + ' นาที'];
-    if (st.last_check) parts.push('เช็คล่าสุด ' + st.last_check);
-    el.textContent = parts.join(' · ');
+    el.textContent = st.last_check ? ('เช็คล่าสุด ' + st.last_check) : '';
     if (PATCH_STATE.items && st.total && st.total !== PATCH_STATE.items.length) {
       PATCH_STATE.items = null;
       await loadPatches(true);
