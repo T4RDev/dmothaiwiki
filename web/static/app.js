@@ -310,11 +310,23 @@ function initRouter() {
     } catch (err) { return; }
     if (/^\/(api|images|models|static|favicon\.ico)\b/.test(href)) return;
     e.preventDefault();
+    toggleMobileDrawer(false);
     const extraOnClick = a.getAttribute('onclick');
     if (!extraOnClick) navigateTo(href);
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMobileDrawer(false);
+  });
   handleRoute();
   document.documentElement.removeAttribute('data-boot-route');
+}
+
+function toggleMobileDrawer(force) {
+  const dr = document.getElementById('mobile-nav-drawer');
+  if (!dr) return;
+  const open = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+  dr.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
 }
 
 function handleRoute() {
@@ -537,11 +549,21 @@ function showTab(tabId) {
     const oc = btn.getAttribute('onclick') || '';
     btn.classList.toggle('active', dt ? dt === tabId : (href === expectedHref || oc.includes(`'${tabId}'`)));
   });
+  const moreTabs = new Set(['tamers', 'guide', 'patches', 'currency']);
   document.querySelectorAll('.mobile-bottom-nav .mobile-nav-item').forEach(item => {
+    if (item.id === 'mobile-more-btn') {
+      item.classList.toggle('active', moreTabs.has(tabId));
+      return;
+    }
     const dt = item.getAttribute('data-tab');
     const href = item.getAttribute('href') || '';
     const oc = item.getAttribute('onclick') || '';
     item.classList.toggle('active', dt ? dt === tabId : (href === expectedHref || oc.includes(`'${tabId}'`)));
+  });
+  const curRoute = (getRoutePath() || '').split('/')[0] || tabId;
+  document.querySelectorAll('#mobile-nav-drawer .mobile-drawer-link').forEach(el => {
+    const dt = el.getAttribute('data-tab') || '';
+    el.classList.toggle('active', dt === curRoute || dt === tabId);
   });
 
   if (tabId === 'tamers') { loadTamers(); }
@@ -6024,7 +6046,7 @@ function renderWeeklyDungeonsGuide() {
                     <img src="/images/ui/ui_gear.png" class="stat-icon-inline" alt="" style="width: 18px; height: 18px;" onerror="this.src='/images/ui/ui_deck.png';">
                     <span>เกณฑ์สเตตัสดิจิมอนที่แนะนำ & ปาร์ตี้ (Stats Benchmark):</span>
                   </div>
-                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px;">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; margin-bottom: 10px;">
                     <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 8px 10px;">
                       <div style="font-size: 0.76rem; color: #f87171; font-weight: 700; text-transform: uppercase;">HP ขั้นต่ำ</div>
                       <div style="font-size: 0.84rem; color: #f1f5f9; font-weight: 600; margin-top: 2px;">${esc(d.stat_requirements.min_hp)}</div>
@@ -6228,7 +6250,7 @@ function renderDigicloneGuide() {
       </div>
 
       <!-- 2. Meta Recommendation & Digiclone Types Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px;">
         
         <!-- Box A: Priority Order -->
         <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px;">
@@ -6392,7 +6414,7 @@ function renderDigicloneGuide() {
           <span>สูตรการคำนวณสเตตัสโคลน (Calculation Formulas & Mechanics)</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px;">
           
           <!-- Formula 1: AT, CT, EV, HP -->
           <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(56,189,248,0.25); border-radius: 8px; padding: 14px 16px;">
@@ -6438,7 +6460,7 @@ function renderDigicloneGuide() {
           <span>เครื่องคำนวณสเตตัสโคลนจำลอง (Interactive Clone Calculator)</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: center;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; align-items: center;">
           <!-- Controls -->
           <div style="display: flex; flex-direction: column; gap: 12px;">
             <div>
