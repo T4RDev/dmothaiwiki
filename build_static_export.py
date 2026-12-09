@@ -66,6 +66,7 @@ caches = [
     ("eggs_cache.json", "eggs.json"),
     ("dunits_cache.json", "dunits.json"),
     ("npc_exchanges_cache.json", "npc_exchanges.json"),
+    ("npc_directory_cache.json", "npc_directory.json"),
     ("seals_cache.json", "seals.json"),
     ("tamers_cache.json", "tamers.json"),
     ("main_quests_cache.json", "main_quests.json"),

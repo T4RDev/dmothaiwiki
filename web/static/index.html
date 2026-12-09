@@ -21,6 +21,7 @@
       else if (h === 'tamers' || h === 'tamer-status' || h === 'tamer-equip' || h === 'tamer-equipment' || h.indexOf('tamer/') === 0) r = 'tamers';
       else if (h === 'dungeons' || h.indexOf('dungeon/') === 0) r = 'dungeons';
       else if (h === 'guide' || h.indexOf('guide/') === 0) r = 'guide';
+      else if (h === 'npcs' || h.indexOf('npcs/') === 0 || h.indexOf('npc/') === 0) r = 'npcs';
       else if (h === 'patches' || h.indexOf('patch/') === 0) r = 'patches';
       else if (h === 'currency') r = 'currency';
       else if (h === 'eggs' || h.indexOf('egg/') === 0) r = 'eggs';
@@ -32,7 +33,7 @@
       document.documentElement.setAttribute('data-boot-route', r);
     })();
   </script>
-  <link rel="stylesheet" href="/static/style.css?v=3.0.6">
+  <link rel="stylesheet" href="/static/style.css?v=3.0.7">
   <link rel="shortcut icon" href="/favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png?v=4">
   <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png?v=4">
@@ -63,6 +64,8 @@
             alt=""> ดันเจี้ยน</a>
         <a href="/guide" class="nav-link" data-tab="guide"><img src="/images/ui/ui_quest.png" class="nav-icon"
             alt=""> ไกด์</a>
+        <a href="/npcs" class="nav-link" data-tab="npcs"><img src="/images/ui/ui_shop.png" class="nav-icon"
+            alt=""> NPC &amp; แลกของ</a>
         <a href="/patches" class="nav-link" data-tab="patches"><img src="/images/ui/ui_event.png" class="nav-icon"
             alt=""> แพตช์โน้ต</a>
         <a href="/currency" class="nav-link" data-tab="currency"><img src="/images/ui/ui_money.png" class="nav-icon"
@@ -106,6 +109,12 @@
         <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
       </svg>
       <span>ไกด์</span>
+    </a>
+    <a href="/npcs" class="mobile-nav-item" data-tab="npcs">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path d="M3 7h18l-1.5 9.5A2 2 0 0117.5 18h-11a2 2 0 01-2-1.5L3 7zm3-4h12l1 4H5l1-4z"></path>
+      </svg>
+      <span>NPC แลกของ</span>
     </a>
     <a href="/patches" class="mobile-nav-item" data-tab="patches">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -1122,6 +1131,51 @@
     </section>
 
     <!-- ========================================== -->
+    <!-- TAB 5: NPC & แลกของต่างๆ (NPC Craft & Exchanges) -->
+    <!-- ========================================== -->
+    <section id="tab-npcs" class="tab-panel">
+      <div class="calc-card" style="max-width: 100%; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <h2 style="font-size: 1.25rem; display: flex; align-items: center; gap: 8px; margin: 0;">
+            <img src="/images/ui/ui_shop.png" class="btn-game-icon" alt="">
+            <span>NPC ผลิต &amp; แลกของต่างๆ (Crafting &amp; Exchange NPCs)</span>
+          </h2>
+          <span class="badge" id="npc-dir-summary" style="background: rgba(56,189,248,0.15); color: #38bdf8; border-color: rgba(56,189,248,0.35);">กำลังโหลดข้อมูลจากไคลเอนต์...</span>
+        </div>
+        <div class="egg-note" style="margin-bottom: 14px;">
+          รวม NPC ผลิตอุปกรณ์ (<strong>itemcreation</strong>) และ NPC แลกเปลี่ยนไอเทม/ตลาดมืด (<strong>itemexchange</strong>) ทั้งหมดของเซิร์ฟเวอร์ไทย ค้นหาได้ทั้ง <strong>ชื่อ NPC, ชื่อแมพ, ชื่อไอเทมที่อยากคราฟต์ หรือชื่อวัตถุดิบที่มีอยู่</strong> เพื่อดูว่าต้องไปแลกที่ตัวไหนและใช้อะไรบ้าง
+        </div>
+
+        <div class="filter-bar" style="margin-bottom: 0; padding: 12px;">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="npc-search-input"
+              placeholder="ค้นหา NPC, แมพ, ไอเทม หรือวัตถุดิบ เช่น แหวนแห่งความหวัง, ดอกไม้แห่งความมืด, ครอสโหลดเดอร์, เหรียญอารีน่า, เท็นโตมอน..."
+              autocomplete="off" oninput="onNpcSearchChange()">
+          </div>
+
+          <div>
+            <div class="filter-label">หมวดหมู่ NPC &amp; การแลกเปลี่ยน</div>
+            <div class="filter-pills-row" id="npc-cat-pills"></div>
+          </div>
+
+          <div class="dg-filter-row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div class="filter-pills-row" id="npc-map-pills" style="padding-bottom: 0;"></div>
+            <button id="npc-onmap-toggle" class="filter-pill" onclick="toggleNpcOnMapOnly()">แสดงเฉพาะ NPC ที่วางอยู่บนแมพปัจจุบัน</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="npc-single-back" style="display:none; margin-bottom: 12px;">
+        <a href="/npcs" class="preset-btn">← ดูรายการ NPC &amp; แลกของทั้งหมด</a>
+      </div>
+      <div id="npc-dir-list" class="npc-dir-list"></div>
+    </section>
+
+    <!-- ========================================== -->
     <!-- TAB 4: คำนวณเงิน T และ RMT นอกเกม -->
     <!-- ========================================== -->
     <section id="tab-currency" class="tab-panel">
@@ -1281,8 +1335,8 @@
   <script src="/static/vendor/three.min.js"></script>
   <script src="/static/vendor/GLTFLoader.js"></script>
   <script src="/static/vendor/OrbitControls.js"></script>
-  <script src="/static/client_api.js?v=1.5.1"></script>
-  <script src="/static/app.js?v=3.0.6"></script>
+  <script src="/static/client_api.js?v=1.5.2"></script>
+  <script src="/static/app.js?v=3.0.7"></script>
 </body>
 
 </html>

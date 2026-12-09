@@ -16,6 +16,7 @@
     jogress: null,
     dunits: null,
     npcExchanges: null,
+    npcDirectory: null,
     guide: null,
     levelingGuide: null,
     weeklyDungeonsGuide: null,
@@ -140,6 +141,12 @@
         if (path === '/api/dunits') {
           const d = await loadData('dunits', '/data/dunits.json');
           return jsonResponse(d);
+        }
+
+        // 9.1 /api/npc-directory
+        if (path === '/api/npc-directory') {
+          const d = await loadData('npcDirectory', '/data/npc_directory.json');
+          return jsonResponse(d || { npcs: [], categories: [] });
         }
 
         // 9. /api/npc-exchange/:id

@@ -266,6 +266,7 @@ def build_cache():
                 ("eggs", "eggs_cache.json"),
                 ("dunits", "dunits_cache.json"),
                 ("npc_exchanges", "npc_exchanges_cache.json"),
+                ("npc_directory", "npc_directory_cache.json"),
                 ("guide", "main_quests_cache.json"),
                 ("leveling_guide", "leveling_guide_cache.json")
             ]:
@@ -1172,6 +1173,17 @@ def get_leveling_guide():
             return {"tiers": [], "total_tiers": 0}
     return CACHE["leveling_guide"]
 
+@app.get("/api/npc-directory")
+def get_npc_directory():
+    """All craft & exchange NPCs catalog from Thai client."""
+    if "npc_directory" not in CACHE:
+        f = Path(__file__).resolve().parent / "npc_directory_cache.json"
+        if f.exists():
+            CACHE["npc_directory"] = json.loads(f.read_text(encoding="utf-8"))
+        else:
+            return {"npcs": [], "categories": []}
+    return CACHE["npc_directory"]
+
 @app.get("/api/weekly-dungeons-guide")
 def get_weekly_dungeons_guide():
     """Weekly Dungeons Guide from Thai client."""
@@ -1289,6 +1301,9 @@ def _render_index_html(status_code: int = 200):
 @app.get("/dungeon/{rest:path}")
 @app.get("/guide")
 @app.get("/guide/{rest:path}")
+@app.get("/npcs")
+@app.get("/npcs/{rest:path}")
+@app.get("/npc/{rest:path}")
 @app.get("/patches")
 @app.get("/patch/{rest:path}")
 @app.get("/currency")

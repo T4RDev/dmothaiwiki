@@ -1977,11 +1977,57 @@ html[data-boot-route="jogress"] #dex-view-jogress { display: block !important; }
 html[data-boot-route="decks"] #dex-view-decks { display: block !important; }
 html[data-boot-route="seals"] #dex-view-seals { display: block !important; }
 html[data-boot-route="dungeons"] #tab-dungeons { display: block; }
+html[data-boot-route="guide"] #tab-guide { display: block; }
+html[data-boot-route="npcs"] #tab-npcs { display: block; }
 html[data-boot-route="tamers"] #tab-tamers { display: block; }
 html[data-boot-route="patches"] #tab-patches { display: block; }
 html[data-boot-route="currency"] #tab-currency { display: block; }
 html[data-boot-route="digimon-detail"] #view-digimon-detail,
 html[data-boot-route="not-found"] #view-not-found { display: block !important; }
+
+/* NPC & Exchange Directory */
+.npc-dir-list { display: flex; flex-direction: column; gap: 12px; }
+.npc-dir-card {
+  background: var(--bg-card, rgba(15, 23, 42, 0.72));
+  border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: border-color 0.2s ease;
+}
+.npc-dir-card:hover { border-color: rgba(56, 189, 248, 0.45); }
+.npc-dir-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+}
+.npc-dir-summary::-webkit-details-marker { display: none; }
+.npc-dir-left { display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 1; }
+.npc-dir-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.npc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); color: #cbd5e1;
+}
+.npc-badge.map { border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.12); color: #fde68a; }
+.npc-badge.event { border-color: rgba(148, 163, 184, 0.3); background: rgba(148, 163, 184, 0.1); color: #94a3b8; }
+.npc-badge.cnt { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); color: #38bdf8; }
+.npc-badge.exch { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+.npc-open-link { font-size: 0.74rem !important; padding: 4px 10px !important; text-decoration: none; }
+.npc-dir-previews {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px;
+  border-top: 1px dashed rgba(255,255,255,0.08);
+}
+.npc-prev-chip {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; color: #e2e8f0;
+  background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.07);
+  padding: 3px 8px; border-radius: 7px;
+}
+.npc-prev-chip img { width: 18px; height: 18px; object-fit: contain; }
+.npc-dir-dialog { font-size: 0.78rem; color: var(--text-sub); margin-top: 6px; line-height: 1.45; }
 
 /* Loading Skeletons */
 @keyframes skel-shimmer {

@@ -1,7 +1,7 @@
 // Digimon Thai Wiki - Interactive SPA Engine
 // Offline-first client. Digimon dex + dmowiki-style dossier with full evolution tree.
 
-const TABS = ['home', 'digimon', 'tamers', 'dungeons', 'guide', 'patches', 'currency'];
+const TABS = ['home', 'digimon', 'tamers', 'dungeons', 'guide', 'npcs', 'patches', 'currency'];
 
 const STATE = {
   currentTab: 'home',
@@ -400,6 +400,16 @@ function handleRoute() {
     showDexView('eggs');
     if (ekey) openEgg(ekey);
     else closeEgg(true);
+  } else if (rawRoute === 'npcs' || rawRoute.startsWith('npcs/')) {
+    const catParam = rawRoute.startsWith('npcs/') ? decodeURIComponent(rawRoute.slice(5)).trim() : '';
+    NPC_DIR.singleId = 0;
+    if (catParam) NPC_DIR.category = catParam;
+    showTab('npcs');
+  } else if (rawRoute.startsWith('npc/')) {
+    const nid = Number(decodeURIComponent(rawRoute.slice(4)).trim());
+    if (!Number.isFinite(nid) || nid <= 0) { showNotFoundPage(rawRoute); return; }
+    NPC_DIR.singleId = nid;
+    showTab('npcs');
   } else if (rawRoute === 'guide' || rawRoute.startsWith('guide/')) {
     const chParam = rawRoute.startsWith('guide/') ? decodeURIComponent(rawRoute.slice(6)).trim() : '';
     const targetMode = (chParam === 'leveling') ? 'leveling' : ((chParam === 'weekly' || chParam === 'dungeons') ? 'weekly' : 'quests');
@@ -537,6 +547,7 @@ function showTab(tabId) {
   if (tabId === 'tamers') { loadTamers(); }
   if (tabId === 'dungeons') { loadDungeons(); }
   if (tabId === 'guide') { loadGuide(); }
+  if (tabId === 'npcs') { loadNpcDirectory(); }
   if (tabId === 'patches') { loadPatches(); if (!getRoutePath().startsWith('patch/')) closePatch(true); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2159,7 +2170,7 @@ function exchBlock(n) {
       ${SKEL.exchange(4)}</div></details>`;
 }
 
-async function openExchange(npcId, boxId) {
+async function openExchange(npcId, boxId, initialQuery = '') {
   const box = document.getElementById(boxId);
   if (!box || box.dataset.ready) return;
   if (!EXCH_CACHE[npcId]) {
@@ -2177,6 +2188,8 @@ async function openExchange(npcId, boxId) {
     </div>
     <div class="dg-exch-list"></div>
     <div class="dg-exch-pages"></div>`;
+  const inp = box.querySelector('.dg-exch-search');
+  if (inp && initialQuery) inp.value = initialQuery;
   renderExchange(boxId);
 }
 
@@ -2225,6 +2238,152 @@ function gotoExchangePage(boxId, p) {
 
 function toggleExchangeGroups(boxId, open) {
   document.querySelectorAll(`#${boxId} .dg-exch-group`).forEach(d => { d.open = open; });
+}
+
+// ---- NPC & Exchange Directory (/npcs & /npc/:id) ----------------------------------------------------
+const NPC_DIR = {
+  data: null,
+  category: 'all',
+  mapFilter: 'all',
+  onMapOnly: false,
+  search: '',
+  singleId: 0
+};
+let _npcSearchTimer = null;
+
+async function loadNpcDirectory() {
+  const listEl = document.getElementById('npc-dir-list');
+  if (!NPC_DIR.data) {
+    if (listEl) listEl.innerHTML = SKEL.exchange(6);
+    try {
+      const res = await fetch('/api/npc-directory');
+      NPC_DIR.data = await res.json();
+    } catch (e) {
+      if (listEl) listEl.innerHTML = '<div class="empty-note">โหลดข้อมูล NPC &amp; แลกของไม่สำเร็จ กรุณาลองรีเฟรช</div>';
+      return;
+    }
+  }
+  renderNpcDirectory();
+}
+
+function setNpcCategory(cat) {
+  NPC_DIR.singleId = 0;
+  NPC_DIR.category = cat || 'all';
+  renderNpcDirectory();
+}
+
+function setNpcMapFilter(mapName) {
+  NPC_DIR.singleId = 0;
+  NPC_DIR.mapFilter = mapName || 'all';
+  renderNpcDirectory();
+}
+
+function toggleNpcOnMapOnly() {
+  NPC_DIR.singleId = 0;
+  NPC_DIR.onMapOnly = !NPC_DIR.onMapOnly;
+  renderNpcDirectory();
+}
+
+function onNpcSearchChange() {
+  clearTimeout(_npcSearchTimer);
+  _npcSearchTimer = setTimeout(() => {
+    const inp = document.getElementById('npc-search-input');
+    NPC_DIR.singleId = 0;
+    NPC_DIR.search = (inp ? inp.value : '').trim();
+    renderNpcDirectory();
+  }, 160);
+}
+
+function renderNpcDirectory() {
+  const d = NPC_DIR.data;
+  if (!d) return;
+  const allNpcs = d.npcs || [];
+
+  const sumEl = document.getElementById('npc-dir-summary');
+  if (sumEl) sumEl.textContent = `${d.total_npcs || allNpcs.length} NPC (${d.on_map_npcs || 0} บนแมพ) · ${(d.total_trades || 0).toLocaleString()} รายการ`;
+
+  const catBox = document.getElementById('npc-cat-pills');
+  if (catBox) {
+    catBox.innerHTML = (d.categories || []).map(c =>
+      `<a href="${c.id === 'all' ? '/npcs' : '/npcs/' + encodeURIComponent(c.id)}" class="filter-pill${NPC_DIR.category === c.id ? ' active' : ''}" onclick="event.preventDefault(); setNpcCategory('${esc(c.id)}')">${esc(c.label)} <small>${c.count}</small></a>`
+    ).join('');
+  }
+
+  const mapBox = document.getElementById('npc-map-pills');
+  if (mapBox) {
+    const mapCounts = {};
+    allNpcs.filter(n => n.on_map).forEach(n => { mapCounts[n.map] = (mapCounts[n.map] || 0) + 1; });
+    const topMaps = Object.entries(mapCounts).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    mapBox.innerHTML = `<button class="filter-pill${NPC_DIR.mapFilter === 'all' ? ' active' : ''}" onclick="setNpcMapFilter('all')">ทุกแมพ</button>` +
+      topMaps.map(([m, c]) => `<button class="filter-pill${NPC_DIR.mapFilter === m ? ' active' : ''}" onclick="setNpcMapFilter('${esc(m)}')">${esc(m)} <small>${c}</small></button>`).join('');
+  }
+
+  const onMapBtn = document.getElementById('npc-onmap-toggle');
+  if (onMapBtn) onMapBtn.classList.toggle('active', NPC_DIR.onMapOnly);
+
+  const singleBack = document.getElementById('npc-single-back');
+  if (singleBack) singleBack.style.display = NPC_DIR.singleId ? '' : 'none';
+
+  const q = NPC_DIR.search.toLowerCase();
+  let shown = allNpcs;
+  if (NPC_DIR.singleId) {
+    shown = allNpcs.filter(n => n.id === NPC_DIR.singleId);
+    if (!shown.length) { showNotFoundPage(`npc/${NPC_DIR.singleId}`); return; }
+    document.title = `${shown[0].name} - NPC & แลกของ - DMO Thai Wiki`;
+  } else {
+    document.title = 'NPC & แลกของต่างๆ - DMO Thai Wiki';
+    shown = allNpcs.filter(n => {
+      if (NPC_DIR.category !== 'all' && n.category !== NPC_DIR.category) return false;
+      if (NPC_DIR.onMapOnly && !n.on_map) return false;
+      if (NPC_DIR.mapFilter !== 'all' && n.map !== NPC_DIR.mapFilter) return false;
+      if (q && !(n.search_text || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  const listEl = document.getElementById('npc-dir-list');
+  if (!listEl) return;
+  if (!shown.length) {
+    listEl.innerHTML = `<div class="empty-note">ไม่พบ NPC หรือไอเทมที่ตรงกับ "${esc(NPC_DIR.search)}"</div>`;
+    return;
+  }
+
+  const autoOpen = Boolean(NPC_DIR.singleId) || (Boolean(q) && shown.length <= 5);
+  const srcLabel = s => s === 'both' ? 'ผลิต + ร้านแลก' : (s === 'exchange' ? 'ร้านแลกของ' : 'ผลิต / คราฟต์');
+
+  listEl.innerHTML = shown.map(n => {
+    const boxId = `npc-ex-${n.id}`;
+    const qSafe = esc(NPC_DIR.search).replace(/'/g, '&#39;');
+    const previews = (n.preview || []).map(p =>
+      `<span class="npc-prev-chip">${p.item.icon ? `<img src="${esc(p.item.icon)}" alt="" onerror="this.remove()">` : ''}<span>${esc(p.item.name)}</span></span>`
+    ).join('');
+    return `
+      <details class="npc-dir-card dg-exch" ${autoOpen ? 'open' : ''} ontoggle="if(this.open) openExchange(${n.id}, '${boxId}', '${qSafe}')">
+        <summary class="npc-dir-summary">
+          <div class="npc-dir-left">
+            ${n.icon ? `<img class="dg-npc-pic big" src="${esc(n.icon)}" alt="" onerror="this.src='/images/ui/ui_shop.png';">` : `<span class="dg-npc-pic big none"><img src="/images/ui/ui_shop.png" style="width:26px;height:26px" alt=""></span>`}
+            <div>
+              <div style="font-size:1rem;font-weight:700;color:#f8fafc;">${esc(n.name)}${n.title ? ` <span class="muted" style="font-weight:500;font-size:0.86rem;">&lt;${esc(n.title)}&gt;</span>` : ''}</div>
+              <div class="npc-dir-badges" style="margin-top:4px;">
+                <span class="npc-badge ${n.on_map ? 'map' : 'event'}">${n.on_map ? `📍 ${esc(n.map)}` : `⏳ ${esc(n.map)}`}</span>
+                <span class="npc-badge cnt">${n.total.toLocaleString()} รายการ (${n.groups} กลุ่ม)</span>
+                <span class="npc-badge ${n.source === 'exchange' ? 'exch' : ''}">${srcLabel(n.source)}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;" onclick="event.stopPropagation()">
+            <a href="/npc/${n.id}" class="preset-btn npc-open-link" title="คลิกขวาเพื่อ Open link in new tab หรือเปิดเฉพาะ NPC นี้">เปิดหน้ารายการ</a>
+          </div>
+        </summary>
+        ${n.dialog ? `<div class="npc-dir-dialog">“${esc(n.dialog)}”</div>` : ''}
+        ${previews ? `<div class="npc-dir-previews">${previews}</div>` : ''}
+        <div class="dg-exch-box" id="${boxId}" style="margin-top:12px;">${SKEL.exchange(4)}</div>
+      </details>`;
+  }).join('');
+
+  if (autoOpen) {
+    shown.forEach(n => openExchange(n.id, `npc-ex-${n.id}`, NPC_DIR.search));
+  }
 }
 
 // ==========================================
