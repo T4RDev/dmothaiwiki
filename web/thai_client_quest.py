@@ -149,7 +149,8 @@ def evolution_slots():
     return slots, opens
 
 
-JOG = re.compile(r"โจเกรส|jogress|jogrss|jogres|quset", re.I)
+JOG = re.compile(r"โจเกรส|jogress|jogrss|jogres|quset|^<เอ็กซามอน|^ฟานลอนมอน\s*\(ชิน\)|^โอกุโดมอน$", re.I)
+SKIP_JOG = re.compile(r"เควสฉายา|<ฉายา>")
 
 
 def _clean(s):
@@ -216,7 +217,8 @@ def build():
                   and any(w["type"] == 2 and w["value"] in jog_items for w in r["rew"])}
     lines, seen_sig = {}, set()
     for qid, s in strs.items():
-        if qid not in recs or not (JOG.search(s[0] + " " + s[1]) or s[0].strip() in extra_cats):
+        cat = s[0].strip()
+        if qid not in recs or SKIP_JOG.search(cat + " " + s[1]) or not (JOG.search(cat) or JOG.search(s[1]) or cat in extra_cats):
             continue
         r = recs[qid]
         cat = s[0].strip() or "<โจเกรส>"
@@ -298,7 +300,7 @@ def build():
             "auto_start": not r["start_npc"],
             "objectives": objectives, "rewards": rewards,
         }
-        sig = (cat, q["title"], tuple(need_ids), json.dumps(q["objectives"], ensure_ascii=False),
+        sig = (cat, q["title"], tuple(pre.get(0, [])), tuple(need_ids), json.dumps(q["objectives"], ensure_ascii=False),
                json.dumps(q["rewards"], ensure_ascii=False))
         if sig in seen_sig:  # the client keeps old + new copies of some quests
             continue
