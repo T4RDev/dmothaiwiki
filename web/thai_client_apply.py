@@ -38,29 +38,53 @@ class ClientEvo:
                 self.by_slug[d["slug"]] = {**r, "client_id": int(cid)}
 
     _pics = None
+    _folder_pics = None
 
     @classmethod
-    def client_picture(cls, cid):
-        """/images/client_digimon/<id>.png from the client's own Digimon picture (<7-digit id>_<name>l.png)."""
-        if cls._pics is None:
-            import thai_client_evo as E
-            cls._pics = {}
-            root = E.CRACK / "out_images" / "data" / "digimon"
-            if root.exists():
-                for f in root.glob("*/*.png"):
-                    m = re.match(r"0(\d{6})_.*l\.png$", f.name, re.I)
-                    if m:
-                        cls._pics.setdefault(int(m.group(1)), f)
-        src = cls._pics.get(int(cid))
-        if not src:
+    def _index_pics(cls):
+        if cls._pics is not None:
+            return
+        import thai_client_evo as E
+        cls._pics = {}
+        cls._folder_pics = {}
+        root = E.CRACK / "out_images" / "data" / "digimon"
+        if root.exists():
+            # Rank: *l.png (large) > *s.png (small) > *_evo.png
+            cand = {}
+            for f in root.glob("*/*.png"):
+                m = re.match(r"0*(\d{4,7})_(.+?)\.png$", f.name, re.I)
+                if m:
+                    cid = int(m.group(1))
+                    tail = m.group(2).lower()
+                    prio = 3 if tail.endswith("l") else (2 if tail.endswith("s") else (1 if tail.endswith("_evo") else 0))
+                    if prio > cand.get(cid, (-1, None))[0]:
+                        cand[cid] = (prio, f)
+                fd = f.parent.name.lower()
+                tail = f.stem.lower()
+                fprio = 3 if tail.endswith("l") else (2 if tail.endswith("s") else (1 if tail.endswith("_evo") else 0))
+                if fprio > cls._folder_pics.get(fd, (-1, None))[0]:
+                    cls._folder_pics[fd] = (fprio, f)
+            cls._pics = {k: v[1] for k, v in cand.items()}
+            cls._folder_pics = {k: v[1] for k, v in cls._folder_pics.items()}
+
+    @classmethod
+    def client_picture(cls, cid, folder=""):
+        """/images/client_digimon/<id>.png from the client's own Digimon picture."""
+        cls._index_pics()
+        src = cls._pics.get(int(cid)) if cid else None
+        key = str(int(cid)) if cid else ""
+        if not src and folder:
+            src = cls._folder_pics.get(folder.lower())
+            key = re.sub(r"[^a-z0-9_-]", "_", folder.lower())
+        if not src or not key:
             return ""
         out = HERE.parent / "output" / "images" / "client_digimon"
         out.mkdir(parents=True, exist_ok=True)
-        dest = out / f"{int(cid)}.png"
+        dest = out / f"{key}.png"
         if not dest.exists():
             import shutil
             shutil.copyfile(src, dest)
-        return f"/images/client_digimon/{int(cid)}.png"
+        return f"/images/client_digimon/{key}.png"
 
     def apply(self, p):
         r = self.by_slug.get(p["slug"])
@@ -100,3 +124,144 @@ class ClientEvo:
                 p["unlock_level"] = str(r["unlock_level"])
         else:
             p["unlock_items"] = []
+
+
+def _fmt_float(val, suffix=""):
+    s = f"{val:.3f}".rstrip("0").rstrip(".")
+    return f"{s}{suffix}" if s and s != "0" else "-"
+
+
+def _fmt_pct(val):
+    s = f"{val:.2f}".rstrip("0").rstrip(".")
+    return f"{s}%"
+
+
+class ClientStats:
+    """Authoritative Lv.1 Base Stats, AS, CT, HT, EV, client_id and portrait fallback from digimonlistdata.bin."""
+
+    def __init__(self, dex):
+        import struct
+        import thai_client_evo as E
+        self.bin_stats = {}
+        bin_path = E.CRACK / "out_decrypted" / "data" / "bin" / "table" / "digimonlistdata.bin"
+        if not bin_path.exists():
+            self.by_slug = {}
+            return
+        b = bin_path.read_bytes()
+        names = E.digimon_names()
+        for cid in names:
+            pat = struct.pack("<I", cid)
+            pos = 4
+            while True:
+                idx = b.find(pat, pos)
+                if idx < 0 or idx + 28 > len(b):
+                    break
+                if struct.unpack_from("<I", b, idx + 24)[0] == cid:
+                    s = struct.unpack_from("<10H", b, idx + 4)
+                    if 100 <= s[7] <= 10000:
+                        self.bin_stats[cid] = {
+                            "HP": s[0], "DS": s[1], "DE": s[2],
+                            "EV": round(s[3] / 100.0, 2),
+                            "CT": round(s[5] / 100.0, 2),
+                            "AT": s[6],
+                            "AS": round(s[7] / 1000.0, 3),
+                            "HT": s[9],
+                        }
+                        break
+                pos = idx + 1
+
+        matcher = ClientMatcher(dex)
+        cands_by_slug = {}
+        for cid in sorted(self.bin_stats):
+            if 76000 <= cid < 77000:
+                continue
+            d = matcher.find(cid, names.get(cid, ""))
+            if d:
+                cands_by_slug.setdefault(d["slug"], []).append(cid)
+
+        self.by_slug = {}
+        for slug, cids in cands_by_slug.items():
+            # Prefer playable IDs (30000+ or starter In-Training 21133..21137), lowest first
+            play = [c for c in cids if c >= 30000 or 21130 <= c < 21200]
+            pick = play[0] if play else cids[0]
+            self.by_slug[slug] = pick
+
+    @staticmethod
+    def _num(v):
+        try:
+            s = str(v or "").replace("%", "").replace(",", "").strip()
+            if not s or s == "-":
+                return None
+            return float(s)
+        except Exception:
+            return None
+
+    def apply(self, p):
+        cid = p.get("client_id") or self.by_slug.get(p["slug"])
+        if cid and not p.get("client_id"):
+            p["client_id"] = cid
+        if not p.get("icon") or not p.get("image"):
+            pic = ClientEvo.client_picture(cid, p.get("thai_model", ""))
+            if pic:
+                if not p.get("image"):
+                    p["image"] = pic
+                if not p.get("icon"):
+                    p["icon"] = pic
+        bs = self.bin_stats.get(cid)
+        if not bs:
+            return
+        stats = p.setdefault("stats", {})
+
+        # 1. Scaling stats: HP, DS, AT, DE
+        for k in ("HP", "DS", "AT", "DE"):
+            val = bs[k]
+            if val <= 0:
+                continue
+            st = stats.setdefault(k, {"max": "-", "base": "-"})
+            ob = self._num(st.get("base"))
+            om = self._num(st.get("max"))
+            if ob is None or ob <= 0:
+                st["base"] = str(val)
+                st["base_th_server"] = True
+            elif not st.get("base_th_server") and int(round(ob)) != val:
+                if om is not None and om > 0:
+                    st["max"] = str(round(om * val / ob))
+                st["base"] = str(val)
+                st["base_th_server"] = True
+
+        # 2. Fixed combat stats: AS, HT (identical at Lv.1 and Lv.Max)
+        as_str = _fmt_float(bs["AS"])
+        if as_str != "-":
+            st_as = stats.setdefault("AS", {"max": "-", "base": "-"})
+            cur_as = self._num(st_as.get("max"))
+            if cur_as is None or cur_as <= 0 or cur_as > 10 or abs(cur_as - bs["AS"]) > 0.05:
+                st_as["base"] = as_str
+                st_as["max"] = as_str
+
+        if bs["HT"] > 0:
+            st_ht = stats.setdefault("HT", {"max": "-", "base": "-"})
+            cur_ht = self._num(st_ht.get("max"))
+            if cur_ht is None or cur_ht <= 0 or int(round(cur_ht)) != bs["HT"]:
+                st_ht["base"] = str(bs["HT"])
+                st_ht["max"] = str(bs["HT"])
+
+        # 3. EV (identical at Lv.1 and Lv.Max) & CT (base from client; keep valid wiki CT.max)
+        if bs["EV"] > 0:
+            st_ev = stats.setdefault("EV", {"max": "-", "base": "-"})
+            ev_str = _fmt_pct(bs["EV"])
+            cb = self._num(st_ev.get("base"))
+            cm = self._num(st_ev.get("max"))
+            if cb is None or cb <= 0 or cb > 200 or abs(cb - bs["EV"]) > 0.05:
+                st_ev["base"] = ev_str
+            if cm is None or cm <= 0 or cm > 200 or abs(cm - bs["EV"]) > 0.05:
+                st_ev["max"] = ev_str
+
+        if bs["CT"] > 0:
+            st_ct = stats.setdefault("CT", {"max": "-", "base": "-"})
+            ct_str = _fmt_pct(bs["CT"])
+            cb = self._num(st_ct.get("base"))
+            if cb is None or cb <= 0 or cb > 200 or abs(cb - bs["CT"]) > 0.05:
+                st_ct["base"] = ct_str
+            cm = self._num(st_ct.get("max"))
+            if cm is not None and cm > 200:
+                st_ct["max"] = "-"

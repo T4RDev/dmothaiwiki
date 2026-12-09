@@ -166,6 +166,15 @@ class ClientLines:
 EGG_TYPE = {2073856: "Beast", 2074112: "Rock", 2074368: "Devil", 2074624: "Bird", 2074880: "Dragon",
             2075136: "Plant", 2075392: "Fire", 2075648: "Insectoid", 2075904: "Aquatic"}
 _NOT_PLAIN = re.compile(r"ระดับ|ไข่มอลล์|เมอร์เช|เมอร์เซ|สุ่ม|กิจกรรม|จัมปิ้ง|Mercenary|DigiEgg|^-$")
+_BAD_FALLBACK = re.compile(r"สุ่ม|จัมปิ้ง|Mercenary|DigiEgg|^-")
+
+
+def _clean_fallback_egg(nm):
+    s = re.sub(r"\[[^\]]*กิจกรรม[^\]]*\]", "", nm or "")
+    s = re.sub(r"\[(?:ร่าง)?(?:เต็มวัย|สมบูรณ์|สุดยอด|วัยทารก)[^\]]*\]", "", s)
+    s = re.sub(r"\((?:ไข่มอลล์|เมอร์เชนารี)\)", "", s)
+    s = re.sub(r"[-\s]*ระดับ\s*\d+(?:\s*-\s*\d+)?", "", s)
+    return _clean(s).replace("ดิจิทามะ", " ดิจิทามะ").replace("  ดิจิทามะ", " ดิจิทามะ").strip()
 
 
 def _u32(a, b):
@@ -183,6 +192,7 @@ def egg_table(lines):
     item_names = {x["id"]: (x.get("fields") or [""])[0]
                   for x in json.loads((E.CRACK / "out_json/language/item_str.json").read_text(encoding="utf-8"))}
     out = {}
+    fallback = {}
     for r in rows:
         iid, base = _u32(r[0], r[1]), _u32(r[2], r[3])
         if 76000 <= base < 77000:          # "ไข่จัมปิ้ง" event copies of an existing line
@@ -190,8 +200,17 @@ def egg_table(lines):
         e = out.setdefault(base, {"item": 0, "name": "", "data_type": EGG_TYPE.get(_u32(r[6], r[7]), ""),
                                   "amount": (r[8] >> 8) & 0xFF})
         nm = _clean(item_names.get(iid, ""))
-        if not e["name"] and nm and re.search(r"[\u0e00-\u0e7f]", nm) and not _NOT_PLAIN.search(nm):
+        if not nm or not re.search(r"[\u0e00-\u0e7f]", nm):
+            continue
+        if not e["name"] and not _NOT_PLAIN.search(nm):
             e["item"], e["name"] = iid, nm
+        elif base not in fallback and "ดิจิทามะ" in nm and not _BAD_FALLBACK.search(nm):
+            cleaned = _clean_fallback_egg(nm)
+            if cleaned:
+                fallback[base] = (iid, cleaned)
+    for base, e in out.items():
+        if not e["name"] and base in fallback:
+            e["item"], e["name"] = fallback[base]
     # one line listed twice under two ids (same Digimon, same evolution chain): keep the lower id
     seen = {}
     for b in sorted(out):

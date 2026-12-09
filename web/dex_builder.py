@@ -34,7 +34,7 @@ INFOBOX_LABELS = [
 ]
 EVO_PREFIXES = {"Jogress"}
 # Raid bosses / enemies / NPC copies share the infobox template but aren't playable
-NON_PLAYABLE = re.compile(r"\((Raid|Enemy|NPC|Weakened|The Ruler of)", re.I)
+NON_PLAYABLE = re.compile(r"\((Raid|Enemy|NPC|The Ruler of)", re.I)
 ATTACKER_TYPES = ["Short Attacker", "Near Attacker", "Quick Attacker", "Defender"]
 
 THAI = {
@@ -432,6 +432,8 @@ class Dex:
         attribute = first("Attribute")
         attribute = canon.get(attribute.lower(), attribute)
         element = first("Elemental Attribute")
+        if element.lower() in ("info needed", "missing elemental attribute"):
+            element = ""
         element = canon.get(element.lower(), element)
         attacker = next((a for a in ATTACKER_TYPES if a in cats), "")
         form = first("Form")

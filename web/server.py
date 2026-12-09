@@ -158,7 +158,13 @@ def parse_stat_name(name: str) -> Optional[str]:
 def clean_stat_val(val_str: str) -> str:
     if not val_str:
         return "-"
-    return val_str.replace(" ", "").replace(",", "").strip()
+    s = val_str.replace(" ", "").strip()
+    # Convert European comma decimals (e.g. "39,76%", "2,5", "54,13") before removing thousands commas
+    s = re.sub(r",(\d{1,2})(%?)$", r".\1\2", s)
+    s = s.replace(",", "").strip()
+    if s in ("", "%", "0", "0%", "0.0%"):
+        return "-"
+    return s
 
 def extract_combat(data: dict) -> dict:
     """Stats (max/base), skills with Lv.1-25 damage, rank passives and lore from a page."""
@@ -175,6 +181,11 @@ def extract_combat(data: dict) -> dict:
                     if key:
                         max_v = clean_stat_val(str(row[2]))
                         base_v = clean_stat_val(str(row[3])) if len(row) > 3 else max_v
+                        if key in ("CT", "EV"):
+                            if max_v != "-" and not max_v.endswith("%"):
+                                max_v += "%"
+                            if base_v != "-" and not base_v.endswith("%"):
+                                base_v += "%"
                         stats[key] = {"max": max_v, "base": base_v}
 
     meta = {}

@@ -676,8 +676,9 @@ function renderDigimonGrid(items) {
   }
 
   grid.innerHTML = items.map(d => {
-    const hp = d.stats?.HP?.max !== '-' ? d.stats?.HP?.max : (d.stats?.HP?.base || '-');
-    const at = d.stats?.AT?.max !== '-' ? d.stats?.AT?.max : (d.stats?.AT?.base || '-');
+    const _sv = s => (s && s !== '-' && s !== '0' && s !== '0%' && s !== '%') ? s : null;
+    const hp = _sv(d.stats?.HP?.max) || _sv(d.stats?.HP?.base) || '-';
+    const at = _sv(d.stats?.AT?.max) || _sv(d.stats?.AT?.base) || '-';
     return `
       <a class="digi-card" href="${digiHref(d.slug)}">
         <div class="card-rank">${rankBadge(d)}</div>
