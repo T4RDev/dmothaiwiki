@@ -21,13 +21,26 @@ def clean_item_name(s):
     return re.sub(r"\s+:", " :", s)
 
 
+SLUG_CLIENT_ALIAS = {"OuRyumon": 61048}
+
+ATTR_MAP = {
+    1: ("None", "ไม่มี", "/images/None.png"),
+    2: ("Data", "ดาต้า", "/images/Data.png"),
+    3: ("Vaccine", "วัคซีน", "/images/Vaccine.png"),
+    4: ("Virus", "ไวรัส", "/images/Virus.png"),
+    5: ("Unknown", "อันโนว์น", "/images/Unknown_Attribute.png"),
+}
+
+
 class ClientEvo:
     def __init__(self, dex):
         p = HERE / "thai_evo_unlock.json"
         self.records = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
         m = ClientMatcher(dex)
-        self.by_slug, self.unmatched = {}, []
+        self.by_slug, self.by_cid, self.unmatched = {}, {}, []
         for cid, r in self.records.items():
+            rec = {**r, "client_id": int(cid)}
+            self.by_cid[int(cid)] = rec
             d = m.find(cid, r["name_th"])
             if not d:
                 self.unmatched.append((cid, r["name_th"]))
@@ -35,7 +48,7 @@ class ClientEvo:
             prev = self.by_slug.get(d["slug"])
             # several client slots can point at one wiki page (other evolution trees): keep the one with an item
             if prev is None or (not prev.get("item") and r.get("item")):
-                self.by_slug[d["slug"]] = {**r, "client_id": int(cid)}
+                self.by_slug[d["slug"]] = rec
 
     _pics = None
     _folder_pics = None
@@ -88,6 +101,8 @@ class ClientEvo:
 
     def apply(self, p):
         r = self.by_slug.get(p["slug"])
+        if not r and p["slug"] in SLUG_CLIENT_ALIAS:
+            r = self.by_cid.get(SLUG_CLIENT_ALIAS[p["slug"]])
         if not r:
             return
         p["client_id"] = r["client_id"]
@@ -98,6 +113,8 @@ class ClientEvo:
                 p["image"] = f"/images/{p['title']}(delete).png" if old.exists() else pic
             if not p.get("icon"):
                 p["icon"] = pic or p.get("image", "")
+        if r.get("unlock_level"):
+            p["unlock_level"] = str(r["unlock_level"])
         multi = [x for x in (r.get("items") or []) if x.get("item")]
         if len(multi) > 1:  # Jogress: one item from each partner's line
             out = []
@@ -108,8 +125,6 @@ class ClientEvo:
                             "th": f"{name} × {amt}" if amt > 1 else name, "icon": x["item"].get("icon", ""),
                             "qty": amt, "client_item_id": x["item"].get("id"), "source": "thai_client"})
             p["unlock_items"] = out
-            if r.get("unlock_level"):
-                p["unlock_level"] = str(r["unlock_level"])
             return
         it = r.get("item")
         if it:
@@ -120,8 +135,6 @@ class ClientEvo:
             same_as_wiki = bool(wiki) and "อีโวลูเตอร์" in name and wiki.lower().startswith("evoluter")
             p["unlock_items"] = [{"name": wiki if same_as_wiki else "", "th": label, "icon": it.get("icon", ""),
                                   "qty": amt, "client_item_id": it.get("id"), "source": "thai_client"}]
-            if r.get("unlock_level"):
-                p["unlock_level"] = str(r["unlock_level"])
         else:
             p["unlock_items"] = []
 
@@ -159,6 +172,7 @@ class ClientStats:
                 if struct.unpack_from("<I", b, idx + 24)[0] == cid:
                     s = struct.unpack_from("<10H", b, idx + 4)
                     if 100 <= s[7] <= 10000:
+                        attr = b[idx + 51] if idx + 52 <= len(b) else 0
                         self.bin_stats[cid] = {
                             "HP": s[0], "DS": s[1], "DE": s[2],
                             "EV": round(s[3] / 100.0, 2),
@@ -166,6 +180,7 @@ class ClientStats:
                             "AT": s[6],
                             "AS": round(s[7] / 1000.0, 3),
                             "HT": s[9],
+                            "attr": attr,
                         }
                         break
                 pos = idx + 1
@@ -197,7 +212,9 @@ class ClientStats:
             return None
 
     def apply(self, p):
-        cid = p.get("client_id") or self.by_slug.get(p["slug"])
+        if not p.get("icon") and p.get("image"):
+            p["icon"] = p["image"]
+        cid = p.get("client_id") or SLUG_CLIENT_ALIAS.get(p["slug"]) or self.by_slug.get(p["slug"])
         if cid and not p.get("client_id"):
             p["client_id"] = cid
         if not p.get("icon") or not p.get("image"):
@@ -210,6 +227,9 @@ class ClientStats:
         bs = self.bin_stats.get(cid)
         if not bs:
             return
+        attr_info = ATTR_MAP.get(bs.get("attr"))
+        if attr_info and p.get("attribute") != attr_info[0]:
+            p["attribute"], p["attribute_th"], p["attribute_icon"] = attr_info
         stats = p.setdefault("stats", {})
 
         # 1. Scaling stats: HP, DS, AT, DE
@@ -265,3 +285,45 @@ class ClientStats:
             cm = self._num(st_ct.get("max"))
             if cm is not None and cm > 200:
                 st_ct["max"] = "-"
+
+
+class ClientRide:
+    """Authoritative Thai-server Riding Mode items from digimonride.bin (web/thai_ride.json)."""
+
+    def __init__(self, dex):
+        p = HERE / "thai_ride.json"
+        self.records = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        m = ClientMatcher(dex)
+        self.by_slug = {}
+        for cid, r in self.records.items():
+            d = m.find(cid, r.get("name_th", ""))
+            if d and d["slug"] not in self.by_slug:
+                self.by_slug[d["slug"]] = {**r, "client_id": int(cid)}
+
+    def apply(self, p):
+        if not self.records:
+            return
+        cid = p.get("client_id") or SLUG_CLIENT_ALIAS.get(p["slug"]) or (self.by_slug.get(p["slug"]) or {}).get("client_id")
+        rec = (self.records.get(str(cid)) if cid else None) or self.by_slug.get(p["slug"])
+        if rec:
+            if not p.get("client_id"):
+                p["client_id"] = int(rec.get("client_id") or rec.get("type"))
+            p["can_ride"] = "Yes"
+            out = []
+            for it in rec.get("items") or []:
+                name = clean_item_name(it.get("name_th", ""))
+                amt = it.get("amount") or 1
+                out.append({
+                    "name": "",
+                    "th": f"{name} × {amt}" if amt > 1 else name,
+                    "icon": it.get("icon", ""),
+                    "qty": amt,
+                    "client_item_id": it.get("id"),
+                    "source": "thai_client",
+                })
+            p["ride_items"] = out
+            p["ride_source"] = "ไฟล์เกมเซิร์ฟไทย"
+        elif cid:
+            p["can_ride"] = "No"
+            p["ride_items"] = []
+            p["ride_source"] = ""

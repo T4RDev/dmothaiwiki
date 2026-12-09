@@ -388,7 +388,8 @@ class Dex:
             d["attacker_type_th"] = sect("attacker_type").get(d["attacker_type"], d.get("attacker_type_th", ""))
             d["type_th"] = sect("type").get(d["type"], "")
             d["location_th"] = sect("location").get(d["location"], "")
-            d["families"] = [f for f in d["families"] if not junk.search(f["name"]) and len(f["name"]) < 40]
+            d["families"] = [f for f in d["families"]
+                             if not junk.search(f["name"]) and len(f["name"]) < 40 and f["name"] != d["title"] and sect("family").get(f["name"])]
             for f in d["families"]:
                 f["th"] = sect("family").get(f["name"], "")
             for it in d["unlock_items"] + d["ride_items"]:

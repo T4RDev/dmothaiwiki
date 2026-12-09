@@ -31,7 +31,7 @@ except Exception as _tme:
 from seal_master_client import build_seals
 import thai_patch as thai_patch_syncer
 from thai_patch_apply import ThaiPatch
-from thai_client_apply import ClientEvo
+from thai_client_apply import ClientEvo, ClientStats, ClientRide
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = BASE_DIR / "output"
@@ -368,6 +368,13 @@ def build_cache():
     except Exception as e:  # never block the site
         print("[WARN] Thai client unlock items failed:", e)
         client_evo = None
+    try:
+        client_stats = ClientStats(dex)
+        client_ride = ClientRide(dex)
+        print(f"[INIT] Thai client stats: {len(client_stats.by_slug)} | ride: {len(client_ride.by_slug)}/{len(client_ride.records)}")
+    except Exception as e:
+        print("[WARN] Thai client stats/ride failed:", e)
+        client_stats = client_ride = None
     digimon_list = []
     for d in dex.digimon:
         p = dex.public(d)
@@ -403,6 +410,10 @@ def build_cache():
         # dmowiki, patch notes and evolution_unlocks.json (name-matched catalogue, kept as fallback)
         if client_evo:
             client_evo.apply(p)
+        if client_stats:
+            client_stats.apply(p)
+        if client_ride:
+            client_ride.apply(p)
         p["passives_th"] = [dex.text_th(x) or x for x in p["passives"]] if any(dex.text_th(x) for x in p["passives"]) else []
         p["lore_th"] = dex.text_th(p["lore"])
         p.update(parse_effects(d["_data"].get("text", "")))

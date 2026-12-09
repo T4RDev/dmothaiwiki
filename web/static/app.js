@@ -759,8 +759,8 @@ function thEn(th, en) {
   return esc(th || en || '');
 }
 
-function itemList(items) {
-  return items.map(i => `<div class="ib-item">${iconImg(i.icon, i.name)}<span>${thEn(i.th, i.name)}</span></div>`).join('');
+function itemList(items, joinLabel) {
+  return items.map((i, idx) => `${idx > 0 && joinLabel ? `<div class="muted" style="font-size:0.74rem;margin:2px 0;">${esc(joinLabel)}</div>` : ''}<div class="ib-item">${iconImg(i.icon, i.th || i.name)}<span>${thEn(i.th, i.name)}</span></div>`).join('');
 }
 
 // "4.5 seconds cooldown" -> "คูลดาวน์ 4.5 วินาที" etc. (numbers are kept exactly as on the wiki)
@@ -925,7 +925,7 @@ async function showDigimonDetailPage(slug) {
               ${ibRow('Rank', d.rank ? `<div class="ib-item">${iconImg(d.rank_icon, d.rank)}<span style="color:${d.rank_color}; font-weight:800;">${esc(d.rank)}</span></div>` : '<span class="muted">— (ต่ำกว่าร่างสุดยอด)</span>')}
               ${ibRow('ปลดล็อกที่ระดับ', esc(d.unlock_level))}
               ${ibRow('ไอเทมปลดร่าง', itemList(d.unlock_items || []))}
-              ${ibRow('ไอเทมโหมดขี่', itemList(d.ride_items || []) + (d.ride_source && d.ride_source !== 'dmowiki' ? `<small class="muted">ที่มา: ${esc(d.ride_source)}</small>` : ''))}
+              ${ibRow('ไอเทมโหมดขี่', itemList(d.ride_items || [], (d.ride_items || []).length > 1 ? 'หรือ' : '') + (d.ride_source && d.ride_source !== 'dmowiki' ? `<small class="muted">ที่มา: ${esc(d.ride_source)}</small>` : ''))}
               ${ibRow('ร่าง', thEn(d.form_th, d.form))}
               ${ibRow('แอตทริบิวต์', d.attribute ? `<div class="ib-item">${iconImg(d.attribute_icon, d.attribute)}<span>${thEn(d.attribute_th, d.attribute)}</span></div>` : '')}
               ${ibRow('ธาตุ', d.element ? `<div class="ib-item">${iconImg(d.element_icon, d.element)}<span>${thEn(d.element_th, d.element)}</span></div>` : '')}

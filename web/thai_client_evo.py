@@ -22,6 +22,7 @@ if not (CRACK / "out_decrypted").exists():
     CRACK = Path(r"C:\Users\T4R\Desktop\AllWorks\CrackDMO")
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "thai_evo_unlock.json"
+RIDE_OUT = HERE / "thai_ride.json"
 ICON_OUT = HERE.parent / "output" / "images" / "client_items"
 
 
@@ -202,6 +203,54 @@ def apply_descriptions(result, names, its):
     print(f"[evo] {len(changed)} unlock items taken from item descriptions")
 
 
+def build_ride(names=None, its=None, by_section=None):
+    """Extract Riding Mode unlock items for every rideable Digimon from digimonride.bin."""
+    ride_bin = CRACK / "out_decrypted/data/bin/table/digimonride.bin"
+    if not ride_bin.exists():
+        print("[ride] digimonride.bin not found, skipping")
+        return {}
+    names = names if names is not None else digimon_names()
+    its = its if its is not None else items()
+    if by_section is None:
+        by_section = {}
+        for iid, it in its.items():
+            if it["section"]:
+                by_section.setdefault(it["section"], []).append(iid)
+    ICON_OUT.mkdir(parents=True, exist_ok=True)
+    b = ride_bin.read_bytes()
+    n = struct.unpack_from("<I", b, 0)[0]
+    ride_result = {}
+    for i in range(n):
+        cid, _m, sec1, q1, sec2, q2, _extra, speed, _sc, ride_type = struct.unpack_from("<IIIIIIIffI", b, 4 + i * 40)
+        entry_items = []
+        for sec, qty in ((sec1, q1), (sec2, q2)):
+            if not sec:
+                continue
+            cand = sorted(by_section.get(sec, []))
+            if not cand:
+                continue
+            # Prefer permanent standard item over [กิจกรรม] / boxes
+            iid = min(cand, key=lambda c: ("กิจกรรม" in its[c]["name"] or "[" in its[c]["name"] or "กล่อง" in its[c]["name"], c))
+            has_icon = save_icon(iid, its[iid].get("icon_id"))
+            entry_items.append({
+                "id": iid,
+                "name_th": its[iid]["name"],
+                "icon": f"/images/client_items/{iid}.png" if has_icon else "",
+                "amount": qty or 1,
+                "section": sec,
+            })
+        ride_result[str(cid)] = {
+            "type": cid,
+            "name_th": names.get(cid, ""),
+            "speed": round(speed, 1),
+            "ride_type": ride_type,
+            "items": entry_items,
+        }
+    RIDE_OUT.write_text(json.dumps(ride_result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[ride] {n} Digimon parsed -> {RIDE_OUT.name}")
+    return ride_result
+
+
 def build():
     names = digimon_names()
     valid = set(names)
@@ -241,6 +290,7 @@ def build():
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     with_item = sum(1 for r in result.values() if r["item"])
     print(f"[evo] {len(lines)} slots, {len(result)} Digimon, {with_item} need an unlock item -> {OUT.name}")
+    build_ride(names=names, its=its, by_section=by_section)
     return result
 
 

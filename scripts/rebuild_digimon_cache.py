@@ -57,9 +57,11 @@ def main():
     thai_patch = server.ThaiPatch(dex)
     client_evo = server.ClientEvo(dex)
     client_stats = server.ClientStats(dex) if hasattr(server, "ClientStats") else None
-    if client_stats is None:
-        from thai_client_apply import ClientStats
-        client_stats = ClientStats(dex)
+    client_ride = server.ClientRide(dex) if hasattr(server, "ClientRide") else None
+    if client_stats is None or client_ride is None:
+        from thai_client_apply import ClientStats, ClientRide
+        client_stats = client_stats or ClientStats(dex)
+        client_ride = client_ride or ClientRide(dex)
 
     digimon_list = []
     for d in dex.digimon:
@@ -94,6 +96,8 @@ def main():
             client_evo.apply(p)
         if client_stats:
             client_stats.apply(p)
+        if client_ride:
+            client_ride.apply(p)
         p["passives_th"] = [dex.text_th(x) or x for x in p["passives"]] if any(dex.text_th(x) for x in p["passives"]) else []
         p["lore_th"] = dex.text_th(p["lore"])
         p.update(server.parse_effects(d["_data"].get("text", "")))

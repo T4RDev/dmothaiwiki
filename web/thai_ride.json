@@ -1,0 +1,2868 @@
+{
+ "31028": {
+  "type": 31028,
+  "name_th": "โดริโมเกมอน",
+  "speed": 740.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "33005": {
+  "type": 33005,
+  "name_th": "สแปโรว์มอน",
+  "speed": 740.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "35028": {
+  "type": 35028,
+  "name_th": "โดริโมเกมอน",
+  "speed": 650.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41050,
+    "name_th": "ไรเดอร์วิงแบบมาตรฐาน",
+    "icon": "/images/client_items/41050.png",
+    "amount": 1,
+    "section": 60904
+   }
+  ]
+ },
+ "41009": {
+  "type": 41009,
+  "name_th": "ไนท์เชสมอน แบล็ค",
+  "speed": 780.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41011": {
+  "type": 41011,
+  "name_th": "คิวบีมอน",
+  "speed": 765.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41012": {
+  "type": 41012,
+  "name_th": "ไนท์เชสมอน ไวท์",
+  "speed": 780.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41027": {
+  "type": 41027,
+  "name_th": "ซีดรามอน",
+  "speed": 800.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41033": {
+  "type": 41033,
+  "name_th": "โดเบลมอน",
+  "speed": 765.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41037": {
+  "type": 41037,
+  "name_th": "กินริวมอน",
+  "speed": 800.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41050": {
+  "type": 41050,
+  "name_th": "อิคคาคุมอน",
+  "speed": 750.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41055": {
+  "type": 41055,
+  "name_th": "ซังกุลูมอน",
+  "speed": 750.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41059": {
+  "type": 41059,
+  "name_th": "กริซิมอน",
+  "speed": 755.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "41139": {
+  "type": 41139,
+  "name_th": "การูรูมอน",
+  "speed": 760.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "43004": {
+  "type": 43004,
+  "name_th": "เมลเบิร์ดดรามอน",
+  "speed": 740.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "45172": {
+  "type": 45172,
+  "name_th": "แรร์มอน",
+  "speed": 800.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "51053": {
+  "type": 51053,
+  "name_th": "โดรุเกรย์มอน",
+  "speed": 800.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "51054": {
+  "type": 51054,
+  "name_th": "เดธ X โดรุเกรย์มอน",
+  "speed": 800.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41060,
+    "name_th": "ไรเดอร์วิง",
+    "icon": "/images/client_items/41060.png",
+    "amount": 1,
+    "section": 60905
+   },
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 1,
+    "section": 60906
+   }
+  ]
+ },
+ "61017": {
+  "type": 61017,
+  "name_th": "อิมพีเรียลดรามอน",
+  "speed": 900.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61024": {
+  "type": 61024,
+  "name_th": "บันโจเลโอมอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61025": {
+  "type": 61025,
+  "name_th": "โฮลี่ดรามอน",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61026": {
+  "type": 61026,
+  "name_th": "ลอร์ดไนท์มอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61028": {
+  "type": 61028,
+  "name_th": "ดูนัสมอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61034": {
+  "type": 61034,
+  "name_th": "เคลบีมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61036": {
+  "type": 61036,
+  "name_th": "กริพโฟมอน",
+  "speed": 870.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61037": {
+  "type": 61037,
+  "name_th": "เบลเซบุมอน",
+  "speed": 1350.0,
+  "ride_type": 5,
+  "items": [
+   {
+    "id": 41071,
+    "name_th": "เบฮีมอธ",
+    "icon": "/images/client_items/41071.png",
+    "amount": 1,
+    "section": 60907
+   }
+  ]
+ },
+ "61039": {
+  "type": 61039,
+  "name_th": "สเลปมอน",
+  "speed": 1300.0,
+  "ride_type": 5,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61042": {
+  "type": 61042,
+  "name_th": "วอร์เกรย์มอน",
+  "speed": 1100.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61048": {
+  "type": 61048,
+  "name_th": "โอริวมอน",
+  "speed": 850.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61050": {
+  "type": 61050,
+  "name_th": "ไวเคมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61053": {
+  "type": 61053,
+  "name_th": "พาราไซมอน",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61057": {
+  "type": 61057,
+  "name_th": "อารุคาดิมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61058": {
+  "type": 61058,
+  "name_th": "อัลฟอร์ซ วีดรามอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61059": {
+  "type": 61059,
+  "name_th": "ซันบามอน",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61061": {
+  "type": 61061,
+  "name_th": "ซาเบลเลโอมอน",
+  "speed": 870.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61062": {
+  "type": 61062,
+  "name_th": "ไดโนไทกามอน",
+  "speed": 830.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61063": {
+  "type": 61063,
+  "name_th": "เฮราเคิลคาบุเทริมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61064": {
+  "type": 61064,
+  "name_th": "สกัลแมมมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61065": {
+  "type": 61065,
+  "name_th": "โฮโอมอน",
+  "speed": 890.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61067": {
+  "type": 61067,
+  "name_th": "แกรนดราคุมอน",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61068": {
+  "type": 61068,
+  "name_th": "เนปจูนมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "61074": {
+  "type": 61074,
+  "name_th": "ดุ๊คมอน",
+  "speed": 1350.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41061,
+    "name_th": "กรานิ",
+    "icon": "/images/client_items/41061.png",
+    "amount": 1,
+    "section": 60908
+   }
+  ]
+ },
+ "61148": {
+  "type": 61148,
+  "name_th": "เมทัลการูรูมอน",
+  "speed": 850.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61153": {
+  "type": 61153,
+  "name_th": "แบล็คเมทัลการูารูมอน",
+  "speed": 850.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "61155": {
+  "type": 61155,
+  "name_th": "ลิเวียมอน",
+  "speed": 1300.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "62065": {
+  "type": 62065,
+  "name_th": "โฮโอมอน",
+  "speed": 890.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 2,
+    "section": 60906
+   }
+  ]
+ },
+ "62075": {
+  "type": 62075,
+  "name_th": "กัลฟ์มอน",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63006": {
+  "type": 63006,
+  "name_th": "บลิทซ์เกรย์มอน",
+  "speed": 1100.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63007": {
+  "type": 63007,
+  "name_th": "เครสการูรูมอน",
+  "speed": 1100.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63009": {
+  "type": 63009,
+  "name_th": "ดูฟต์มอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63010": {
+  "type": 63010,
+  "name_th": "แรร์มอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63011": {
+  "type": 63011,
+  "name_th": "กันคูมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41515,
+    "name_th": "ฮินุคามูอิ",
+    "icon": "/images/client_items/41515.png",
+    "amount": 1,
+    "section": 60902
+   }
+  ]
+ },
+ "63014": {
+  "type": 63014,
+  "name_th": "สแปโรว์มอน",
+  "speed": 950.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "63015": {
+  "type": 63015,
+  "name_th": "เมลเบิร์ดดรามอน",
+  "speed": 950.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "63017": {
+  "type": 63017,
+  "name_th": "โอเมกาเชาท์มอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "63019": {
+  "type": 63019,
+  "name_th": "เมอร์วามอน",
+  "speed": 950.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "63020": {
+  "type": 63020,
+  "name_th": "บากรามอน",
+  "speed": 950.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41689,
+    "name_th": "เซจ ออฟ เดธ",
+    "icon": "/images/client_items/41689.png",
+    "amount": 1,
+    "section": 60996
+   }
+  ]
+ },
+ "67001": {
+  "type": 67001,
+  "name_th": "ดุ๊คมอน (ชิน) ",
+  "speed": 1350.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41645,
+    "name_th": "เซโร่อาร์ม : กรานิ",
+    "icon": "/images/client_items/41645.png",
+    "amount": 1,
+    "section": 60998
+   }
+  ]
+ },
+ "67002": {
+  "type": 67002,
+  "name_th": "เซนต์การ์โกมอน",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41649,
+    "name_th": "แซงต์ วิงส์",
+    "icon": "/images/client_items/41649.png",
+    "amount": 1,
+    "section": 60986
+   }
+  ]
+ },
+ "67003": {
+  "type": 67003,
+  "name_th": "ซาคุยามอน",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41653,
+    "name_th": "อิซึนะ",
+    "icon": "/images/client_items/41653.png",
+    "amount": 1,
+    "section": 60999
+   }
+  ]
+ },
+ "67005": {
+  "type": 67005,
+  "name_th": "ดุ๊คมอน คริมสันโหมด",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41915,
+    "name_th": "เรเดียนท์ไชน์นิ่งแองเจิลวิงส์",
+    "icon": "/images/client_items/41915.png",
+    "amount": 1,
+    "section": 61001
+   }
+  ]
+ },
+ "67011": {
+  "type": 67011,
+  "name_th": "วอร์เกรย์มอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41993,
+    "name_th": "มิราเคิล ออฟ เคอเรจ",
+    "icon": "/images/client_items/41993.png",
+    "amount": 1,
+    "section": 61005
+   }
+  ]
+ },
+ "67012": {
+  "type": 67012,
+  "name_th": "เมทัลการูรูมอน",
+  "speed": 1350.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41995,
+    "name_th": "มิราเคิล ออฟ เฟรนด์ชิพ",
+    "icon": "/images/client_items/41995.png",
+    "amount": 1,
+    "section": 61006
+   }
+  ]
+ },
+ "69009": {
+  "type": 69009,
+  "name_th": "อาบาโดมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190064,
+    "name_th": "เกรท เดสตรัคชัน",
+    "icon": "/images/client_items/190064.png",
+    "amount": 1,
+    "section": 61018
+   }
+  ]
+ },
+ "71020": {
+  "type": 71020,
+  "name_th": "วิคตอรี่เกรย์มอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71022": {
+  "type": 71022,
+  "name_th": "อามาเกมอน",
+  "speed": 1300.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71024": {
+  "type": 71024,
+  "name_th": "เอ็กซามอน",
+  "speed": 1390.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41092,
+    "name_th": "พรูฟออฟเอ็มเพอเร่อร์ดรากอน",
+    "icon": "/images/client_items/41092.png",
+    "amount": 1,
+    "section": 60919
+   }
+  ]
+ },
+ "71026": {
+  "type": 71026,
+  "name_th": "ฟูจินมอน",
+  "speed": 1300.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41064,
+    "name_th": "ไซโคลน",
+    "icon": "/images/client_items/41064.png",
+    "amount": 1,
+    "section": 60914
+   }
+  ]
+ },
+ "71028": {
+  "type": 71028,
+  "name_th": "เอเชียนต์โดโรอามอน",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41095,
+    "name_th": "ทรีออฟแอนติควิที",
+    "icon": "/images/client_items/41095.png",
+    "amount": 1,
+    "section": 60922
+   }
+  ]
+ },
+ "71029": {
+  "type": 71029,
+  "name_th": "ไทแรนคาบุเทริมอน",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41096,
+    "name_th": "ไทแรนคิง",
+    "icon": "/images/client_items/41096.png",
+    "amount": 1,
+    "section": 60923
+   }
+  ]
+ },
+ "71030": {
+  "type": 71030,
+  "name_th": "ชาโดว์เซราฟีมอน",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41097,
+    "name_th": "แบล็คดาต้าวิง",
+    "icon": "/images/client_items/41097.png",
+    "amount": 1,
+    "section": 60924
+   }
+  ]
+ },
+ "71031": {
+  "type": 71031,
+  "name_th": "โอนิสมอน",
+  "speed": 1390.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41098,
+    "name_th": "วิงค์ออฟซีเบิร์ด",
+    "icon": "/images/client_items/41098.png",
+    "amount": 1,
+    "section": 60925
+   }
+  ]
+ },
+ "71032": {
+  "type": 71032,
+  "name_th": "แบล็คเซนต์การ์โกมอน",
+  "speed": 1300.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71033": {
+  "type": 71033,
+  "name_th": "วัลดุรุมอน",
+  "speed": 1300.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71034": {
+  "type": 71034,
+  "name_th": "กีก้าซีดรามอน",
+  "speed": 1300.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71035": {
+  "type": 71035,
+  "name_th": "ฟานลอนมอน",
+  "speed": 1390.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41091,
+    "name_th": "ฝีเท้าของฟานลองมอน",
+    "icon": "/images/client_items/41091.png",
+    "amount": 1,
+    "section": 60918
+   }
+  ]
+ },
+ "71039": {
+  "type": 71039,
+  "name_th": "เคออสดรามอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41081,
+    "name_th": "เคออสชีท",
+    "icon": "/images/client_items/41081.png",
+    "amount": 1,
+    "section": 60909
+   }
+  ]
+ },
+ "71041": {
+  "type": 71041,
+  "name_th": "มิลเลนเนียมมอน",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41042,
+    "name_th": "ไดเมนชั่นเกียร์",
+    "icon": "/images/client_items/41042.png",
+    "amount": 1,
+    "section": 60928
+   }
+  ]
+ },
+ "71043": {
+  "type": 71043,
+  "name_th": "เมกิดรามอน",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41055,
+    "name_th": "เมกิโดชีท",
+    "icon": "/images/client_items/41055.png",
+    "amount": 1,
+    "section": 60936
+   }
+  ]
+ },
+ "71044": {
+  "type": 71044,
+  "name_th": "เจสมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41520,
+    "name_th": "เบลด ออฟ จัสติส",
+    "icon": "/images/client_items/41520.png",
+    "amount": 1,
+    "section": 60946
+   }
+  ]
+ },
+ "71045": {
+  "type": 71045,
+  "name_th": "โอฟานีมอน ฟอลดาว์นโหมด",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41547,
+    "name_th": "วิงส์ ออฟ แมดนิส",
+    "icon": "/images/client_items/41547.png",
+    "amount": 1,
+    "section": 60961
+   }
+  ]
+ },
+ "71047": {
+  "type": 71047,
+  "name_th": "รากูเอลมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41556,
+    "name_th": "ฟอลเลิน วิงส์",
+    "icon": "/images/client_items/41556.png",
+    "amount": 1,
+    "section": 60964
+   }
+  ]
+ },
+ "71048": {
+  "type": 71048,
+  "name_th": "เพรซีโอมอน",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41564,
+    "name_th": "เอมเบรส ออฟ มารีน ดรากอน",
+    "icon": "/images/client_items/41564.png",
+    "amount": 1,
+    "section": 60969
+   }
+  ]
+ },
+ "71049": {
+  "type": 71049,
+  "name_th": "อีจิสดรามอน",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41566,
+    "name_th": "อีจิส",
+    "icon": "/images/client_items/41566.png",
+    "amount": 1,
+    "section": 60970
+   }
+  ]
+ },
+ "71050": {
+  "type": 71050,
+  "name_th": "อากูมอน - สายสัมพันธ์แห่งความกล้าหาญ",
+  "speed": 950.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41657,
+    "name_th": "เบรฟ ซีท",
+    "icon": "/images/client_items/41657.png",
+    "amount": 1,
+    "section": 60987
+   }
+  ]
+ },
+ "71051": {
+  "type": 71051,
+  "name_th": "กาบูมอน - สายสัมพันธ์แห่งมิตรภาพ",
+  "speed": 950.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41661,
+    "name_th": "เฟรนด์ชิป ซีท",
+    "icon": "/images/client_items/41661.png",
+    "amount": 1,
+    "section": 60988
+   }
+  ]
+ },
+ "71072": {
+  "type": 71072,
+  "name_th": "โอเมกามอน",
+  "speed": 1390.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41093,
+    "name_th": "วิลออฟไลท์",
+    "icon": "/images/client_items/41093.png",
+    "amount": 1,
+    "section": 60920
+   }
+  ]
+ },
+ "71073": {
+  "type": 71073,
+  "name_th": "โอเมกามอน สวอร์ธ",
+  "speed": 1390.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41099,
+    "name_th": "วิลออฟดาร์คเนส",
+    "icon": "/images/client_items/41099.png",
+    "amount": 1,
+    "section": 60926
+   }
+  ]
+ },
+ "71075": {
+  "type": 71075,
+  "name_th": "อัลฟามอนโอริวเคน",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41094,
+    "name_th": "อัลฟาโค๊ด",
+    "icon": "/images/client_items/41094.png",
+    "amount": 1,
+    "section": 60921
+   }
+  ]
+ },
+ "71076": {
+  "type": 71076,
+  "name_th": "อิมพีเรียลดรามอน พาราดินโหมด",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41082,
+    "name_th": "ไวท์เบลด",
+    "icon": "/images/client_items/41082.png",
+    "amount": 1,
+    "section": 60910
+   }
+  ]
+ },
+ "71078": {
+  "type": 71078,
+  "name_th": "เบเรียลแวมเดมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41084,
+    "name_th": "โซดอม",
+    "icon": "/images/client_items/41084.png",
+    "amount": 1,
+    "section": 60912
+   }
+  ]
+ },
+ "71081": {
+  "type": 71081,
+  "name_th": "เดธ X มอน",
+  "speed": 1350.0,
+  "ride_type": 9,
+  "items": [
+   {
+    "id": 41083,
+    "name_th": "เดธ X ชีท",
+    "icon": "/images/client_items/41083.png",
+    "amount": 1,
+    "section": 60911
+   }
+  ]
+ },
+ "71082": {
+  "type": 71082,
+  "name_th": "จินลอนมอน",
+  "speed": 1375.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 75430,
+    "name_th": "อานแห่งสายฟ้า",
+    "icon": "/images/client_items/75430.png",
+    "amount": 1,
+    "section": 60927
+   }
+  ]
+ },
+ "71083": {
+  "type": 71083,
+  "name_th": "ซูเซมอน",
+  "speed": 1375.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 75368,
+    "name_th": "ปณิธานแห่งเปลวเพลิง",
+    "icon": "/images/client_items/75368.png",
+    "amount": 1,
+    "section": 60916
+   }
+  ]
+ },
+ "71084": {
+  "type": 71084,
+  "name_th": "ไบฟูมอน",
+  "speed": 1375.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 75397,
+    "name_th": "อานแห่งเหล็กกล้า",
+    "icon": "/images/client_items/75397.png",
+    "amount": 1,
+    "section": 60917
+   }
+  ]
+ },
+ "71085": {
+  "type": 71085,
+  "name_th": "เชนวูมอน",
+  "speed": 1375.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 75315,
+    "name_th": "อานของเชนวูมอน",
+    "icon": "/images/client_items/75315.png",
+    "amount": 1,
+    "section": 60913
+   }
+  ]
+ },
+ "71088": {
+  "type": 71088,
+  "name_th": "ลูเจมอน ซาตานโหมด",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41562,
+    "name_th": "เดฟเวิล วิงส์",
+    "icon": "/images/client_items/41562.png",
+    "amount": 1,
+    "section": 60968
+   }
+  ]
+ },
+ "71090": {
+  "type": 71090,
+  "name_th": "เบลเฟมอน (เรจโหมด)",
+  "speed": 1350.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41065,
+    "name_th": "แลมพรานธัสทูธ",
+    "icon": "/images/client_items/41065.png",
+    "amount": 1,
+    "section": 60915
+   }
+  ]
+ },
+ "71099": {
+  "type": 71099,
+  "name_th": "อิมพีเรียลดรามอน ดรากอนโหมด",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71101": {
+  "type": 71101,
+  "name_th": "อิมพีเรียลดรามอน พาราดินโหมด",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 7,
+    "section": 60906
+   }
+  ]
+ },
+ "71102": {
+  "type": 71102,
+  "name_th": "อาโพคาริมอน[อัตตา]",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41044,
+    "name_th": "เสียงเรียกแห่งจุดจบ",
+    "icon": "/images/client_items/41044.png",
+    "amount": 1,
+    "section": 60930
+   }
+  ]
+ },
+ "71103": {
+  "type": 71103,
+  "name_th": "อามาเกมอน[รวมร่าง]",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41047,
+    "name_th": "เส้นทางแห่งการทำลายล้าง",
+    "icon": "/images/client_items/41047.png",
+    "amount": 1,
+    "section": 60932
+   }
+  ]
+ },
+ "71104": {
+  "type": 71104,
+  "name_th": "โอเมกามอน อัลเทอร์-S",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41054,
+    "name_th": "วิลออฟซับสปีชีส์",
+    "icon": "/images/client_items/41054.png",
+    "amount": 1,
+    "section": 60940
+   }
+  ]
+ },
+ "71107": {
+  "type": 71107,
+  "name_th": "โอเมกามอน สวอร์ทD",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41529,
+    "name_th": "ดิเทริโอเรท ดาร์ค วิล",
+    "icon": "/images/client_items/41529.png",
+    "amount": 1,
+    "section": 60953
+   }
+  ]
+ },
+ "71108": {
+  "type": 71108,
+  "name_th": "วัลคารีมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41066,
+    "name_th": "เฟรย่า เบลสซิ่ง",
+    "icon": "/images/client_items/41066.png",
+    "amount": 1,
+    "section": 60942
+   }
+  ]
+ },
+ "71109": {
+  "type": 71109,
+  "name_th": "โอเมกามอน อัลเทอร์-B",
+  "speed": 1390.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41100,
+    "name_th": "ดาร์ควิลออฟซับสปีชีส์",
+    "icon": "/images/client_items/41100.png",
+    "amount": 1,
+    "section": 60945
+   }
+  ]
+ },
+ "71110": {
+  "type": 71110,
+  "name_th": "ซี๊ดมิลเลนเนียมมอน",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41512,
+    "name_th": "รอยร้าวในอวกาศ",
+    "icon": "/images/client_items/41512.png",
+    "amount": 1,
+    "section": 60901
+   }
+  ]
+ },
+ "71111": {
+  "type": 71111,
+  "name_th": "มาร์สเทมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41518,
+    "name_th": "เดอะ เกรซ ออฟ แองเจล",
+    "icon": "/images/client_items/41518.png",
+    "amount": 1,
+    "section": 60903
+   }
+  ]
+ },
+ "71112": {
+  "type": 71112,
+  "name_th": "โบลท์โบทามอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41528,
+    "name_th": "เดอะทัชออฟเดอะวิคคิด",
+    "icon": "/images/client_items/41528.png",
+    "amount": 1,
+    "section": 60952
+   }
+  ]
+ },
+ "71113": {
+  "type": 71113,
+  "name_th": "โอกุโดมอน",
+  "speed": 1390.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41531,
+    "name_th": "เดอะแซดเดิล ออฟ อินคาร์เนท",
+    "icon": "/images/client_items/41531.png",
+    "amount": 1,
+    "section": 60955
+   }
+  ]
+ },
+ "71114": {
+  "type": 71114,
+  "name_th": "คาออสมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41534,
+    "name_th": "ดาร์คดราอาร์ม",
+    "icon": "/images/client_items/41534.png",
+    "amount": 1,
+    "section": 60956
+   }
+  ]
+ },
+ "71115": {
+  "type": 71115,
+  "name_th": "ราเฟลเรซีมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41541,
+    "name_th": "ราเฟลเซีย",
+    "icon": "/images/client_items/41541.png",
+    "amount": 1,
+    "section": 60959
+   }
+  ]
+ },
+ "71116": {
+  "type": 71116,
+  "name_th": "ฟานลอนมอน (ชิน)  ",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41554,
+    "name_th": "เอมพีเรียล วิสซิท",
+    "icon": "/images/client_items/41554.png",
+    "amount": 1,
+    "section": 60963
+   }
+  ]
+ },
+ "71118": {
+  "type": 71118,
+  "name_th": "เชาท์มอนX5",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41561,
+    "name_th": "โทรน",
+    "icon": "/images/client_items/41561.png",
+    "amount": 1,
+    "section": 60967
+   }
+  ]
+ },
+ "71119": {
+  "type": 71119,
+  "name_th": "โอดิเนมอน ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41559,
+    "name_th": "วิงส์ ออฟ ดาร์คเนส",
+    "icon": "/images/client_items/41559.png",
+    "amount": 1,
+    "section": 60965
+   }
+  ]
+ },
+ "71120": {
+  "type": 71120,
+  "name_th": "รัสท์ทีราโนมอน",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41573,
+    "name_th": "รัสท์ ซีท",
+    "icon": "/images/client_items/41573.png",
+    "amount": 1,
+    "section": 60972
+   }
+  ]
+ },
+ "71121": {
+  "type": 71121,
+  "name_th": "ซูซาโนะโอมอน(ชิน)",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41580,
+    "name_th": "โอเวอร์เซียร์ ออฟ ดิซทรัคชั่น แอทด รีเจเนอเรชัน",
+    "icon": "/images/client_items/41580.png",
+    "amount": 1,
+    "section": 60976
+   }
+  ]
+ },
+ "71122": {
+  "type": 71122,
+  "name_th": "เมทัลเกร์ยมอน ©",
+  "speed": 950.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "71123": {
+  "type": 71123,
+  "name_th": "ซีคเกรย์มอน",
+  "speed": 950.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41599,
+    "name_th": "คอมพลีท วิคตอรี่",
+    "icon": "/images/client_items/41599.png",
+    "amount": 1,
+    "section": 60981
+   }
+  ]
+ },
+ "71124": {
+  "type": 71124,
+  "name_th": "เชาท์มอนDX",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41603,
+    "name_th": "ดีเอ็กซ์ ดับเบิ้ล เบลด",
+    "icon": "/images/client_items/41603.png",
+    "amount": 1,
+    "section": 60982
+   }
+  ]
+ },
+ "71125": {
+  "type": 71125,
+  "name_th": "เชาท์มอนX7",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41615,
+    "name_th": "เซนาโฮเรีย",
+    "icon": "/images/client_items/41615.png",
+    "amount": 1,
+    "section": 60983
+   }
+  ]
+ },
+ "71126": {
+  "type": 71126,
+  "name_th": "โอเมกามอน-เมอซิฟูล โหมด",
+  "speed": 1350.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41697,
+    "name_th": "โฟตอน สเปรด",
+    "icon": "/images/client_items/41697.png",
+    "amount": 1,
+    "section": 60990
+   }
+  ]
+ },
+ "71129": {
+  "type": 71129,
+  "name_th": "ครอสอัพ เมอร์วามอน",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41911,
+    "name_th": "วิงส์ ออฟ แบทเทิล",
+    "icon": "/images/client_items/41911.png",
+    "amount": 1,
+    "section": 60995
+   }
+  ]
+ },
+ "71130": {
+  "type": 71130,
+  "name_th": "ลูเจมอน ซาตานโหมด (ชิน) ",
+  "speed": 950.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41641,
+    "name_th": "คลาวด์ ออฟ เซเว่น เดดลี ซิน",
+    "icon": "/images/client_items/41641.png",
+    "amount": 1,
+    "section": 60985
+   }
+  ]
+ },
+ "71133": {
+  "type": 71133,
+  "name_th": "ดาร์คเนสบากรามอน",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41681,
+    "name_th": "เกรทเทสต์ เอ็มเพอเรอร์ ออฟ อีวิล",
+    "icon": "/images/client_items/41681.png",
+    "amount": 1,
+    "section": 60989
+   }
+  ]
+ },
+ "72001": {
+  "type": 72001,
+  "name_th": "คุสุฮะมอน มิโกะ โหมด",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41905,
+    "name_th": "เบลสซิง ออฟเดอะ ไชนเมเด้น",
+    "icon": "/images/client_items/41905.png",
+    "amount": 1,
+    "section": 60994
+   }
+  ]
+ },
+ "72002": {
+  "type": 72002,
+  "name_th": "บลูมลอร์ดมอน",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 190002,
+    "name_th": "การ์เดียน ออฟ เนเจอร์",
+    "icon": "/images/client_items/190002.png",
+    "amount": 1,
+    "section": 61007
+   }
+  ]
+ },
+ "75001": {
+  "type": 75001,
+  "name_th": "โฮรุสมอน",
+  "speed": 950.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75002": {
+  "type": 75002,
+  "name_th": "เปกัสมอน",
+  "speed": 950.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75003": {
+  "type": 75003,
+  "name_th": "เนเฟอร์ติมอน",
+  "speed": 950.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75004": {
+  "type": 75004,
+  "name_th": "แมกนามอน",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41048,
+    "name_th": "แมคนามอนแห่งปาฏิหาริย์",
+    "icon": "/images/client_items/41048.png",
+    "amount": 1,
+    "section": 60933
+   }
+  ]
+ },
+ "75005": {
+  "type": 75005,
+  "name_th": "ไลท์ดรามอน",
+  "speed": 950.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75030": {
+  "type": 75030,
+  "name_th": "ไคเซอร์เกรย์มอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41067,
+    "name_th": "ความโอบอ้อมของจักรพรรดิ",
+    "icon": "/images/client_items/41067.png",
+    "amount": 1,
+    "section": 60943
+   }
+  ]
+ },
+ "75041": {
+  "type": 75041,
+  "name_th": "แมคนาการูรูมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41068,
+    "name_th": "ลูมินัส พร็อกซ์",
+    "icon": "/images/client_items/41068.png",
+    "amount": 1,
+    "section": 60944
+   }
+  ]
+ },
+ "75042": {
+  "type": 75042,
+  "name_th": "ซูซาโนะโอมอน",
+  "speed": 1390.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41043,
+    "name_th": "สัญลักษณ์ของซูซาโนะโอมอน",
+    "icon": "/images/client_items/41043.png",
+    "amount": 1,
+    "section": 60929
+   }
+  ]
+ },
+ "75305": {
+  "type": 75305,
+  "name_th": "กินริวมอน(X-แอนติบอดี้)",
+  "speed": 900.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75306": {
+  "type": 75306,
+  "name_th": "ซังกุลูมอน(X-แอนติบอดี้)",
+  "speed": 850.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75503": {
+  "type": 75503,
+  "name_th": "โดรุเกรย์มอน(X-แอนติบอดี้)",
+  "speed": 900.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75504": {
+  "type": 75504,
+  "name_th": "เดธ X โดรุเกรย์มอน(X-แอนติบอดี้)",
+  "speed": 900.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 3,
+    "section": 60906
+   }
+  ]
+ },
+ "75700": {
+  "type": 75700,
+  "name_th": "วอร์เกรย์มอนX",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41052,
+    "name_th": "เบรฟเวอร์เนียร์",
+    "icon": "/images/client_items/41052.png",
+    "amount": 1,
+    "section": 60935
+   }
+  ]
+ },
+ "75701": {
+  "type": 75701,
+  "name_th": "เมทัลการูรูมอนX",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41049,
+    "name_th": "เกียร์-สตอร์ม Ver.X",
+    "icon": "/images/client_items/41049.png",
+    "amount": 1,
+    "section": 60934
+   }
+  ]
+ },
+ "75705": {
+  "type": 75705,
+  "name_th": "โอริวมอน(X-แอนติบอดี้)",
+  "speed": 1200.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "75706": {
+  "type": 75706,
+  "name_th": "แกรนดราคุมอน (X-แอนติบอดี้)",
+  "speed": 1300.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 8,
+    "section": 60906
+   }
+  ]
+ },
+ "75707": {
+  "type": 75707,
+  "name_th": "ไดโนไทกามอน(X-แอนติบอดี้)",
+  "speed": 1200.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41070,
+    "name_th": "โหมดซีเลคเตอร์",
+    "icon": "/images/client_items/41070.png",
+    "amount": 5,
+    "section": 60906
+   }
+  ]
+ },
+ "75709": {
+  "type": 75709,
+  "name_th": "ดุ๊คมอนX",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41522,
+    "name_th": "แกรม",
+    "icon": "/images/client_items/41522.png",
+    "amount": 1,
+    "section": 60948
+   }
+  ]
+ },
+ "75710": {
+  "type": 75710,
+  "name_th": "ดูฟต์มอน x",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41628,
+    "name_th": "แทคทิชเชียล ไกด์ไลน์",
+    "icon": "/images/client_items/41628.png",
+    "amount": 1,
+    "section": 60941
+   }
+  ]
+ },
+ "75711": {
+  "type": 75711,
+  "name_th": "แมกนามอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41056,
+    "name_th": "แมกนามอนแห่งปาฎิหาริย์Ver.X",
+    "icon": "/images/client_items/41056.png",
+    "amount": 1,
+    "section": 60937
+   }
+  ]
+ },
+ "75712": {
+  "type": 75712,
+  "name_th": "ดูนัสมอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41161,
+    "name_th": "ไวเวิร์น วิง",
+    "icon": "/images/client_items/41161.png",
+    "amount": 1,
+    "section": 60949
+   }
+  ]
+ },
+ "75713": {
+  "type": 75713,
+  "name_th": "อัลฟอร์ซ วีดรามอน X",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41162,
+    "name_th": "อัลฟอร์ซ ซีท",
+    "icon": "/images/client_items/41162.png",
+    "amount": 1,
+    "section": 60950
+   }
+  ]
+ },
+ "75714": {
+  "type": 75714,
+  "name_th": "สเลปมอน X",
+  "speed": 1350.0,
+  "ride_type": 2,
+  "items": [
+   {
+    "id": 41530,
+    "name_th": "บูเซฟาลัส ออฟ บลัด แอนด์ ไอรอน",
+    "icon": "/images/client_items/41530.png",
+    "amount": 1,
+    "section": 60954
+   }
+  ]
+ },
+ "75715": {
+  "type": 75715,
+  "name_th": "เบลเซบุมอนX",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41537,
+    "name_th": "เอล เอวานเจลิโอ",
+    "icon": "/images/client_items/41537.png",
+    "amount": 1,
+    "section": 60957
+   }
+  ]
+ },
+ "75717": {
+  "type": 75717,
+  "name_th": "ไกโอมอน",
+  "speed": 1350.0,
+  "ride_type": 7,
+  "items": [
+   {
+    "id": 41560,
+    "name_th": "ซีท ออฟ ดรากอน แมน",
+    "icon": "/images/client_items/41560.png",
+    "amount": 1,
+    "section": 60966
+   }
+  ]
+ },
+ "75718": {
+  "type": 75718,
+  "name_th": "ลอร์ดไนท์มอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41569,
+    "name_th": "ชิฟวัลรี",
+    "icon": "/images/client_items/41569.png",
+    "amount": 1,
+    "section": 60971
+   }
+  ]
+ },
+ "75719": {
+  "type": 75719,
+  "name_th": "เมดิวอล ดุ๊คมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41576,
+    "name_th": "วินด์ วอร์เทคซ",
+    "icon": "/images/client_items/41576.png",
+    "amount": 1,
+    "section": 60974
+   }
+  ]
+ },
+ "75720": {
+  "type": 75720,
+  "name_th": "มิเนอร์วามอน X",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41577,
+    "name_th": "จัสท์เม้นท์ ออฟ โอลิมเปีย",
+    "icon": "/images/client_items/41577.png",
+    "amount": 1,
+    "section": 60975
+   }
+  ]
+ },
+ "75721": {
+  "type": 75721,
+  "name_th": "ลิลิธมอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41587,
+    "name_th": "เอ็มเบรซ ออฟ ลัสท์",
+    "icon": "/images/client_items/41587.png",
+    "amount": 1,
+    "section": 60978
+   }
+  ]
+ },
+ "75722": {
+  "type": 75722,
+  "name_th": "บาบามอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41589,
+    "name_th": "พาราไดซ์ ออฟ กรีด",
+    "icon": "/images/client_items/41589.png",
+    "amount": 1,
+    "section": 60979
+   }
+  ]
+ },
+ "75900": {
+  "type": 75900,
+  "name_th": "อัลฟามอนโอริวเคน(X-แอนติบอดี้)",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41057,
+    "name_th": "ที่แห่งความว่างปล่าว",
+    "icon": "/images/client_items/41057.png",
+    "amount": 1,
+    "section": 60938
+   }
+  ]
+ },
+ "75901": {
+  "type": 75901,
+  "name_th": "เดธ X มอน(X-แอนติบอดี้)",
+  "speed": 1350.0,
+  "ride_type": 9,
+  "items": [
+   {
+    "id": 41058,
+    "name_th": "โปรเซส : R",
+    "icon": "/images/client_items/41058.png",
+    "amount": 1,
+    "section": 60939
+   }
+  ]
+ },
+ "75902": {
+  "type": 75902,
+  "name_th": "โอเมกามอนX",
+  "speed": 1390.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41525,
+    "name_th": "วิล ฟอร์ จัสติส",
+    "icon": "/images/client_items/41525.png",
+    "amount": 1,
+    "section": 60951
+   }
+  ]
+ },
+ "75904": {
+  "type": 75904,
+  "name_th": "เจสมอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41521,
+    "name_th": "โฮลี่ เบลด ออฟ ฮอเนเรเบิ้ล รูลเลอร์",
+    "icon": "/images/client_items/41521.png",
+    "amount": 1,
+    "section": 60947
+   }
+  ]
+ },
+ "75906": {
+  "type": 75906,
+  "name_th": "เมกิดรามอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41542,
+    "name_th": "อีวิล ดรากอน แซดเดิล",
+    "icon": "/images/client_items/41542.png",
+    "amount": 1,
+    "section": 60960
+   }
+  ]
+ },
+ "75907": {
+  "type": 75907,
+  "name_th": "เครเนียมมอนX",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41538,
+    "name_th": "วิล ออฟ เดอะ ไนท์",
+    "icon": "/images/client_items/41538.png",
+    "amount": 1,
+    "section": 60958
+   }
+  ]
+ },
+ "75908": {
+  "type": 75908,
+  "name_th": "ดิจิมอนใหม่  อัลฟามอนโอริวเคน (อะเวคเค่น)  ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41545,
+    "name_th": "วิงส์ออฟจัสติส",
+    "icon": "/images/client_items/41545.png",
+    "amount": 1,
+    "section": 60962
+   }
+  ]
+ },
+ "75909": {
+  "type": 75909,
+  "name_th": "เคออสดรามอนX",
+  "speed": 1350.0,
+  "ride_type": 10,
+  "items": [
+   {
+    "id": 41575,
+    "name_th": "เคออติก ชีท Ver. X",
+    "icon": "/images/client_items/41575.png",
+    "amount": 1,
+    "section": 60973
+   }
+  ]
+ },
+ "75910": {
+  "type": 75910,
+  "name_th": "เอ็กซามอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41585,
+    "name_th": "คาลิด วูล์ฟ",
+    "icon": "/images/client_items/41585.png",
+    "amount": 1,
+    "section": 60977
+   }
+  ]
+ },
+ "75911": {
+  "type": 75911,
+  "name_th": "เดมอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41594,
+    "name_th": "คาร์มา ออฟ แองเกอร์",
+    "icon": "/images/client_items/41594.png",
+    "amount": 1,
+    "section": 60980
+   }
+  ]
+ },
+ "75912": {
+  "type": 75912,
+  "name_th": "กันคูมอน X",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41607,
+    "name_th": "สุดยอดไอรอน ฟิสท์",
+    "icon": "/images/client_items/41607.png",
+    "amount": 1,
+    "section": 60997
+   }
+  ]
+ },
+ "77001": {
+  "type": 77001,
+  "name_th": "เบลเซบุมอน บลาสโหมด(อะเวคเค่น) ",
+  "speed": 1350.0,
+  "ride_type": 1,
+  "items": [
+   {
+    "id": 41705,
+    "name_th": "วิงส์ ออฟ กลัททะนี",
+    "icon": "/images/client_items/41705.png",
+    "amount": 1,
+    "section": 60992
+   }
+  ]
+ },
+ "77002": {
+  "type": 77002,
+  "name_th": "เบลเฟมอน เรจโหมด",
+  "speed": 1350.0,
+  "ride_type": 6,
+  "items": [
+   {
+    "id": 41701,
+    "name_th": "ดาร์ค ฮอร์น",
+    "icon": "/images/client_items/41701.png",
+    "amount": 1,
+    "section": 60991
+   }
+  ]
+ },
+ "77003": {
+  "type": 77003,
+  "name_th": "อิมพีเรียลดรามอน ไฟเตอร์โหมด (อะเวคเค่น) ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41969,
+    "name_th": "วิงส์ ออฟ เดอะ ดรากอน วอริเออร์",
+    "icon": "/images/client_items/41969.png",
+    "amount": 1,
+    "section": 61002
+   }
+  ]
+ },
+ "77004": {
+  "type": 77004,
+  "name_th": "อิมพีเรียลดรามอน พาราดินโหมด (อะเวคเค่น) ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190016,
+    "name_th": "เอนเชินท์ เลเจินดารี พาราดิน",
+    "icon": "/images/client_items/190016.png",
+    "amount": 1,
+    "section": 61009
+   }
+  ]
+ },
+ "77005": {
+  "type": 77005,
+  "name_th": "ซี๊ดมิลเลนเนียมมอน(อะเวคเค่น)",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190008,
+    "name_th": "คริมเซิน แบล็ค ทวิน ดรากอน",
+    "icon": "/images/client_items/190008.png",
+    "amount": 1,
+    "section": 61008
+   }
+  ]
+ },
+ "77006": {
+  "type": 77006,
+  "name_th": "อัลฟามอนโอริวเคน [เอ็กซ์ตรีม]",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190024,
+    "name_th": "โนเบิล เฮอร์มิท",
+    "icon": "/images/client_items/190024.png",
+    "amount": 1,
+    "section": 61010
+   }
+  ]
+ },
+ "77007": {
+  "type": 77007,
+  "name_th": "ลูเจมอน : ซาตานโหมด [เอ็กซ์ตรีม] ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190030,
+    "name_th": "มังกรแห่งหายนะโลก",
+    "icon": "/images/client_items/190030.png",
+    "amount": 1,
+    "section": 61011
+   }
+  ]
+ },
+ "77008": {
+  "type": 77008,
+  "name_th": "ซูซาโนะโอมอน [เอ็กซ์ตรีม]",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190052,
+    "name_th": "เบลสซิ่ง ออฟ เดอะ เท็น ไฟท์เตอร์",
+    "icon": "/images/client_items/190052.png",
+    "amount": 1,
+    "section": 61015
+   }
+  ]
+ },
+ "77009": {
+  "type": 77009,
+  "name_th": "โอเมกามอนX [เอ็กซ์ตรีม] ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190074,
+    "name_th": "ซอร์ด ออฟ อิเรเชอร์",
+    "icon": "/images/client_items/190074.png",
+    "amount": 1,
+    "section": 61020
+   }
+  ]
+ },
+ "77010": {
+  "type": 77010,
+  "name_th": "ก็อดดรามอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190042,
+    "name_th": "สตรองเกสต์ โฟร์ เกรท ดรากอนส์",
+    "icon": "/images/client_items/190042.png",
+    "amount": 1,
+    "section": 61013
+   }
+  ]
+ },
+ "77011": {
+  "type": 77011,
+  "name_th": "โฮลี่ดรามอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190046,
+    "name_th": "วัน ฮู ซอร์ส เดอะ สกายส์",
+    "icon": "/images/client_items/190046.png",
+    "amount": 1,
+    "section": 61014
+   }
+  ]
+ },
+ "77017": {
+  "type": 77017,
+  "name_th": "ลาสต์ อีโวลูชัน : คิซึนะ",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190036,
+    "name_th": "อาวร์ บอนด์",
+    "icon": "/images/client_items/190036.png",
+    "amount": 1,
+    "section": 61012
+   }
+  ]
+ },
+ "77020": {
+  "type": 77020,
+  "name_th": "ลิลิธมอนX [อะเวคเค่น]",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190056,
+    "name_th": "ก็อดเดส ออฟ ดาร์กเนส",
+    "icon": "/images/client_items/190056.png",
+    "amount": 1,
+    "section": 61016
+   }
+  ]
+ },
+ "77021": {
+  "type": 77021,
+  "name_th": "ดันเดวีมอน",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190060,
+    "name_th": "ดีมอน ออฟ เดอะ ไฟนอล เฟส",
+    "icon": "/images/client_items/190060.png",
+    "amount": 1,
+    "section": 61017
+   }
+  ]
+ },
+ "77022": {
+  "type": 77022,
+  "name_th": "อาบาโดมอน คอร์",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 190068,
+    "name_th": "ชาโดว์ เดสตรัคชัน",
+    "icon": "/images/client_items/190068.png",
+    "amount": 1,
+    "section": 61019
+   }
+  ]
+ },
+ "79003": {
+  "type": 79003,
+  "name_th": "อีออสมอน (ร่างสุดยอด)",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41975,
+    "name_th": "ก็อดเดส ออฟ ดอร์น",
+    "icon": "/images/client_items/41975.png",
+    "amount": 1,
+    "section": 61003
+   }
+  ]
+ },
+ "79004": {
+  "type": 79004,
+  "name_th": "เชาท์มอน X7 ซูพีเรียร์ โหมด",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41897,
+    "name_th": "วิงส์ออฟโฮลี่ไลท์",
+    "icon": "/images/client_items/41897.png",
+    "amount": 1,
+    "section": 60993
+   }
+  ]
+ },
+ "79007": {
+  "type": 79007,
+  "name_th": "โอดิเนมอน(อะเวคเค่น)",
+  "speed": 1350.0,
+  "ride_type": 8,
+  "items": [
+   {
+    "id": 41983,
+    "name_th": "วิงส์ ออฟ ดิ อะโพคาลิปส์",
+    "icon": "/images/client_items/41983.png",
+    "amount": 1,
+    "section": 61004
+   }
+  ]
+ }
+}
