@@ -41,10 +41,22 @@ def _now() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+def _rotate_log(max_bytes: int = 2_000_000) -> None:
+    try:
+        if LOG_FILE.is_file() and LOG_FILE.stat().st_size > max_bytes:
+            bak = LOG_FILE.with_suffix(".log.1")
+            if bak.is_file():
+                bak.unlink()
+            os.replace(LOG_FILE, bak)
+    except Exception:
+        pass
+
+
 def _log(msg: str) -> None:
     line = f"[{_now()}] {msg}"
     print(line, flush=True)
     try:
+        _rotate_log()
         with LOG_FILE.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
     except Exception:
@@ -95,7 +107,9 @@ def _sha1_file(path: Path) -> str:
 
 
 def _sub_flags() -> int:
-    return getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+    if os.name != "nt":
+        return 0
+    return getattr(subprocess, "CREATE_NO_WINDOW", 0) | 0x00004000  # BELOW_NORMAL_PRIORITY_CLASS
 
 
 def _run_py(script: Path, *args: str, check: bool = True) -> int:
@@ -186,7 +200,14 @@ def _git_commit_and_push() -> bool:
 
     push_res = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT), capture_output=True, text=True, creationflags=cf)
     if push_res.returncode != 0:
-        raise RuntimeError(f"git push failed: {push_res.stderr or push_res.stdout}")
+        _log("git push rejected; trying safe git pull --rebase --autostash origin main...")
+        rb = subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(ROOT), capture_output=True, text=True, creationflags=cf)
+        if rb.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], cwd=str(ROOT), capture_output=True, creationflags=cf)
+            raise RuntimeError(f"git rebase failed: {rb.stderr or rb.stdout}")
+        push_res = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT), capture_output=True, text=True, creationflags=cf)
+        if push_res.returncode != 0:
+            raise RuntimeError(f"git push failed after rebase: {push_res.stderr or push_res.stdout}")
     _log("Git push succeeded -> Vercel auto-deploy triggered for https://dmothaiwiki.vercel.app/")
     return True
 
@@ -231,16 +252,13 @@ def main() -> None:
             _run_py(WEB_DIR / "tamer_models.py", check=False)
             _run_py(WEB_DIR / "seal_models.py", check=False)
 
-        # 3. Full dataset rebuild & export
+        # 3. Full dataset rebuild & export (build_caches.py already rebuilds full permanent NPC catalog)
         if client_changed or patch_changed:
             _run_py(WEB_DIR / "build_caches.py")
             _run_py(SCRIPTS_DIR / "rebuild_digimon_cache.py")
             if client_changed:
                 _run_py(SCRIPTS_DIR / "build_quest_guide.py")
-            _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
             _run_py(ROOT / "build_static_export.py")
-            # Re-run full permanent NPC catalog after build_static_export so full NPC exchanges stay synced
-            _run_py(SCRIPTS_DIR / "build_npc_exchange_catalog.py")
 
         if args.dry_run:
             _run_py(SCRIPTS_DIR / "sync_r2_delta.py", "--dry-run")
